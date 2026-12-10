@@ -1,4 +1,5 @@
 import { motion, MotionConfig } from "motion/react";
+import HomeCursor from "./components/HomeCursor";
 import SiteNav from "./components/SiteNav";
 
 const imgMountainPortrait = "/assets/7f5eb424f17deac5.png";
@@ -16,10 +17,11 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className="bg-[#f9f8fc] relative min-h-screen w-full overflow-x-hidden"
+        className="flex-cursor bg-[#f9f8fc] relative min-h-screen w-full overflow-x-hidden"
         data-node-id="2:2"
         data-name="home"
       >
+        <HomeCursor />
         {/* Radial background motion */}
         <div
           className="pointer-events-none fixed inset-0 opacity-40 overflow-hidden"
