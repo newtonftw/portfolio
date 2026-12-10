@@ -11,8 +11,27 @@
   }
 }
 
-/* Flex case study page: custom Flex logo cursor */
-.flex-cursor,
-.flex-cursor * {
-  cursor: url('/assets/flex-cursor.png') 24 24, auto;
+/* Flex case study page: the Flex logo + orbiting dots (FlexCursor) replaces the
+   native cursor on devices with a real mouse. */
+@media (hover: hover) and (pointer: fine) {
+  .flex-cursor,
+  .flex-cursor * {
+    cursor: none;
+  }
+}
+
+.flex-orbit {
+  animation: flex-orbit-spin 4s linear infinite;
+}
+
+@keyframes flex-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flex-orbit {
+    animation: none;
+  }
 }
