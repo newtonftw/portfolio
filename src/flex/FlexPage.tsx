@@ -1,5 +1,6 @@
 import { motion, MotionConfig } from "motion/react";
 import BrandIdentitySheet from "./BrandIdentitySheet";
+import DesignSystemSheet from "./DesignSystemSheet";
 import FlexCursor from "./FlexCursor";
 import InformationArchitectureSheet from "./InformationArchitectureSheet";
 import ProblemsSolutionSheet from "./ProblemsSolutionSheet";
@@ -95,6 +96,25 @@ export default function FlexPage() {
               width={1920}
               height={1921}
               alt="Flex information architecture: global bar, Dashboard, Automation, Others navigation tree, IA decisions, and primary persona Alex"
+              className="hidden h-auto w-full md:block"
+              loading="lazy"
+              decoding="async"
+            />
+          </motion.section>
+
+          {/* Design system — crisp SVG/Tailwind on mobile, full high-res export on desktop */}
+          <motion.section
+            {...fadeUp}
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+          >
+            <div className="md:hidden">
+              <DesignSystemSheet />
+            </div>
+            <img
+              src="/assets/flex-design-system.png"
+              width={1920}
+              height={8006}
+              alt="Flex Design System: color palette, typography scale, spacing and radius, elevation, core UI components, and iconography"
               className="hidden h-auto w-full md:block"
               loading="lazy"
               decoding="async"
