@@ -12,7 +12,7 @@ const fadeUp = {
 export default function FlexPage() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen w-full overflow-x-hidden bg-[#f9f8fc]">
+      <div className="flex-cursor min-h-screen w-full overflow-x-hidden bg-[#f9f8fc]">
         <header className="sticky top-0 z-30 w-full border-b border-[#e2dbee] bg-white/95 backdrop-blur-sm">
           <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-[15px] sm:px-8 lg:px-[80px]">
             <a

@@ -10,3 +10,9 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+/* Flex case study page: custom Flex logo cursor */
+.flex-cursor,
+.flex-cursor * {
+  cursor: url('/assets/flex-cursor.png') 24 24, auto;
+}
