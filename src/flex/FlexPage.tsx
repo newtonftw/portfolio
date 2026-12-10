@@ -6,10 +6,10 @@ import SiteNav from "../components/SiteNav";
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
 
 const fadeUp = {
-  initial: { opacity: 0, y: 40 },
+  initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.6, ease: EASE },
+  viewport: { once: true, amount: "some" as const },
+  transition: { duration: 0.5, ease: EASE },
 };
 
 export default function FlexPage() {

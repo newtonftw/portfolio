@@ -154,7 +154,7 @@ export default function App() {
               data-name="Section heading"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.55, ease: SECTION_EASE }}
             >
               <div className="flex flex-col font-bold gap-[8px]" data-node-id="14:8">
@@ -176,9 +176,9 @@ export default function App() {
               data-node-id="14:12"
               data-name="Project row one"
               style={{ transformOrigin: "50% 50%" }}
-              initial={{ opacity: 0, y: 120 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
                 opacity: { duration: 0.55, ease: SECTION_EASE },
                 y: { duration: 0.6, ease: "easeOut" },
@@ -255,9 +255,9 @@ export default function App() {
               data-node-id="14:31"
               data-name="Project row two"
               style={{ transformOrigin: "50% 50%" }}
-              initial={{ opacity: 0, y: 120 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
                 opacity: { duration: 0.55, delay: 0.1, ease: SECTION_EASE },
                 y: { duration: 0.6, delay: 0.1, ease: "easeOut" },
@@ -329,7 +329,7 @@ export default function App() {
               data-name="Section heading"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.55, ease: SECTION_EASE }}
             >
               <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
@@ -345,9 +345,9 @@ export default function App() {
               data-node-id="14:55"
               data-name="Design steps"
               style={{ transformOrigin: "50% 50%" }}
-              initial={{ opacity: 0, y: 100 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
                 opacity: { duration: 0.55, ease: SECTION_EASE },
                 y: { duration: 0.6, ease: "easeOut" },
