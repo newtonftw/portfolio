@@ -1,5 +1,6 @@
 import { motion, MotionConfig } from "motion/react";
 import HomeCursor from "./components/HomeCursor";
+import InteractiveBackground from "./components/InteractiveBackground";
 import SiteNav from "./components/SiteNav";
 
 const imgMountainPortrait = "/assets/7f5eb424f17deac5.png";
@@ -21,6 +22,7 @@ export default function App() {
         data-node-id="2:2"
         data-name="home"
       >
+        <InteractiveBackground />
         <HomeCursor />
         {/* Radial background motion */}
         <div
