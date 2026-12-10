@@ -1,6 +1,7 @@
 import { motion, MotionConfig } from "motion/react";
 import BrandIdentitySheet from "./BrandIdentitySheet";
 import FlexCursor from "./FlexCursor";
+import ProblemsSolutionSheet from "./ProblemsSolutionSheet";
 import SiteNav from "../components/SiteNav";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -53,20 +54,11 @@ export default function FlexPage() {
             <BrandIdentitySheet />
           </motion.section>
 
-          {/* Problems & solution — original GIF, untouched: no crop, no re-encode */}
           <motion.section
             {...fadeUp}
             className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
           >
-            <img
-              src="/assets/flex-problems-solution.gif"
-              alt="Flex problems and design responses: slow setup, hard to start from scratch, no visibility into runs, surprise AI bills, missed or overlapping jobs, scattered tools"
-              width={1920}
-              height={2444}
-              className="block h-auto w-full"
-              loading="lazy"
-              decoding="async"
-            />
+            <ProblemsSolutionSheet />
           </motion.section>
 
           <motion.section
