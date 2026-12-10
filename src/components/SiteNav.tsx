@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Component, type ReactNode, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ShaderFill } from "@figma/expressive-components";
 import {
@@ -34,6 +34,19 @@ type Props = {
 function keyFromHash(hash: string, fallback: NavKey): NavKey {
   const match = NAV_ITEMS.find((item) => item.hash === hash);
   return match ? match.key : fallback;
+}
+
+class ShaderBoundary extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
 }
 
 /** Site-wide navigation, shared by the home page and the project pages. */
@@ -146,7 +159,8 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
           >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[100px]">
               <div className="absolute bg-[#5c32a6] inset-0 rounded-[100px]" />
-              <ShaderFill
+              <ShaderBoundary>
+                <ShaderFill
                 className="absolute opacity-20 rounded-[100px]"
                 shader={{
                   setup: setupCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
@@ -173,6 +187,7 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
                   manifest: manifestCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
                 }}
               />
+              </ShaderBoundary>
             </div>
             <p className="relative z-10 font-bold leading-[20px] text-[14px] sm:text-[15px] text-white whitespace-nowrap">
               Contact
