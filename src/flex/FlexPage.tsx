@@ -54,6 +54,7 @@ export default function FlexPage() {
             <BrandIdentitySheet />
           </motion.section>
 
+          {/* Problems & design responses — resolution-independent SVG + Tailwind */}
           <motion.section
             {...fadeUp}
             className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
