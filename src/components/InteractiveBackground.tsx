@@ -44,6 +44,26 @@ export default function InteractiveBackground() {
     return () => window.removeEventListener("mousemove", onMove);
   }, [enabled, prefersReducedMotion, rawX, rawY]);
 
+  // Publish the live glow position/hue as CSS variables so the nav bar can
+  // paint the exact same colour as the background behind it (see .site-nav-bg).
+  useEffect(() => {
+    if (!enabled || prefersReducedMotion) return;
+    const root = document.documentElement;
+    const write = () => {
+      root.style.setProperty("--bg-x", `${x.get()}%`);
+      root.style.setProperty("--bg-y", `${y.get()}%`);
+      root.style.setProperty("--bg-hue", `${hue.get()}`);
+    };
+    write();
+    root.dataset.liveBg = "1";
+    const unsubs = [x.on("change", write), y.on("change", write), hue.on("change", write)];
+    return () => {
+      unsubs.forEach((u) => u());
+      delete root.dataset.liveBg;
+      ["--bg-x", "--bg-y", "--bg-hue"].forEach((v) => root.style.removeProperty(v));
+    };
+  }, [enabled, prefersReducedMotion, x, y, hue]);
+
   if (!enabled || prefersReducedMotion) return null;
 
   return (

@@ -80,7 +80,7 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
 
   return (
     <header
-      className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-sm border-b border-[#e2dbee]"
+      className="site-nav-bg sticky top-0 z-30 w-full bg-white/95 backdrop-blur-sm border-b border-[#e2dbee]"
       data-node-id="2:19"
       data-name="Navigation"
     >
@@ -231,7 +231,7 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
             aria-label="Mobile navigation"
-            className="overflow-hidden border-t border-[#e2dbee] bg-white md:hidden"
+            className="site-nav-bg overflow-hidden border-t border-[#e2dbee] bg-white md:hidden"
           >
             <div className="flex flex-wrap gap-2 px-4 py-3">
               {NAV_ITEMS.map((item) => {
