@@ -53,6 +53,22 @@ export default function FlexPage() {
             <BrandIdentitySheet />
           </motion.section>
 
+          {/* Problems & solution — original GIF, untouched: no crop, no re-encode */}
+          <motion.section
+            {...fadeUp}
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+          >
+            <img
+              src="/assets/flex-problems-solution.gif"
+              alt="Flex problems and design responses: slow setup, hard to start from scratch, no visibility into runs, surprise AI bills, missed or overlapping jobs, scattered tools"
+              width={1920}
+              height={2444}
+              className="block h-auto w-full"
+              loading="lazy"
+              decoding="async"
+            />
+          </motion.section>
+
           <motion.section
             {...fadeUp}
             className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3"
