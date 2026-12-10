@@ -1,7 +1,5 @@
-import { useEffect, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 import { ShaderFill } from "@figma/expressive-components";
-import FlexPage from "./pages/FlexPage";
 import {
   setup as setupCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
   render as renderCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
@@ -21,34 +19,6 @@ const SECTION_EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
 const PORTRAIT_EASE: [number, number, number, number] = [0.817, -0.014, 0.592, 1];
 
 export default function App() {
-  const [page, setPage] = useState<"home" | "flex">(() =>
-    typeof window !== "undefined" && window.location.pathname === "/flex"
-      ? "flex"
-      : "home"
-  );
-
-  useEffect(() => {
-    const onPopState = () => {
-      setPage(window.location.pathname === "/flex" ? "flex" : "home");
-    };
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, []);
-
-  const navigateTo = (target: "home" | "flex", hash?: string) => {
-    const nextPath = target === "flex" ? "/flex" : "/";
-    const nextUrl = hash ? `${nextPath}${hash}` : nextPath;
-    window.history.pushState({}, "", nextUrl);
-    setPage(target);
-    if (hash) {
-      setTimeout(() => {
-        document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
-      }, 50);
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
   return (
     <MotionConfig reducedMotion="user">
       <div
@@ -104,10 +74,8 @@ export default function App() {
           data-name="Navigation"
         >
           <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-[80px] py-[15px]">
-            <button
-              type="button"
-              onClick={() => navigateTo("home")}
-              className="flex items-center gap-[14px] shrink-0 cursor-pointer text-left"
+            <div
+              className="flex items-center gap-[14px] shrink-0"
               data-node-id="7:93"
               data-name="Personal brand"
             >
@@ -124,45 +92,29 @@ export default function App() {
               >
                 Indrajeet Kumar
               </p>
-            </button>
+            </div>
 
             <nav
               className="hidden md:flex items-center gap-[8px]"
               data-node-id="2:16"
               data-name="Project navigation"
             >
-              <button
-                type="button"
-                onClick={() => navigateTo("home")}
-                className={`cursor-pointer flex items-center justify-center px-[16px] py-[11px] rounded-[100px] leading-[20px] text-[15px] whitespace-nowrap transition-colors ${
-                  page === "home"
-                    ? "bg-[#eee7fb] font-bold text-[#5c32a6]"
-                    : "font-medium text-[#534b60] hover:text-[#20182d]"
-                }`}
+              <a
+                href="#top"
+                className="bg-[#eee7fb] flex items-center justify-center px-[16px] py-[11px] rounded-[100px] font-bold leading-[20px] text-[#5c32a6] text-[15px] whitespace-nowrap"
                 data-node-id="2:5"
               >
                 Home
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo("flex")}
-                className={`cursor-pointer flex items-center justify-center px-[16px] py-[11px] rounded-[100px] leading-[20px] text-[15px] whitespace-nowrap transition-colors ${
-                  page === "flex"
-                    ? "bg-[#eee7fb] font-bold text-[#5c32a6]"
-                    : "font-medium text-[#534b60] hover:text-[#20182d]"
-                }`}
+              </a>
+              <a
+                href="#flex"
+                className="flex items-center justify-center px-[16px] py-[11px] rounded-[100px] font-medium leading-[20px] text-[#534b60] hover:text-[#20182d] text-[15px] whitespace-nowrap transition-colors"
                 data-node-id="7:94"
               >
                 Flex
-              </button>
+              </a>
               <a
                 href="#local-grocer"
-                onClick={(e) => {
-                  if (page !== "home") {
-                    e.preventDefault();
-                    navigateTo("home", "#local-grocer");
-                  }
-                }}
                 className="flex items-center justify-center px-[16px] py-[11px] rounded-[100px] font-medium leading-[20px] text-[#534b60] hover:text-[#20182d] text-[15px] whitespace-nowrap transition-colors"
                 data-node-id="7:96"
               >
@@ -170,12 +122,6 @@ export default function App() {
               </a>
               <a
                 href="#first-show"
-                onClick={(e) => {
-                  if (page !== "home") {
-                    e.preventDefault();
-                    navigateTo("home", "#first-show");
-                  }
-                }}
                 className="flex items-center justify-center px-[16px] py-[11px] rounded-[100px] font-medium leading-[20px] text-[#534b60] hover:text-[#20182d] text-[15px] whitespace-nowrap transition-colors"
                 data-node-id="7:98"
               >
@@ -183,12 +129,6 @@ export default function App() {
               </a>
               <a
                 href="#healthease"
-                onClick={(e) => {
-                  if (page !== "home") {
-                    e.preventDefault();
-                    navigateTo("home", "#healthease");
-                  }
-                }}
                 className="flex items-center justify-center px-[16px] py-[11px] rounded-[100px] font-medium leading-[20px] text-[#534b60] hover:text-[#20182d] text-[15px] whitespace-nowrap transition-colors"
                 data-node-id="7:100"
               >
@@ -239,10 +179,8 @@ export default function App() {
           </div>
         </header>
 
-        {page === "flex" ? (
-          <FlexPage />
-        ) : (
-          <main id="top" className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0 py-10 sm:py-14 lg:py-[64px] flex flex-col gap-16 lg:gap-[88px]">
+        {/* Main Content */}
+        <main id="top" className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0 py-10 sm:py-14 lg:py-[64px] flex flex-col gap-16 lg:gap-[88px]">
           {/* Introduction Hero */}
           <section
             className="bg-[#eee7fb] rounded-[24px] sm:rounded-[30px] p-6 sm:p-10 lg:p-[48px]"
@@ -364,8 +302,7 @@ export default function App() {
               {/* Flex */}
               <article
                 id="flex"
-                onClick={() => navigateTo("flex")}
-                className="cursor-pointer bg-white border border-[#e2dbee] flex flex-col overflow-hidden rounded-[22px] hover:border-[#5c32a6]/40 hover:shadow-md transition-all"
+                className="bg-white border border-[#e2dbee] flex flex-col overflow-hidden rounded-[22px]"
                 data-node-id="14:13"
               >
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
@@ -603,7 +540,6 @@ export default function App() {
             </div>
           </footer>
         </main>
-        )}
       </div>
     </MotionConfig>
   );
