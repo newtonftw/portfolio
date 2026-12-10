@@ -87,6 +87,40 @@ export default function HomeCursor() {
       }}
     >
       <div className="relative -translate-x-1/2 -translate-y-1/2">
+        {/* Three tiny stars staying above and outside the white border */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-[14px] left-1/2 flex -translate-x-1/2 items-end gap-[3px]"
+        >
+          <svg
+            width="7"
+            height="7"
+            viewBox="0 0 16 16"
+            fill="#8b5cf6"
+            className="translate-y-[2px]"
+          >
+            <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+          </svg>
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 16 16"
+            fill="#5c32a6"
+            className="-translate-y-[1px]"
+          >
+            <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+          </svg>
+          <svg
+            width="7"
+            height="7"
+            viewBox="0 0 16 16"
+            fill="#a78bfa"
+            className="translate-y-[2px]"
+          >
+            <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+          </svg>
+        </div>
+
         <div className="flex size-[46px] items-center justify-center rounded-full border border-[#e2dbee] bg-white/95 shadow-[0_10px_28px_-6px_rgba(32,24,45,0.28)] backdrop-blur-sm">
           <AnimatePresence mode="wait" initial={false}>
             <motion.img
