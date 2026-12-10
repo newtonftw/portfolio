@@ -4,6 +4,7 @@ import DesignSystemSheet from "./DesignSystemSheet";
 import FlexCursor from "./FlexCursor";
 import InformationArchitectureSheet from "./InformationArchitectureSheet";
 import ProblemsSolutionSheet from "./ProblemsSolutionSheet";
+import ProjectWrapUpSheet from "./ProjectWrapUpSheet";
 import SiteNav from "../components/SiteNav";
 import UserFlowSheet from "./UserFlowSheet";
 
@@ -157,6 +158,25 @@ export default function FlexPage() {
               height={13214}
               alt="Flex Screen 2: dashboard, workflows, executions, schedules, and analytics screens showcase"
               className="block h-auto w-full"
+              loading="lazy"
+              decoding="async"
+            />
+          </motion.section>
+
+          {/* Project wrap-up — crisp SVG/Tailwind on mobile, 2x Figma export on desktop */}
+          <motion.section
+            {...fadeUp}
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+          >
+            <div className="md:hidden">
+              <ProjectWrapUpSheet />
+            </div>
+            <img
+              src="/assets/flex-wrap-up.png"
+              width={1920}
+              height={1080}
+              alt="Flex Project wrap-up: Build workflows. See what they cost."
+              className="hidden h-auto w-full md:block"
               loading="lazy"
               decoding="async"
             />
