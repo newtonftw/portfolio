@@ -167,7 +167,7 @@ export default function FlexPage() {
             className="mt-10 grid grid-cols-1 gap-4 sm:mt-16 sm:gap-8 md:grid-cols-3"
           >
             {[
-              ["Role", "Product & UI/UX design"],
+              ["Role", "Website development, Product & UI/UX design"],
               ["Type", "B2B SaaS dashboard"],
               ["Scope", "CRM, invoicing, projects, resource planning"],
             ].map(([label, value]) => (
