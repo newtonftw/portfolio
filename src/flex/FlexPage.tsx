@@ -3,6 +3,7 @@ import BrandIdentitySheet from "./BrandIdentitySheet";
 import FlexCursor from "./FlexCursor";
 import ProblemsSolutionSheet from "./ProblemsSolutionSheet";
 import SiteNav from "../components/SiteNav";
+import UserFlowSheet from "./UserFlowSheet";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
 
@@ -71,6 +72,13 @@ export default function FlexPage() {
               loading="lazy"
               decoding="async"
             />
+          </motion.section>
+
+          <motion.section
+            {...fadeUp}
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+          >
+            <UserFlowSheet />
           </motion.section>
 
           <motion.section
