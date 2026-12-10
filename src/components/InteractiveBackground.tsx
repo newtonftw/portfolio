@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import {
   motion,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -21,10 +20,14 @@ export default function InteractiveBackground() {
   const x = useSpring(rawX, { stiffness: 120, damping: 28, mass: 0.6 });
   const y = useSpring(rawY, { stiffness: 120, damping: 28, mass: 0.6 });
 
-  // Shift hue smoothly across lavender -> indigo -> rose as the cursor moves.
-  const hue = useTransform(x, [0, 50, 100], [262, 235, 305]);
+  // Trailing springs so the extra colours drift behind the cursor at different speeds.
+  const x2 = useSpring(rawX, { stiffness: 45, damping: 22, mass: 1 });
+  const y2 = useSpring(rawY, { stiffness: 45, damping: 22, mass: 1 });
+  const x3 = useSpring(rawX, { stiffness: 22, damping: 20, mass: 1.2 });
+  const y3 = useSpring(rawY, { stiffness: 22, damping: 20, mass: 1.2 });
 
-  const background = useMotionTemplate`radial-gradient(680px circle at ${x}% ${y}%, hsla(${hue}, 78%, 76%, 0.42), hsla(${hue}, 70%, 88%, 0.16) 45%, transparent 75%)`;
+  // Lead glow shifts lavender -> indigo -> rose as the cursor moves across the page.
+  const hue = useTransform(x, [0, 50, 100], [262, 235, 305]);
 
   useEffect(() => {
     const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -44,25 +47,36 @@ export default function InteractiveBackground() {
     return () => window.removeEventListener("mousemove", onMove);
   }, [enabled, prefersReducedMotion, rawX, rawY]);
 
-  // Publish the live glow position/hue as CSS variables so the nav bar can
-  // paint the exact same colour as the background behind it (see .site-nav-bg).
+  // Build one multi-colour glow (same palette as the home page: violet/lavender,
+  // rose, peach and teal from the Contact gradient) and publish it as CSS variables.
+  // The page background AND the nav bar both paint --bg-glow, so they always match.
   useEffect(() => {
     if (!enabled || prefersReducedMotion) return;
     const root = document.documentElement;
     const write = () => {
-      root.style.setProperty("--bg-x", `${x.get()}%`);
-      root.style.setProperty("--bg-y", `${y.get()}%`);
-      root.style.setProperty("--bg-hue", `${hue.get()}`);
+      const h = hue.get();
+      const glow = [
+        // lead glow: follows the cursor, hue shifts violet -> indigo -> rose
+        `radial-gradient(680px circle at ${x.get()}% ${y.get()}%, hsla(${h}, 78%, 76%, 0.42), hsla(${h}, 70%, 88%, 0.16) 45%, transparent 75%)`,
+        // rose: trails the cursor, offset to the lower right
+        `radial-gradient(560px circle at ${Math.min(x2.get() + 18, 100)}% ${Math.min(y2.get() + 14, 100)}%, hsla(335, 85%, 82%, 0.34), hsla(335, 80%, 90%, 0.12) 50%, transparent 75%)`,
+        // peach: trails slower, mirrored on the horizontal axis
+        `radial-gradient(520px circle at ${100 - x3.get()}% ${Math.min(y3.get() + 22, 100)}%, hsla(28, 95%, 80%, 0.30), hsla(28, 90%, 90%, 0.10) 50%, transparent 75%)`,
+        // teal: slowest, opposite corner — a cool accent
+        `radial-gradient(600px circle at ${100 - x2.get()}% ${100 - y3.get()}%, hsla(172, 65%, 74%, 0.24), hsla(172, 60%, 88%, 0.08) 50%, transparent 75%)`,
+      ].join(", ");
+      root.style.setProperty("--bg-glow", glow);
+      root.style.setProperty("--bg-hue", `${h}`);
     };
     write();
     root.dataset.liveBg = "1";
-    const unsubs = [x.on("change", write), y.on("change", write), hue.on("change", write)];
+    const unsubs = [x, y, x2, y2, x3, y3, hue].map((v) => v.on("change", write));
     return () => {
       unsubs.forEach((u) => u());
       delete root.dataset.liveBg;
-      ["--bg-x", "--bg-y", "--bg-hue"].forEach((v) => root.style.removeProperty(v));
+      ["--bg-glow", "--bg-hue"].forEach((v) => root.style.removeProperty(v));
     };
-  }, [enabled, prefersReducedMotion, x, y, hue]);
+  }, [enabled, prefersReducedMotion, x, y, x2, y2, x3, y3, hue]);
 
   if (!enabled || prefersReducedMotion) return null;
 
@@ -70,7 +84,7 @@ export default function InteractiveBackground() {
     <motion.div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0"
-      style={{ background }}
+      style={{ backgroundImage: "var(--bg-glow)" }}
     />
   );
 }

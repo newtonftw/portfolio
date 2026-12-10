@@ -51,12 +51,7 @@
    its colour always matches the background behind it. */
 :root[data-live-bg] .site-nav-bg {
   background-color: rgb(249 248 252 / 0.9);
-  background-image: radial-gradient(
-    680px circle at var(--bg-x, 50%) var(--bg-y, 35%),
-    hsla(var(--bg-hue, 262), 78%, 76%, 0.42),
-    hsla(var(--bg-hue, 262), 70%, 88%, 0.16) 45%,
-    transparent 75%
-  );
+  background-image: var(--bg-glow);
   background-attachment: fixed;
   border-color: hsla(var(--bg-hue, 262), 45%, 82%, 0.7);
 }
