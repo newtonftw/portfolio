@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         flex: resolve(__dirname, 'flex/index.html'),
+        localgrocer: resolve(__dirname, 'localgrocer/index.html'),
       },
     },
   },

@@ -74,7 +74,9 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
   const getHref = (item: (typeof NAV_ITEMS)[number]) =>
     item.key === "flex"
       ? "/flex/"
-      : item.key === "home"
+      : item.key === "local-grocer"
+        ? "/localgrocer/"
+        : item.key === "home"
         ? `${base}${base ? "" : "#top"}`
         : `${base}${item.hash ?? ""}`;
 

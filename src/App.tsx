@@ -232,6 +232,7 @@ export default function App() {
                 data-node-id="14:22"
               >
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
+                  <a href="/localgrocer/" aria-label="Open Local Grocer case study" className="absolute inset-0 z-10" />
                   <img
                     alt="Local Grocer"
                     className="size-full object-cover"
@@ -244,7 +245,9 @@ export default function App() {
                     <span>02 / 04</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#20182d] text-[28px] sm:text-[34px] tracking-[-1.25px]">
-                    Local Grocer
+                    <a href="/localgrocer/" className="hover:text-[#5c32a6] transition-colors">
+                      Local Grocer →
+                    </a>
                   </h3>
                   <p className="font-normal leading-[24px] text-[#534b60] text-[16px] sm:text-[18px]">
                     A grocery delivery shopping concept built around browsing and finding everyday staples.
