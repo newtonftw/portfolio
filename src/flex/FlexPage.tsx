@@ -91,7 +91,9 @@ export default function FlexPage() {
               <InformationArchitectureSheet />
             </div>
             <img
-              src="/assets/flex-information-architecture.jpg"
+              src="/assets/flex-information-architecture.png"
+              width={1920}
+              height={1921}
               alt="Flex information architecture: global bar, Dashboard, Automation, Others navigation tree, IA decisions, and primary persona Alex"
               className="hidden h-auto w-full md:block"
               loading="lazy"
