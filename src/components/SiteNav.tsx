@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ShaderFill } from "@figma/expressive-components";
 import {
   setup as setupCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
@@ -43,6 +43,7 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
       ? keyFromHash(window.location.hash, active)
       : active,
   );
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     setSelected(active);
@@ -57,21 +58,31 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [active, base]);
 
+  const getHref = (item: (typeof NAV_ITEMS)[number]) =>
+    item.key === "flex"
+      ? "/flex/"
+      : item.key === "home"
+        ? `${base}${base ? "" : "#top"}`
+        : `${base}${item.hash ?? ""}`;
+
   return (
     <header
       className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-sm border-b border-[#e2dbee]"
       data-node-id="2:19"
       data-name="Navigation"
     >
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-[80px] py-[15px]">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-[80px] py-[12px] sm:py-[15px]">
         <a
           href={`${base}${base ? "" : "#top"}`}
-          onClick={() => base === "" && setSelected("home")}
-          className="flex items-center gap-[14px] shrink-0"
+          onClick={() => {
+            if (base === "") setSelected("home");
+            setMenuOpen(false);
+          }}
+          className="flex items-center gap-[10px] sm:gap-[14px] shrink-0"
           data-node-id="7:93"
           data-name="Personal brand"
         >
-          <div className="relative h-[35px] w-[29px] shrink-0" data-node-id="7:90">
+          <div className="relative h-[32px] w-[26px] sm:h-[35px] sm:w-[29px] shrink-0" data-node-id="7:90">
             <img
               alt="Indrajeet Kumar"
               className="size-full object-cover pointer-events-none"
@@ -79,7 +90,7 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
             />
           </div>
           <p
-            className="font-bold leading-[24px] text-[#20182d] text-[17px] tracking-[-0.35px] whitespace-nowrap"
+            className="font-bold leading-[22px] sm:leading-[24px] text-[#20182d] text-[15px] sm:text-[17px] tracking-[-0.35px] whitespace-nowrap"
             data-node-id="16:2"
           >
             Indrajeet Kumar
@@ -93,17 +104,11 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
         >
           {NAV_ITEMS.map((item) => {
             const isSelected = selected === item.key;
-            const href =
-              item.key === "flex"
-                ? "/flex/"
-                : item.key === "home"
-                  ? `${base}${base ? "" : "#top"}`
-                  : `${base}${item.hash ?? ""}`;
 
             return (
               <a
                 key={item.key}
-                href={href}
+                href={getHref(item)}
                 onClick={() => {
                   if (item.key !== "flex") {
                     setSelected(item.key);
@@ -131,47 +136,117 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
           })}
         </nav>
 
-        <a
-          href={`${base}#contact`}
-          className="relative flex items-center justify-center px-[25px] py-[11px] rounded-[100px] shrink-0 overflow-hidden"
-          data-node-id="2:22"
-          data-name="Contact"
-        >
-          <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[100px]">
-            <div className="absolute bg-[#5c32a6] inset-0 rounded-[100px]" />
-            <ShaderFill
-              className="absolute opacity-20 rounded-[100px]"
-              shader={{
-                setup: setupCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
-                render: renderCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
-                params: {
-                  p02: { x: 0, y: 67, color: { r: 0.4000000059604645, g: 0.5, b: 0.699999988079071, a: 1 } },
-                  p01: { x: 0, y: 33, color: { r: 0.699999988079071, g: 0.30000001192092896, b: 0.6000000238418579, a: 1 } },
-                  p21: { x: 67, y: 33, color: { r: 0.8999999761581421, g: 0.699999988079071, b: 0.44999998807907104, a: 1 } },
-                  p30: { x: 100, y: 0, color: { r: 1, g: 0.8199999928474426, b: 0.4000000059604645, a: 1 } },
-                  p20: { x: 67, y: 0, color: { r: 1, g: 0.8199999928474426, b: 0.41999998688697815, a: 1 } },
-                  p03: { x: 0, y: 100, color: { r: 0.019999999552965164, g: 0.8399999737739563, b: 0.6299999952316284, a: 1 } },
-                  tessellation: 128,
-                  p33: { x: 100, y: 100, color: { r: 0.07000000029802322, g: 0.5400000214576721, b: 0.699999988079071, a: 1 } },
-                  p00: { x: 0, y: 0, color: { r: 1, g: 0.41999998688697815, b: 0.41999998688697815, a: 1 } },
-                  p23: { x: 67, y: 100, color: { r: 0.10000000149011612, g: 0.6000000238418579, b: 0.699999988079071, a: 1 } },
-                  p12: { x: 33, y: 67, color: { r: 0.3499999940395355, g: 0.6499999761581421, b: 0.6499999761581421, a: 1 } },
-                  p22: { x: 67, y: 67, color: { r: 0.20000000298023224, g: 0.6499999761581421, b: 0.550000011920929, a: 1 } },
-                  p32: { x: 100, y: 67, color: { r: 0.10000000149011612, g: 0.550000011920929, b: 0.699999988079071, a: 1 } },
-                  p13: { x: 33, y: 100, color: { r: 0.10000000149011612, g: 0.699999988079071, b: 0.6499999761581421, a: 1 } },
-                  p10: { x: 33, y: 0, color: { r: 1, g: 0.6399999856948853, b: 0.41999998688697815, a: 1 } },
-                  p11: { x: 33, y: 33, color: { r: 0.800000011920929, g: 0.550000011920929, b: 0.5, a: 1 } },
-                  p31: { x: 100, y: 33, color: { r: 0.5, g: 0.699999988079071, b: 0.3499999940395355, a: 1 } },
-                },
-                manifest: manifestCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
-              }}
-            />
-          </div>
-          <p className="relative z-10 font-bold leading-[20px] text-[15px] text-white whitespace-nowrap">
-            Contact
-          </p>
-        </a>
+        <div className="flex items-center gap-2 shrink-0">
+          <a
+            href={`${base}#contact`}
+            onClick={() => setMenuOpen(false)}
+            className="relative flex items-center justify-center px-4 sm:px-[25px] py-[9px] sm:py-[11px] rounded-[100px] shrink-0 overflow-hidden"
+            data-node-id="2:22"
+            data-name="Contact"
+          >
+            <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[100px]">
+              <div className="absolute bg-[#5c32a6] inset-0 rounded-[100px]" />
+              <ShaderFill
+                className="absolute opacity-20 rounded-[100px]"
+                shader={{
+                  setup: setupCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
+                  render: renderCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
+                  params: {
+                    p02: { x: 0, y: 67, color: { r: 0.4000000059604645, g: 0.5, b: 0.699999988079071, a: 1 } },
+                    p01: { x: 0, y: 33, color: { r: 0.699999988079071, g: 0.30000001192092896, b: 0.6000000238418579, a: 1 } },
+                    p21: { x: 67, y: 33, color: { r: 0.8999999761581421, g: 0.699999988079071, b: 0.44999998807907104, a: 1 } },
+                    p30: { x: 100, y: 0, color: { r: 1, g: 0.8199999928474426, b: 0.4000000059604645, a: 1 } },
+                    p20: { x: 67, y: 0, color: { r: 1, g: 0.8199999928474426, b: 0.41999998688697815, a: 1 } },
+                    p03: { x: 0, y: 100, color: { r: 0.019999999552965164, g: 0.8399999737739563, b: 0.6299999952316284, a: 1 } },
+                    tessellation: 128,
+                    p33: { x: 100, y: 100, color: { r: 0.07000000029802322, g: 0.5400000214576721, b: 0.699999988079071, a: 1 } },
+                    p00: { x: 0, y: 0, color: { r: 1, g: 0.41999998688697815, b: 0.41999998688697815, a: 1 } },
+                    p23: { x: 67, y: 100, color: { r: 0.10000000149011612, g: 0.6000000238418579, b: 0.699999988079071, a: 1 } },
+                    p12: { x: 33, y: 67, color: { r: 0.3499999940395355, g: 0.6499999761581421, b: 0.6499999761581421, a: 1 } },
+                    p22: { x: 67, y: 67, color: { r: 0.20000000298023224, g: 0.6499999761581421, b: 0.550000011920929, a: 1 } },
+                    p32: { x: 100, y: 67, color: { r: 0.10000000149011612, g: 0.550000011920929, b: 0.699999988079071, a: 1 } },
+                    p13: { x: 33, y: 100, color: { r: 0.10000000149011612, g: 0.699999988079071, b: 0.6499999761581421, a: 1 } },
+                    p10: { x: 33, y: 0, color: { r: 1, g: 0.6399999856948853, b: 0.41999998688697815, a: 1 } },
+                    p11: { x: 33, y: 33, color: { r: 0.800000011920929, g: 0.550000011920929, b: 0.5, a: 1 } },
+                    p31: { x: 100, y: 33, color: { r: 0.5, g: 0.699999988079071, b: 0.3499999940395355, a: 1 } },
+                  },
+                  manifest: manifestCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
+                }}
+              />
+            </div>
+            <p className="relative z-10 font-bold leading-[20px] text-[14px] sm:text-[15px] text-white whitespace-nowrap">
+              Contact
+            </p>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="flex md:hidden size-[38px] items-center justify-center rounded-[100px] border border-[#e2dbee] bg-white text-[#20182d] transition-colors hover:bg-[#eee7fb]"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              {menuOpen ? (
+                <path
+                  d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M3 5H15M3 9H15M3 13H15"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
+
+      {/* Mobile navigation drawer */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            aria-label="Mobile navigation"
+            className="overflow-hidden border-t border-[#e2dbee] bg-white md:hidden"
+          >
+            <div className="flex flex-wrap gap-2 px-4 py-3">
+              {NAV_ITEMS.map((item) => {
+                const isSelected = selected === item.key;
+
+                return (
+                  <a
+                    key={item.key}
+                    href={getHref(item)}
+                    onClick={() => {
+                      if (item.key !== "flex") {
+                        setSelected(item.key);
+                      }
+                      setMenuOpen(false);
+                    }}
+                    aria-current={isSelected ? "page" : undefined}
+                    className={`rounded-[100px] px-[14px] py-[9px] text-[14px] leading-[18px] transition-colors ${
+                      isSelected
+                        ? "bg-[#eee7fb] font-bold text-[#5c32a6]"
+                        : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

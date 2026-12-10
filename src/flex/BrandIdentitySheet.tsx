@@ -94,17 +94,17 @@ export default function BrandIdentitySheet() {
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#534b60]">
             Primary Lockup
           </p>
-          <div className="relative flex flex-1 items-center justify-center rounded-[12px] border border-[#e5e7eb] bg-white px-6 py-12">
+          <div className="relative flex flex-1 items-center justify-center rounded-[12px] border border-[#e5e7eb] bg-white px-4 py-8 sm:px-6 sm:py-12">
             {/* Subtle corner registration marks */}
             <span className="absolute left-3 top-3 size-2 border-l border-t border-[#d1d5db]" />
             <span className="absolute right-3 top-3 size-2 border-r border-t border-[#d1d5db]" />
             <span className="absolute bottom-3 left-3 size-2 border-b border-l border-[#d1d5db]" />
             <span className="absolute bottom-3 right-3 size-2 border-b border-r border-[#d1d5db]" />
 
-            <div className="flex items-center gap-5">
-              <FlexMark size={72} />
+            <div className="flex items-center gap-3.5 sm:gap-5">
+              <FlexMark size={56} />
               <span
-                className="text-[28px] font-extrabold tracking-[0.26em] text-[#111111] sm:text-[32px]"
+                className="text-[24px] font-extrabold tracking-[0.26em] text-[#111111] sm:text-[32px]"
                 style={{ fontFamily: "'Manrope', 'Inter', sans-serif" }}
               >
                 FLEX
@@ -155,11 +155,11 @@ export default function BrandIdentitySheet() {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center gap-4 text-[10px] font-medium text-[#6b7280]">
+              <div className="mt-5 flex items-center gap-2 text-[10px] font-medium text-[#6b7280] sm:gap-4">
                 <span>R20</span>
-                <span className="h-px w-12 bg-[#9ca3af]" />
+                <span className="h-px w-6 bg-[#9ca3af] sm:w-12" />
                 <span>W ≈ 2.74H</span>
-                <span className="h-px w-12 bg-[#9ca3af]" />
+                <span className="h-px w-6 bg-[#9ca3af] sm:w-12" />
                 <span>45°</span>
               </div>
             </div>

@@ -65,23 +65,23 @@ export default function App() {
         <SiteNav active="home" />
 
         {/* Main Content */}
-        <main id="top" className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0 py-10 sm:py-14 lg:py-[64px] flex flex-col gap-16 lg:gap-[88px]">
+        <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-8 sm:py-14 lg:py-[64px] flex flex-col gap-12 sm:gap-16 lg:gap-[88px]">
           {/* Introduction Hero */}
           <section
-            className="bg-[#eee7fb] rounded-[24px] sm:rounded-[30px] p-6 sm:p-10 lg:p-[48px]"
+            className="bg-[#eee7fb] rounded-[22px] sm:rounded-[30px] p-5 sm:p-10 lg:p-[48px]"
             data-node-id="11:200"
             data-name="Introduction"
           >
             <div
-              className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12"
+              className="flex flex-col lg:flex-row items-center justify-between gap-7 lg:gap-12"
               data-node-id="11:199"
             >
               <div
-                className="flex flex-col gap-[17px] items-start w-full lg:w-[573px]"
+                className="flex flex-col gap-[14px] sm:gap-[17px] items-start w-full lg:w-[573px]"
                 data-node-id="11:142"
               >
                 <motion.p
-                  className="font-bold leading-[22px] text-[#5c32a6] text-[14px] sm:text-[15px] tracking-[2.1px]"
+                  className="font-bold leading-[22px] text-[#5c32a6] text-[13px] sm:text-[15px] tracking-[2.1px]"
                   data-node-id="11:139"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -91,7 +91,7 @@ export default function App() {
                 </motion.p>
 
                 <motion.div
-                  className="font-bold text-[#20182d] text-5xl sm:text-7xl lg:text-[86px] tracking-[-2px] lg:tracking-[-5px] leading-[1.02] lg:leading-[85px]"
+                  className="font-bold text-[#20182d] text-[40px] sm:text-7xl lg:text-[86px] tracking-[-1.8px] lg:tracking-[-5px] leading-[1.04] lg:leading-[85px]"
                   data-node-id="8:104"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -102,7 +102,7 @@ export default function App() {
                 </motion.div>
 
                 <motion.p
-                  className="font-medium leading-[1.38] lg:leading-[33px] text-[#20182d] text-xl sm:text-[24px] tracking-[-0.42px]"
+                  className="font-medium leading-[1.38] lg:leading-[33px] text-[#20182d] text-lg sm:text-[24px] tracking-[-0.42px]"
                   data-node-id="11:439"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -123,7 +123,7 @@ export default function App() {
               </div>
 
               <motion.div
-                className="relative h-[300px] sm:h-[380px] lg:h-[432px] w-full lg:w-[500px] rounded-[22px] overflow-hidden shrink-0"
+                className="relative h-[260px] sm:h-[380px] lg:h-[432px] w-full lg:w-[500px] rounded-[22px] overflow-hidden shrink-0"
                 data-node-id="8:102"
                 data-name="Mountain portrait"
                 style={{ transformOrigin: "50% 50%" }}
@@ -394,7 +394,7 @@ export default function App() {
           {/* Contact Invitation */}
           <section
             id="contact"
-            className="flex flex-col justify-between gap-8 rounded-[24px] sm:rounded-[28px] p-8 sm:p-12 lg:px-[48px] lg:pt-[42px] lg:pb-[38px]"
+            className="flex flex-col justify-between gap-6 sm:gap-8 rounded-[22px] sm:rounded-[28px] p-6 sm:p-12 lg:px-[48px] lg:pt-[42px] lg:pb-[38px]"
             data-node-id="14:4"
             style={{
               backgroundImage:
@@ -405,10 +405,10 @@ export default function App() {
               <p className="font-bold leading-[18px] text-[#e4d4ff] text-[13px] tracking-[1.65px]">
                 03 / CONTACT
               </p>
-              <h2 className="font-bold leading-[1.1] lg:leading-[75px] text-4xl sm:text-5xl lg:text-[68px] text-white tracking-[-2px] lg:tracking-[-3.6px]">
+              <h2 className="font-bold leading-[1.1] lg:leading-[75px] text-[34px] sm:text-5xl lg:text-[68px] text-white tracking-[-1.5px] lg:tracking-[-3.6px]">
                 Let’s work together.
               </h2>
-              <p className="font-normal leading-[1.4] lg:leading-[32px] text-[#f0e5ff] text-lg sm:text-[23px]">
+              <p className="font-normal leading-[1.45] lg:leading-[32px] text-[#f0e5ff] text-base sm:text-[23px]">
                 Have a project in mind? I’d love to hear what you’re building.
               </p>
             </div>
