@@ -47,6 +47,18 @@ export default function FlexPage() {
 
           <motion.section
             {...fadeUp}
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+          >
+            <img
+              src="/assets/flex-brand-identity.png"
+              alt="Flex brand identity and logo specifications"
+              className="block h-auto w-full"
+              loading="lazy"
+            />
+          </motion.section>
+
+          <motion.section
+            {...fadeUp}
             className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3"
           >
             {[
