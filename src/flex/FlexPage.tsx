@@ -1,4 +1,5 @@
 import { motion, MotionConfig } from "motion/react";
+import BackToTop from "./BackToTop";
 import BrandIdentitySheet from "./BrandIdentitySheet";
 import DesignSystemSheet from "./DesignSystemSheet";
 import FlexCursor from "./FlexCursor";
@@ -22,6 +23,7 @@ export default function FlexPage() {
     <MotionConfig reducedMotion="user">
       <div className="flex-cursor min-h-screen w-full overflow-x-hidden bg-[#f9f8fc]">
         <FlexCursor />
+        <BackToTop />
         <SiteNav active="flex" base="/" />
 
         <main className="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-12 lg:px-[80px] lg:pt-20">
