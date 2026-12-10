@@ -1,0 +1,104 @@
+import { motion, MotionConfig } from "motion/react";
+
+const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.6, ease: EASE },
+};
+
+export default function FlexPage() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen w-full overflow-x-hidden bg-[#f9f8fc]">
+        <header className="sticky top-0 z-30 w-full border-b border-[#e2dbee] bg-white/95 backdrop-blur-sm">
+          <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-[15px] sm:px-8 lg:px-[80px]">
+            <a
+              href="/"
+              className="text-[15px] font-bold text-[#5c32a6] transition-colors hover:text-[#20182d]"
+            >
+              ← Back to portfolio
+            </a>
+            <span className="text-[15px] font-medium text-[#534b60]">
+              Indrajeet Kumar
+            </span>
+          </div>
+        </header>
+
+        <main className="mx-auto max-w-[1440px] px-4 pb-24 pt-12 sm:px-8 lg:px-[80px] lg:pt-20">
+          <motion.section {...fadeUp} className="max-w-[900px]">
+            <p className="text-[13px] font-bold uppercase tracking-[1.65px] text-[#5c32a6]">
+              SaaS Dashboard · 01 / 04
+            </p>
+            <h1 className="mt-3 text-6xl font-bold leading-[1.05] tracking-[-2px] text-[#20182d] sm:text-7xl lg:text-[96px] lg:tracking-[-4px]">
+              Flex
+            </h1>
+            <p className="mt-6 text-[18px] leading-[28px] text-[#534b60] sm:text-[20px]">
+              A B2B SaaS operational command center and analytics dashboard
+              unifying CRM, invoicing, project tracking, and resource planning
+              into one modular workspace.
+            </p>
+          </motion.section>
+
+          <motion.section
+            {...fadeUp}
+            className="mt-12 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-16"
+          >
+            <img
+              src="/assets/flex-cover.gif"
+              alt="Flex dashboard preview"
+              className="block aspect-video w-full object-cover"
+              loading="eager"
+            />
+          </motion.section>
+
+          <motion.section
+            {...fadeUp}
+            className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3"
+          >
+            {[
+              ["Role", "Product & UI/UX design"],
+              ["Type", "B2B SaaS dashboard"],
+              ["Scope", "CRM, invoicing, projects, resource planning"],
+            ].map(([label, value]) => (
+              <div
+                key={label}
+                className="rounded-[22px] border border-[#e2dbee] bg-white px-[25px] py-[22px]"
+              >
+                <p className="text-[13px] font-bold uppercase tracking-[1.65px] text-[#5c32a6]">
+                  {label}
+                </p>
+                <p className="mt-2 text-[20px] font-bold leading-[28px] tracking-[-0.5px] text-[#20182d]">
+                  {value}
+                </p>
+              </div>
+            ))}
+          </motion.section>
+
+          <motion.section {...fadeUp} className="mt-20 max-w-[900px]">
+            <h2 className="text-4xl font-bold leading-[1.1] tracking-[-2px] text-[#20182d] sm:text-5xl">
+              The idea
+            </h2>
+            <p className="mt-5 text-[18px] leading-[28px] text-[#534b60]">
+              Teams usually juggle separate tools for customers, invoices,
+              projects, and staffing. Flex pulls them into a single modular
+              workspace so the whole operation can be read and run from one
+              place.
+            </p>
+          </motion.section>
+
+          <motion.div {...fadeUp} className="mt-16">
+            <a
+              href="/"
+              className="inline-flex items-center rounded-[100px] bg-[#5c32a6] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#20182d]"
+            >
+              ← See more projects
+            </a>
+          </motion.div>
+        </main>
+      </div>
+    </MotionConfig>
+  );
+}

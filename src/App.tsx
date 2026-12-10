@@ -107,7 +107,7 @@ export default function App() {
                 Home
               </a>
               <a
-                href="#flex"
+                href="/flex/"
                 className="flex items-center justify-center px-[16px] py-[11px] rounded-[100px] font-medium leading-[20px] text-[#534b60] hover:text-[#20182d] text-[15px] whitespace-nowrap transition-colors"
                 data-node-id="7:94"
               >
@@ -313,6 +313,7 @@ export default function App() {
                         "linear-gradient(122.029deg, rgb(225, 208, 255) 0%, rgb(180, 154, 242) 100%)",
                     }}
                   />
+                  <a href="/flex/" aria-label="Open Flex case study" className="absolute inset-0 z-10" />
                   <img
                     alt="Flex SaaS Dashboard"
                     className="absolute inset-0 size-full object-cover"
@@ -325,7 +326,9 @@ export default function App() {
                     <span>01 / 04</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#20182d] text-[28px] sm:text-[34px] tracking-[-1.25px]">
-                    Flex
+                    <a href="/flex/" className="hover:text-[#5c32a6] transition-colors">
+                      Flex →
+                    </a>
                   </h3>
                   <p className="font-normal leading-[24px] text-[#534b60] text-[16px] sm:text-[18px]">
                     A B2B SaaS operational command center and analytics dashboard unifying CRM, invoicing, project tracking, and resource planning into one modular workspace.
