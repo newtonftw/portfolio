@@ -1,6 +1,7 @@
 import { motion, MotionConfig } from "motion/react";
 import BrandIdentitySheet from "./BrandIdentitySheet";
 import FlexCursor from "./FlexCursor";
+import InformationArchitectureSheet from "./InformationArchitectureSheet";
 import ProblemsSolutionSheet from "./ProblemsSolutionSheet";
 import SiteNav from "../components/SiteNav";
 import UserFlowSheet from "./UserFlowSheet";
@@ -79,6 +80,23 @@ export default function FlexPage() {
             className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
           >
             <UserFlowSheet />
+          </motion.section>
+
+          {/* Information architecture — crisp SVG/Tailwind on mobile, full image on desktop */}
+          <motion.section
+            {...fadeUp}
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+          >
+            <div className="md:hidden">
+              <InformationArchitectureSheet />
+            </div>
+            <img
+              src="/assets/flex-information-architecture.jpg"
+              alt="Flex information architecture: global bar, Dashboard, Automation, Others navigation tree, IA decisions, and primary persona Alex"
+              className="hidden h-auto w-full md:block"
+              loading="lazy"
+              decoding="async"
+            />
           </motion.section>
 
           <motion.section
