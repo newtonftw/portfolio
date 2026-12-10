@@ -29,7 +29,14 @@ export default function FlexPage() {
               SaaS Dashboard · 01 / 04
             </p>
             <h1 className="mt-3 text-5xl font-bold leading-[1.05] tracking-[-2px] text-[#20182d] sm:text-7xl lg:text-[96px] lg:tracking-[-4px]">
-              Flex
+              <a
+                href="https://new-ten-ebon-92.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#5c32a6]"
+              >
+                Flex
+              </a>
             </h1>
             <p className="mt-4 text-[16px] leading-[26px] text-[#534b60] sm:mt-6 sm:text-[20px] sm:leading-[28px]">
               A B2B SaaS operational command center and analytics dashboard
