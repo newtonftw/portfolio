@@ -10,10 +10,6 @@ const img549036GoogleDriveVf6C32645Dd8F1 = "/assets/flex/8281dee673d0a456.png";
 const imgLogo = "/assets/flex/ec860c6a27e5b83c.png";
 const imgFlexWord = "/assets/flex/b0b5a366c6eefffe.png";
 const imgFreeMacBookProProledXdrDisplayMockup1 = "/assets/flex/751319a83fd57743.png";
-const imgLine4 = "/assets/flex/2a2877de7fc41a08.svg";
-const imgLine7 = "/assets/flex/c3a41de09c78132e.svg";
-const imgLine8 = "/assets/flex/8add975578187409.svg";
-const imgLine5 = "/assets/flex/2a9653a0b576cc98.svg";
 const imgEllipse10 = "/assets/flex/ae531031f462714c.svg";
 const imgVector1 = "/assets/flex/1d344dc6d5807823.svg";
 const imgVector2 = "/assets/flex/34479631e6f671ec.svg";
@@ -31,34 +27,10 @@ interface FlexPageProps {
   onNavigateHome: () => void;
 }
 
-export default function FlexPage({ onNavigateHome }: FlexPageProps) {
+export default function FlexPage({ onNavigateHome: _onNavigateHome }: FlexPageProps) {
   return (
-    <main className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-0 py-8 sm:py-12 flex flex-col gap-12 lg:gap-16">
-      {/* Top breadcrumb / back */}
-      <motion.div
-        className="flex flex-wrap items-center justify-between gap-4"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: SECTION_EASE }}
-      >
-        <div className="flex flex-col gap-1">
-          <p className="font-bold text-[#5c32a6] text-[13px] tracking-[1.65px] uppercase">
-            01 / 04 · SaaS Dashboard
-          </p>
-          <h1 className="font-bold text-[#20182d] text-3xl sm:text-5xl tracking-[-1.8px]">
-            Flex — AI Automation &amp; SaaS Dashboard
-          </h1>
-        </div>
-        <button
-          type="button"
-          onClick={onNavigateHome}
-          className="cursor-pointer rounded-[100px] border border-[#e2dbee] bg-white px-5 py-2.5 text-[15px] font-medium text-[#20182d] hover:bg-[#eee7fb] hover:text-[#5c32a6] transition-colors"
-        >
-          ← Back to Home
-        </button>
-      </motion.div>
-
-      {/* Figma Cover Frame (161:1070) — 1920x1080 responsive canvas */}
+    <main className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 py-8 sm:py-12 flex items-center justify-center">
+      {/* Figma Cover Frame (161:1070) — 1920x1080 looping animation */}
       <section
         aria-label="Flex SaaS Dashboard Cover"
         className="relative w-full aspect-[1920/1080] overflow-hidden rounded-[20px] sm:rounded-[30px] border border-[#e2dbee] bg-[#f7f7f7] shadow-[0px_20px_50px_0px_rgba(32,24,45,0.08)]"
@@ -94,10 +66,6 @@ export default function FlexPage({ onNavigateHome }: FlexPageProps) {
             </div>
             <p className="text-[10px] font-medium text-black leading-none">AI Agent</p>
           </div>
-          <img alt="" className="hidden" src={imgLine4} />
-          <img alt="" className="hidden" src={imgLine7} />
-          <img alt="" className="hidden" src={imgLine8} />
-          <img alt="" className="hidden" src={imgLine5} />
         </div>
 
         {/* Central glass card (161:1093) */}
@@ -195,17 +163,21 @@ export default function FlexPage({ onNavigateHome }: FlexPageProps) {
           </div>
         </div>
 
-        {/* MacBook Pro Mockup (161:1092) — slides up on load with Figma bezier */}
+        {/* MacBook Pro Mockup (161:1092) — 5.603s loop matching Figma timeline cohort */}
         <motion.div
           className="absolute left-[-11.3%] top-[-17.68%] w-[99.11%] h-[132.13%] pointer-events-none"
           data-node-id="161:1092"
           data-name="Free MacBook Pro PROLED XDR Display Mockup 1"
           style={{ transformOrigin: "50% 50%" }}
-          initial={{ y: "60%", opacity: 0 }}
-          animate={{ y: "0%", opacity: 1 }}
+          initial={{ y: "85%" }}
+          animate={{ y: ["85%", "0%", "0%"] }}
           transition={{
-            y: { duration: 1.0, ease: MOCKUP_EASE },
-            opacity: { duration: 0.5, ease: SECTION_EASE },
+            y: {
+              duration: 5.603,
+              times: [0, 0.1774, 1],
+              ease: [MOCKUP_EASE, "linear"],
+              repeat: Infinity,
+            },
           }}
         >
           <img
@@ -215,45 +187,6 @@ export default function FlexPage({ onNavigateHome }: FlexPageProps) {
           />
         </motion.div>
       </section>
-
-      {/* Scroll-triggered Project Summary */}
-      <motion.section
-        className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6, ease: SECTION_EASE }}
-      >
-        <div className="bg-white border border-[#e2dbee] rounded-[20px] p-6 flex flex-col gap-2">
-          <p className="font-bold text-[#5c32a6] text-[13px] tracking-[1.65px]">OVERVIEW</p>
-          <h2 className="font-bold text-[#20182d] text-[24px] tracking-[-0.6px]">
-            Unified AI Workspace
-          </h2>
-          <p className="text-[#534b60] text-[16px] leading-[24px]">
-            A B2B SaaS operational command center unifying AI workflows, token usage analytics, execution logs, and cost tracking.
-          </p>
-        </div>
-
-        <div className="bg-white border border-[#e2dbee] rounded-[20px] p-6 flex flex-col gap-2">
-          <p className="font-bold text-[#5c32a6] text-[13px] tracking-[1.65px]">KEY METRICS</p>
-          <h2 className="font-bold text-[#20182d] text-[24px] tracking-[-0.6px]">
-            Real-time Telemetry
-          </h2>
-          <p className="text-[#534b60] text-[16px] leading-[24px]">
-            Tracks 12.4K+ runs, 98.7% success rate, and per-model token spend across GPT-4o, Claude 3.5 Sonnet, and custom agents.
-          </p>
-        </div>
-
-        <div className="bg-white border border-[#e2dbee] rounded-[20px] p-6 flex flex-col gap-2">
-          <p className="font-bold text-[#5c32a6] text-[13px] tracking-[1.65px]">MOTION</p>
-          <h2 className="font-bold text-[#20182d] text-[24px] tracking-[-0.6px]">
-            Figma-Faithful Timing
-          </h2>
-          <p className="text-[#534b60] text-[16px] leading-[24px]">
-            Preserves the 5.603s logo rotation loop and MacBook Pro entrance curve directly from the Flex Figma cover file.
-          </p>
-        </div>
-      </motion.section>
     </main>
   );
 }
