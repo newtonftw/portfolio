@@ -146,6 +146,22 @@ export default function FlexPage() {
             />
           </motion.section>
 
+          {/* Screen 2 — exported directly from Figma at 2x resolution */}
+          <motion.section
+            {...fadeUp}
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+          >
+            <img
+              src="/assets/flex-screen-2.png"
+              width={1920}
+              height={13214}
+              alt="Flex Screen 2: dashboard, workflows, executions, schedules, and analytics screens showcase"
+              className="block h-auto w-full"
+              loading="lazy"
+              decoding="async"
+            />
+          </motion.section>
+
           <motion.section
             {...fadeUp}
             className="mt-10 grid grid-cols-1 gap-4 sm:mt-16 sm:gap-8 md:grid-cols-3"
