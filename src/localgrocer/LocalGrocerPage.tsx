@@ -1,26 +1,13 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import InteractiveBackground from "../components/InteractiveBackground";
-import BackToTop from "../flex/BackToTop";
 import SiteNav from "../components/SiteNav";
 import LocalGrocerCursor from "./LocalGrocerCursor";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
 
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: "some" as const },
-  transition: { duration: 0.5, ease: EASE },
-};
-
 export default function LocalGrocerPage() {
   const [slide, setSlide] = useState<1 | 2>(1);
-
-  const goToSlide = (next: 1 | 2) => {
-    setSlide(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   // Match the overscroll / page background to the Local Grocer palette.
   useEffect(() => {
@@ -33,76 +20,65 @@ export default function LocalGrocerPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex-cursor min-h-screen w-full overflow-x-hidden bg-[#f6f9f4]">
+      <div className="flex-cursor relative h-[100dvh] w-full overflow-hidden bg-[#f6f9f4]">
         <InteractiveBackground palette="localgrocer" />
         <LocalGrocerCursor />
-        <BackToTop variant="green" />
         <SiteNav active="local-grocer" base="/" theme="localgrocer" />
 
-        <main className="relative z-10 mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-12 lg:px-[80px] lg:pt-20">
-          <motion.section {...fadeUp} className="max-w-[900px]">
-            <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#217a4b] sm:text-[13px]">
-              <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#91be44]" />
-              Grocery · 02 / 04
-            </p>
-            <h1 className="mt-3 text-5xl font-bold leading-[1.05] tracking-[-2px] text-[#134030] sm:text-7xl lg:text-[96px] lg:tracking-[-4px]">
-              Local Grocer
-            </h1>
-            <p className="mt-4 text-[16px] leading-[26px] text-[#4a6358] sm:mt-6 sm:text-[20px] sm:leading-[28px]">
-              A grocery delivery shopping app built around browsing and
-              finding everyday staples.
-            </p>
-          </motion.section>
-        </main>
+        {/* Both slides stacked on the same page; manual scrolling is locked */}
+        <motion.div
+          animate={{ y: slide === 1 ? "0%" : "-50%" }}
+          transition={{ duration: 0.65, ease: EASE }}
+          className="relative z-10 flex h-[200dvh] w-full flex-col"
+        >
+          {/* Slide 1 */}
+          <section className="flex h-[100dvh] w-full shrink-0 flex-col justify-between overflow-hidden pt-4 sm:pt-8">
+            <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[80px]">
+              <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#217a4b] sm:text-[13px]">
+                <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#91be44]" />
+                Grocery · 02 / 04
+              </p>
+              <h1 className="mt-2 text-4xl font-bold leading-[1.05] tracking-[-2px] text-[#134030] sm:mt-3 sm:text-6xl lg:text-[84px] lg:tracking-[-4px]">
+                Local Grocer
+              </h1>
+              <p className="mt-2 max-w-[900px] text-[15px] leading-[24px] text-[#4a6358] sm:mt-4 sm:text-[19px] sm:leading-[28px]">
+                A grocery delivery shopping app built around browsing and
+                finding everyday staples.
+              </p>
+            </div>
 
-        {/* Active slide — only the fixed on-screen button can switch slides */}
-        <section className="relative z-10 w-full overflow-hidden pb-24">
-          <AnimatePresence mode="wait" initial={false}>
-            {slide === 1 ? (
-              <motion.div
-                key="slide-1"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -24 }}
-                transition={{ duration: 0.35, ease: EASE }}
-              >
-                <video
-                  src="/assets/local-grocer-slide-1.mp4"
-                  poster="/assets/local-grocer-slide-1.png"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  aria-label="Local Grocer first slide"
-                  className="block h-auto w-full"
-                />
-              </motion.div>
-            ) : (
-              <motion.div
-                key="slide-2"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -24 }}
-                transition={{ duration: 0.35, ease: EASE }}
-              >
-                <img
-                  src="/assets/local-grocer-slide-2.gif"
-                  alt="Local Grocer second slide"
-                  className="block h-auto w-full"
-                  loading="eager"
-                  decoding="async"
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </section>
+            <div className="w-full flex-1 overflow-hidden flex items-center">
+              <video
+                src="/assets/local-grocer-slide-1.mp4"
+                poster="/assets/local-grocer-slide-1.png"
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-label="Local Grocer first slide"
+                className="block max-h-full w-full object-contain"
+              />
+            </div>
+          </section>
+
+          {/* Slide 2 */}
+          <section className="flex h-[100dvh] w-full shrink-0 items-center justify-center overflow-hidden">
+            <img
+              src="/assets/local-grocer-slide-2.gif"
+              alt="Local Grocer second slide"
+              className="block max-h-full w-full object-contain"
+              loading="eager"
+              decoding="async"
+            />
+          </section>
+        </motion.div>
 
         {/* Fixed on-screen slide button: ↓ on Slide 1, ↑ on Slide 2 */}
         <div className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2">
           {slide === 1 ? (
             <button
               type="button"
-              onClick={() => goToSlide(2)}
+              onClick={() => setSlide(2)}
               aria-label="Go down to second slide"
               title="Next slide"
               className="flex size-[56px] items-center justify-center rounded-full bg-[#217a4b] text-white shadow-[0_14px_30px_-10px_rgba(19,64,48,0.55)] transition-all hover:scale-105 hover:bg-[#134030] sm:size-[64px]"
@@ -126,7 +102,7 @@ export default function LocalGrocerPage() {
           ) : (
             <button
               type="button"
-              onClick={() => goToSlide(1)}
+              onClick={() => setSlide(1)}
               aria-label="Go up to first slide"
               title="Previous slide"
               className="flex size-[56px] items-center justify-center rounded-full border border-[#dde8d8] bg-white text-[#217a4b] shadow-[0_14px_30px_-10px_rgba(19,64,48,0.35)] transition-all hover:scale-105 hover:bg-[#eef5ea] sm:size-[64px]"
