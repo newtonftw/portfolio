@@ -63,7 +63,7 @@ export default function LocalGrocerPage() {
         </motion.section>
 
         {/* Second slide — edge-to-edge GIF */}
-        <motion.section {...fadeUp} className="relative z-10 mt-8 w-full lg:mt-12">
+        <motion.section {...fadeUp} className="relative z-10 w-full">
           <img
             src="/assets/local-grocer-slide-2.gif"
             alt="Local Grocer second slide"
