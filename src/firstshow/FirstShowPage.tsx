@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 import BackToTop from "../flex/BackToTop";
 import SiteNav from "../components/SiteNav";
@@ -13,6 +13,26 @@ const fadeUp = {
   viewport: { once: true, amount: "some" as const },
   transition: { duration: 0.5, ease: EASE },
 };
+
+const SLIDES = Array.from({ length: 22 }, (_, i) => i + 1);
+
+function SlideImage({ num }: { num: number }) {
+  const [ext, setExt] = useState<"gif" | "png">("gif");
+  return (
+    <motion.section {...fadeUp} className="relative z-10 w-full">
+      <img
+        src={`/assets/first-show-slide-${num}.${ext}`}
+        alt={`First Show slide ${num}`}
+        className="block h-auto w-full"
+        loading="lazy"
+        decoding="async"
+        onError={() => {
+          if (ext === "gif") setExt("png");
+        }}
+      />
+    </motion.section>
+  );
+}
 
 export default function FirstShowPage() {
   useEffect(() => {
@@ -45,6 +65,11 @@ export default function FirstShowPage() {
             </p>
           </motion.section>
         </main>
+
+        {/* Slides 1–22 — edge-to-edge (.gif or .png) */}
+        {SLIDES.map((num) => (
+          <SlideImage key={num} num={num} />
+        ))}
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-[80px] flex flex-col gap-12">
           <div>
