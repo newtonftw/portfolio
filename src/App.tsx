@@ -1,6 +1,5 @@
 import { motion, MotionConfig } from "motion/react";
 import FigmaOrbit from "./components/FigmaOrbit";
-import AskAboutWork from "./components/AskAboutWork";
 import HomeCursor from "./components/HomeCursor";
 import InteractiveBackground from "./components/InteractiveBackground";
 import SiteNav from "./components/SiteNav";
@@ -499,7 +498,6 @@ export default function App() {
             </div>
           </footer>
         </main>
-        <AskAboutWork />
       </div>
     </MotionConfig>
   );

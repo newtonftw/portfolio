@@ -1,5 +1,6 @@
 import { Component, type ReactNode, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import AskAboutWork from "./AskAboutWork";
 import { ShaderFill } from "@figma/expressive-components";
 import {
   setup as setupCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
@@ -135,6 +136,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             : `${base}${item.hash ?? ""}`;
 
   return (
+    <>
     <header
       className={`sticky top-0 z-30 w-full backdrop-blur-sm border-b ${
         brand ? `site-nav-bg ${brand.header}` : "site-nav-bg bg-white/95 border-[#e2dbee]"
@@ -371,5 +373,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
         )}
       </AnimatePresence>
     </header>
+    <AskAboutWork theme={theme} />
+    </>
   );
 }
