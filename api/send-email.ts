@@ -1,6 +1,6 @@
 type ApiReq = {
   method?: string;
-  body?: { name?: string; email?: string; message?: string } | string;
+  body?: { name?: string; email?: string; subject?: string; message?: string } | string;
 };
 
 type ApiRes = {
@@ -25,6 +25,7 @@ export default async function handler(req: ApiReq, res: ApiRes) {
     typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body ?? {};
   const name = typeof parsedBody.name === "string" ? parsedBody.name.trim() : "";
   const email = typeof parsedBody.email === "string" ? parsedBody.email.trim() : "";
+  const subject = typeof parsedBody.subject === "string" ? parsedBody.subject.trim() : "";
   const message = typeof parsedBody.message === "string" ? parsedBody.message.trim() : "";
 
   if (!name || !email || !message) {
@@ -42,7 +43,7 @@ export default async function handler(req: ApiReq, res: ApiRes) {
         from: "Toki Moki <onboarding@resend.dev>",
         to: [TO_EMAIL],
         reply_to: email,
-        subject: `Portfolio inquiry from ${name}`,
+        subject: subject || `Portfolio inquiry from ${name}`,
         text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
       }),
     });

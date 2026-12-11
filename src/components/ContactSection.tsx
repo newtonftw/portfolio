@@ -54,9 +54,10 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
   const t = CONTACT_THEMES[theme];
   const [phoneRevealed, setPhoneRevealed] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [step, setStep] = useState<"name" | "email" | "message" | "confirm" | "done">("name");
+  const [step, setStep] = useState<"name" | "email" | "subject" | "message" | "confirm" | "done">("name");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Array<{ from: "toki" | "user"; text: string }>>([]);
@@ -67,6 +68,7 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
     setStep("name");
     setName("");
     setEmail("");
+    setSubject("");
     setMessage("");
     setInput("");
     setSending(false);
@@ -92,10 +94,17 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
       ]);
     } else if (step === "email") {
       setEmail(val);
+      setStep("subject");
+      setMessages([
+        ...nextMessages,
+        { from: "toki", text: "Got it! What's the subject of your email?" },
+      ]);
+    } else if (step === "subject") {
+      setSubject(val);
       setStep("message");
       setMessages([
         ...nextMessages,
-        { from: "toki", text: "Got it. Now write your email message for Indrajeet." },
+        { from: "toki", text: "Great. Now write your email message for Indrajeet." },
       ]);
     } else if (step === "message") {
       setMessage(val);
@@ -119,7 +128,7 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
         const res = await fetch("/api/send-email", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, message }),
+          body: JSON.stringify({ name, email, subject, message }),
         });
         const data = (await res.json()) as { ok?: boolean; error?: string };
         if (!res.ok) {
@@ -251,9 +260,11 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
                         ? "Type your name..."
                         : step === "email"
                           ? "Type your email..."
-                          : step === "message"
-                            ? "Write your email..."
-                            : 'Type "send"...'
+                          : step === "subject"
+                            ? "Type the subject..."
+                            : step === "message"
+                              ? "Write your email..."
+                              : 'Type "send"...'
                     }
                     className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/10 px-4 py-2.5 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
                   />
