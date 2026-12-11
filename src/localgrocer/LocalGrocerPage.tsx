@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { motion, MotionConfig } from "motion/react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import InteractiveBackground from "../components/InteractiveBackground";
 import BackToTop from "../flex/BackToTop";
 import SiteNav from "../components/SiteNav";
@@ -15,6 +15,8 @@ const fadeUp = {
 };
 
 export default function LocalGrocerPage() {
+  const [slide, setSlide] = useState<1 | 2>(1);
+
   // Match the overscroll / page background to the Local Grocer palette.
   useEffect(() => {
     const prev = document.body.style.backgroundColor;
@@ -48,58 +50,101 @@ export default function LocalGrocerPage() {
           </motion.section>
         </main>
 
-        {/* First slide — edge-to-edge MP4 */}
-        <motion.section {...fadeUp} className="relative z-10 w-full">
-          <video
-            src="/assets/local-grocer-slide-1.mp4"
-            poster="/assets/local-grocer-slide-1.png"
-            autoPlay
-            loop
-            muted
-            playsInline
-            aria-label="Local Grocer first slide"
-            className="block h-auto w-full"
-          />
-        </motion.section>
+        {/* Edge-to-edge slide — only controlled by the circular button below */}
+        <section className="relative z-10 w-full overflow-hidden">
+          <AnimatePresence mode="wait" initial={false}>
+            {slide === 1 ? (
+              <motion.div
+                key="slide-1"
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.35, ease: EASE }}
+              >
+                <video
+                  src="/assets/local-grocer-slide-1.mp4"
+                  poster="/assets/local-grocer-slide-1.png"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  aria-label="Local Grocer first slide"
+                  className="block h-auto w-full"
+                />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="slide-2"
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.35, ease: EASE }}
+              >
+                <img
+                  src="/assets/local-grocer-slide-2.gif"
+                  alt="Local Grocer second slide"
+                  className="block h-auto w-full"
+                  loading="eager"
+                  decoding="async"
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </section>
 
-        {/* Second slide — edge-to-edge GIF */}
-        <motion.section {...fadeUp} className="relative z-10 w-full">
-          <img
-            src="/assets/local-grocer-slide-2.gif"
-            alt="Local Grocer second slide"
-            className="block h-auto w-full"
-            loading="lazy"
-            decoding="async"
-          />
-        </motion.section>
-
-        {/* Circular next-page button */}
+        {/* Circular next-slide / next-page button */}
         <motion.div
           {...fadeUp}
           className="relative z-10 flex justify-center py-12 sm:py-16"
         >
-          <a
-            href="/#first-show"
-            aria-label="Next page"
-            title="Next page"
-            className="flex size-[56px] items-center justify-center rounded-full bg-[#217a4b] text-white shadow-[0_14px_30px_-10px_rgba(19,64,48,0.45)] transition-all hover:scale-105 hover:bg-[#134030] sm:size-[64px]"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
+          {slide === 1 ? (
+            <button
+              type="button"
+              onClick={() => setSlide(2)}
+              aria-label="Next slide"
+              title="Next slide"
+              className="flex size-[56px] items-center justify-center rounded-full bg-[#217a4b] text-white shadow-[0_14px_30px_-10px_rgba(19,64,48,0.45)] transition-all hover:scale-105 hover:bg-[#134030] sm:size-[64px]"
             >
-              <path
-                d="M5 12h14m-6-6 6 6-6 6"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          ) : (
+            <a
+              href="/#first-show"
+              aria-label="Next page"
+              title="Next page"
+              className="flex size-[56px] items-center justify-center rounded-full bg-[#217a4b] text-white shadow-[0_14px_30px_-10px_rgba(19,64,48,0.45)] transition-all hover:scale-105 hover:bg-[#134030] sm:size-[64px]"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          )}
         </motion.div>
       </div>
     </MotionConfig>
