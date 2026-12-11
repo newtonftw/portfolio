@@ -114,10 +114,15 @@
     offset-path: none;
     transform: translate(-50%, -50%);
   }
-  .figma-orbit[data-logo="notion"] {
-    left: 88%;
-  }
-  .figma-orbit[data-logo="claude"] {
-    left: 76%;
-  }
+  /* Parked in a row along the top edge, Figma at the corner. */
+  .figma-orbit[data-logo="notion"]      { left: 91%; }
+  .figma-orbit[data-logo="claude"]      { left: 82%; }
+  .figma-orbit[data-logo="chatgpt"]     { left: 73%; }
+  .figma-orbit[data-logo="gemini"]      { left: 64%; }
+  .figma-orbit[data-logo="behance"]     { left: 55%; }
+  .figma-orbit[data-logo="github"]      { left: 46%; }
+  .figma-orbit[data-logo="vscode"]      { left: 37%; }
+  .figma-orbit[data-logo="lovable"]     { left: 28%; }
+  .figma-orbit[data-logo="antigravity"] { left: 19%; }
+  .figma-orbit[data-logo="mobbin"]      { left: 10%; }
 }
