@@ -54,39 +54,94 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
   const t = CONTACT_THEMES[theme];
   const [phoneRevealed, setPhoneRevealed] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [step, setStep] = useState<"name" | "email" | "message" | "confirm" | "done">("name");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [input, setInput] = useState("");
+  const [messages, setMessages] = useState<Array<{ from: "toki" | "user"; text: string }>>([]);
   const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
-  async function handleSend(e: FormEvent) {
+  function openTokiChat() {
+    setModalOpen(true);
+    setStep("name");
+    setName("");
+    setEmail("");
+    setMessage("");
+    setInput("");
+    setSending(false);
+    setMessages([
+      { from: "toki", text: "Hi! I'm Toki Moki. What's your name?" },
+    ]);
+  }
+
+  async function handleChatSubmit(e: FormEvent) {
     e.preventDefault();
-    if (sending) return;
-    setSending(true);
-    setError(null);
-    setSent(false);
+    const val = input.trim();
+    if (!val || sending) return;
 
-    try {
-      const res = await fetch("/api/send-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok) {
-        setError(data.error || "Failed to send email.");
-      } else {
-        setSent(true);
-        setName("");
-        setEmail("");
-        setMessage("");
+    const nextMessages = [...messages, { from: "user" as const, text: val }];
+    setInput("");
+
+    if (step === "name") {
+      setName(val);
+      setStep("email");
+      setMessages([
+        ...nextMessages,
+        { from: "toki", text: `Nice to meet you, ${val}! What's your email address?` },
+      ]);
+    } else if (step === "email") {
+      setEmail(val);
+      setStep("message");
+      setMessages([
+        ...nextMessages,
+        { from: "toki", text: "Got it. Now write your email message for Indrajeet." },
+      ]);
+    } else if (step === "message") {
+      setMessage(val);
+      setStep("confirm");
+      setMessages([
+        ...nextMessages,
+        { from: "toki", text: 'Ready! Write "send" to send it to Indrajeet.' },
+      ]);
+    } else if (step === "confirm") {
+      if (val.toLowerCase() !== "send") {
+        setMessages([
+          ...nextMessages,
+          { from: "toki", text: 'Please write "send" to send your email to Indrajeet.' },
+        ]);
+        return;
       }
-    } catch {
-      setError("Could not reach the email service.");
-    } finally {
-      setSending(false);
+
+      setMessages(nextMessages);
+      setSending(true);
+      try {
+        const res = await fetch("/api/send-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, message }),
+        });
+        const data = (await res.json()) as { ok?: boolean; error?: string };
+        if (!res.ok) {
+          setMessages((prev) => [
+            ...prev,
+            { from: "toki", text: data.error || "Sorry, something went wrong sending the email." },
+          ]);
+        } else {
+          setStep("done");
+          setMessages((prev) => [
+            ...prev,
+            { from: "toki", text: "Sent! Your email has been delivered to Indrajeet." },
+          ]);
+        }
+      } catch {
+        setMessages((prev) => [
+          ...prev,
+          { from: "toki", text: "Could not reach the email service. Please try again." },
+        ]);
+      } finally {
+        setSending(false);
+      }
     }
   }
 
@@ -125,11 +180,7 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
         </button>
         <button
           type="button"
-          onClick={() => {
-            setModalOpen(true);
-            setSent(false);
-            setError(null);
-          }}
+          onClick={openTokiChat}
           className={`inline-flex items-center gap-2 rounded-[100px] border px-5 py-3 text-[15px] font-bold backdrop-blur-sm transition-colors ${t.tokiBtn}`}
         >
           Email with Toki Moki
@@ -173,49 +224,47 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
                 </button>
               </div>
 
-              <form onSubmit={handleSend} className="mt-4 flex flex-col gap-3">
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
-                  className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
-                />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your email"
-                  className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
-                />
-                <textarea
-                  required
-                  rows={4}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell Indrajeet about your project..."
-                  className="resize-none rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  disabled={sending}
-                  className={`mt-1 rounded-full px-5 py-2.5 text-[14px] font-bold transition-opacity hover:opacity-90 disabled:opacity-50 ${t.emailBtn}`}
-                >
-                  {sending ? "Sending..." : "Send Email"}
-                </button>
-              </form>
+              <div className="mt-4 flex max-h-[260px] flex-col gap-2.5 overflow-y-auto pr-1">
+                {messages.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[14px] leading-[20px] ${
+                      m.from === "toki"
+                        ? "self-start border border-white/15 bg-white/[0.08] text-white/95"
+                        : "self-end bg-white text-[#18181b] font-medium"
+                    }`}
+                  >
+                    {m.text}
+                  </div>
+                ))}
+              </div>
 
-              {error && (
-                <p className="mt-3 rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-[13px] text-red-200">
-                  {error}
-                </p>
-              )}
-              {sent && (
-                <p className="mt-3 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-[13px] text-emerald-200">
-                  Email sent to Indrajeet!
-                </p>
+              {step !== "done" && (
+                <form onSubmit={handleChatSubmit} className="mt-4 flex gap-2">
+                  <input
+                    type={step === "email" ? "email" : "text"}
+                    required
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder={
+                      step === "name"
+                        ? "Type your name..."
+                        : step === "email"
+                          ? "Type your email..."
+                          : step === "message"
+                            ? "Write your email..."
+                            : 'Type "send"...'
+                    }
+                    className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/10 px-4 py-2.5 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={sending || !input.trim()}
+                    className={`shrink-0 rounded-full px-5 py-2.5 text-[14px] font-bold transition-opacity hover:opacity-90 disabled:opacity-50 ${t.emailBtn}`}
+                  >
+                    {sending ? "..." : "Send"}
+                  </button>
+                </form>
               )}
             </motion.div>
           </motion.div>
