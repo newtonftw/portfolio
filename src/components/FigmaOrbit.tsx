@@ -36,7 +36,10 @@ type FallingStar = {
   size: number;
   color: string;
   rotation: number;
+  cooldown: number;
 };
+
+type RectBox = { left: number; right: number; top: number; bottom: number };
 
 export default function FigmaOrbit() {
   const reduceMotion = useReducedMotion();
@@ -44,6 +47,7 @@ export default function FigmaOrbit() {
   const [big, setBig] = useState<number | null>(null);
   const [stars, setStars] = useState<FallingStar[]>([]);
   const logoRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const targetsRef = useRef<RectBox[]>([]);
   const nextStarId = useRef(0);
 
   useEffect(() => {
@@ -81,31 +85,79 @@ export default function FigmaOrbit() {
       size: 3 + Math.floor(Math.random() * 4),
       color: STAR_COLORS[i % STAR_COLORS.length],
       rotation: Math.random() * 360,
+      cooldown: 0,
     }));
 
     setStars((prev) => [...prev.slice(-60), ...burst]);
   }, [big, reduceMotion]);
 
-  // Keep stars moving down the page until they pass the bottom.
+  // Keep stars moving down the page, bouncing off words and images.
   useEffect(() => {
     if (reduceMotion || stars.length === 0) return;
+
+    const refreshTargets = () => {
+      const els = document.querySelectorAll("main h1, main h2, main h3, main p, main img");
+      const boxes: RectBox[] = [];
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) {
+          boxes.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+        }
+      });
+      targetsRef.current = boxes;
+    };
+
+    refreshTargets();
+    window.addEventListener("scroll", refreshTargets, { passive: true });
+    window.addEventListener("resize", refreshTargets, { passive: true });
+
     let rafId = 0;
     const step = () => {
       const limit = window.innerHeight + 24;
+      const boxes = targetsRef.current;
+
       setStars((prev) =>
         prev
-          .map((s) => ({
-            ...s,
-            x: s.x + s.vx,
-            y: s.y + s.vy,
-            rotation: s.rotation + 1.4,
-          }))
+          .map((s) => {
+            let vx = s.vx;
+            let vy = Math.min(s.vy + 0.035, 3.2);
+            const nx = s.x + vx;
+            let ny = s.y + vy;
+            let cooldown = Math.max(0, s.cooldown - 1);
+
+            if (cooldown === 0 && vy > 0) {
+              for (let i = 0; i < boxes.length; i++) {
+                const b = boxes[i];
+                if (nx >= b.left && nx <= b.right && ny >= b.top && ny <= b.top + 18) {
+                  vy = -Math.max(1.2, Math.abs(vy) * 0.65);
+                  vx += (Math.random() - 0.5) * 1.4;
+                  ny = b.top - 2;
+                  cooldown = 14;
+                  break;
+                }
+              }
+            }
+
+            return {
+              ...s,
+              x: nx,
+              y: ny,
+              vx,
+              vy,
+              cooldown,
+              rotation: s.rotation + 1.4 + Math.abs(vx) * 2,
+            };
+          })
           .filter((s) => s.y < limit),
       );
       rafId = window.requestAnimationFrame(step);
     };
     rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", refreshTargets);
+      window.removeEventListener("resize", refreshTargets);
+    };
   }, [reduceMotion, stars.length]);
 
   return (
