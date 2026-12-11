@@ -82,9 +82,9 @@ const BRAND_THEMES = {
     drawerSelected: "bg-[#dbeafe] font-bold text-[#172554]",
     logo: {
       href: "/healthease/",
-      src: "/assets/814d31caf332c4e3.png",
+      src: "/assets/healthease-logo.png",
       alt: "HealthEase",
-      w: 48,
+      w: 171,
       h: 48,
     },
   },
