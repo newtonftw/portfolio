@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -22,18 +22,6 @@ const LOGOS = [
 ] as const;
 
 const SWITCH_INTERVAL_MS = 1600;
-const STAR_COLORS = ["#5c32a6", "#8b5cf6", "#a78bfa", "#c4b5fd"] as const;
-
-type FallingStar = {
-  id: number;
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  color: string;
-  rotation: number;
-};
 
 /** Custom cursor on the home page that cycles through design & AI tool logos. */
 export default function HomeCursor() {
@@ -44,9 +32,6 @@ export default function HomeCursor() {
   const [visible, setVisible] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [index, setIndex] = useState(0);
-  const [stars, setStars] = useState<FallingStar[]>([]);
-  const posRef = useRef({ x: -200, y: -200 });
-  const nextStarId = useRef(0);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -61,7 +46,6 @@ export default function HomeCursor() {
   useEffect(() => {
     if (!enabled) return;
     const move = (e: MouseEvent) => {
-      posRef.current = { x: e.clientX, y: e.clientY };
       x.set(e.clientX);
       y.set(e.clientY);
       setVisible(true);
@@ -87,77 +71,12 @@ export default function HomeCursor() {
     return () => window.clearInterval(id);
   }, [enabled, prefersReducedMotion]);
 
-  useEffect(() => {
-    if (!enabled || prefersReducedMotion || !visible) return;
-    const { x: cx, y: cy } = posRef.current;
-    if (cx < 0 || cy < 0) return;
-
-    const burst: FallingStar[] = Array.from({ length: 7 }, (_, i) => ({
-      id: nextStarId.current++,
-      x: cx + (Math.random() - 0.5) * 24,
-      y: cy + (Math.random() - 0.5) * 18,
-      vx: (Math.random() - 0.5) * 0.9,
-      vy: 1.1 + Math.random() * 1.4,
-      size: 4 + Math.floor(Math.random() * 4),
-      color: STAR_COLORS[i % STAR_COLORS.length],
-      rotation: Math.random() * 360,
-    }));
-
-    setStars((prev) => [...prev.slice(-45), ...burst]);
-  }, [index, enabled, prefersReducedMotion, visible]);
-
-  useEffect(() => {
-    if (!enabled || prefersReducedMotion || stars.length === 0) return;
-    let rafId = 0;
-    const step = () => {
-      const limit = window.innerHeight + 24;
-      setStars((prev) =>
-        prev
-          .map((s) => ({
-            ...s,
-            x: s.x + s.vx,
-            y: s.y + s.vy,
-            rotation: s.rotation + 1.5,
-          }))
-          .filter((s) => s.y < limit),
-      );
-      rafId = window.requestAnimationFrame(step);
-    };
-    rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [enabled, prefersReducedMotion, stars.length]);
-
   if (!enabled) return null;
 
   const current = LOGOS[index];
 
   return (
-    <>
-      {/* Tiny stars dropped as logos pop, drifting down until the end of the page */}
-      {stars.length > 0 && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[5] overflow-hidden"
-        >
-          {stars.map((s) => (
-            <svg
-              key={s.id}
-              width={s.size}
-              height={s.size}
-              viewBox="0 0 16 16"
-              fill={s.color}
-              className="absolute left-0 top-0 opacity-80"
-              style={{
-                transform: `translate3d(${s.x}px, ${s.y}px, 0) rotate(${s.rotation}deg)`,
-              }}
-            >
-              <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
-            </svg>
-          ))}
-        </div>
-      )}
-
-      <motion.div
+    <motion.div
       aria-hidden="true"
       className="pointer-events-none fixed left-0 top-0 z-[100]"
       style={{
@@ -229,6 +148,5 @@ export default function HomeCursor() {
         </div>
       </div>
     </motion.div>
-    </>
   );
 }

@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
 /**
  * Tool logos that travel around the edge of their (relatively positioned) parent —
  * used on the home page around the introduction card. Figma leads and the rest
  * follow a little behind on the same path. One random logo at a time grows
- * larger while the previous one shrinks back.
+ * larger while the previous one shrinks back, dropping tiny stars that drift
+ * down the page.
  * Decorative only: hidden from assistive tech and ignores the pointer.
  */
 const LOGOS = [
@@ -24,11 +25,26 @@ const LOGOS = [
 
 const GROW_EVERY_MS = 1800;
 const BIG_SCALE = 1.75;
+const STAR_COLORS = ["#5c32a6", "#8b5cf6", "#a78bfa", "#c4b5fd"] as const;
+
+type FallingStar = {
+  id: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  color: string;
+  rotation: number;
+};
 
 export default function FigmaOrbit() {
   const reduceMotion = useReducedMotion();
   // Index of the logo that is currently enlarged; the previous one shrinks back.
   const [big, setBig] = useState<number | null>(null);
+  const [stars, setStars] = useState<FallingStar[]>([]);
+  const logoRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const nextStarId = useRef(0);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -45,11 +61,84 @@ export default function FigmaOrbit() {
     return () => window.clearInterval(id);
   }, [reduceMotion]);
 
+  // Drop tiny stars from the expanding logo itself.
+  useEffect(() => {
+    if (reduceMotion || big === null) return;
+    const el = logoRefs.current[big];
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    const burst: FallingStar[] = Array.from({ length: 8 }, (_, i) => ({
+      id: nextStarId.current++,
+      x: cx + (Math.random() - 0.5) * 28,
+      y: cy + (Math.random() - 0.5) * 20,
+      vx: (Math.random() - 0.5) * 0.9,
+      vy: 1.0 + Math.random() * 1.3,
+      size: 3 + Math.floor(Math.random() * 4),
+      color: STAR_COLORS[i % STAR_COLORS.length],
+      rotation: Math.random() * 360,
+    }));
+
+    setStars((prev) => [...prev.slice(-60), ...burst]);
+  }, [big, reduceMotion]);
+
+  // Keep stars moving down the page until they pass the bottom.
+  useEffect(() => {
+    if (reduceMotion || stars.length === 0) return;
+    let rafId = 0;
+    const step = () => {
+      const limit = window.innerHeight + 24;
+      setStars((prev) =>
+        prev
+          .map((s) => ({
+            ...s,
+            x: s.x + s.vx,
+            y: s.y + s.vy,
+            rotation: s.rotation + 1.4,
+          }))
+          .filter((s) => s.y < limit),
+      );
+      rafId = window.requestAnimationFrame(step);
+    };
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [reduceMotion, stars.length]);
+
   return (
     <>
+      {stars.length > 0 && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[15] overflow-hidden"
+        >
+          {stars.map((s) => (
+            <svg
+              key={s.id}
+              width={s.size}
+              height={s.size}
+              viewBox="0 0 16 16"
+              fill={s.color}
+              className="absolute left-0 top-0 opacity-85"
+              style={{
+                transform: `translate3d(${s.x}px, ${s.y}px, 0) rotate(${s.rotation}deg)`,
+              }}
+            >
+              <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+            </svg>
+          ))}
+        </div>
+      )}
+
       {LOGOS.map((logo, i) => (
         <div
           key={logo.name}
+          ref={(el) => {
+            logoRefs.current[i] = el;
+          }}
           aria-hidden="true"
           className={`figma-orbit pointer-events-none absolute left-0 top-0 ${big === i ? "z-30" : "z-20"}`}
           data-logo={logo.name}
