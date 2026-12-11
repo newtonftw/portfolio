@@ -62,6 +62,17 @@ export default function LocalGrocerPage() {
           />
         </motion.section>
 
+        {/* Second slide — edge-to-edge GIF */}
+        <motion.section {...fadeUp} className="relative z-10 w-full">
+          <img
+            src="/assets/local-grocer-slide-2.gif"
+            alt="Local Grocer second slide"
+            className="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+        </motion.section>
+
         {/* Circular next-page button */}
         <motion.div
           {...fadeUp}
