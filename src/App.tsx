@@ -129,7 +129,7 @@ export default function App() {
               </div>
 
               <motion.div
-                className="relative h-[260px] sm:h-[380px] lg:h-[432px] w-full lg:w-[500px] rounded-[22px] overflow-hidden shrink-0"
+                className="relative h-[260px] sm:h-[380px] lg:h-[432px] w-full lg:w-[500px] rounded-[25px] p-[3px] overflow-hidden shrink-0 shadow-[0_0_32px_-6px_rgba(139,92,246,0.45)]"
                 data-node-id="8:102"
                 data-name="Mountain portrait"
                 style={{ transformOrigin: "50% 50%" }}
@@ -141,9 +141,20 @@ export default function App() {
                   y: { duration: 0.9, delay: 0.15, ease: PORTRAIT_EASE },
                 }}
               >
+                {/* Moving AI-style multicolor gradient stroke */}
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-[60%] rounded-full"
+                  style={{
+                    background:
+                      "conic-gradient(from 0deg, #8b5cf6, #38bdf8, #34d399, #f472b6, #ffb020, #8b5cf6)",
+                  }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 4.5, ease: "linear", repeat: Infinity }}
+                />
                 <img
                   alt="Mountain portrait"
-                  className="size-full object-cover rounded-[22px]"
+                  className="relative z-10 size-full object-cover rounded-[22px] bg-[#eee7fb]"
                   src={imgMountainPortrait}
                 />
               </motion.div>
