@@ -83,7 +83,7 @@ export default function FigmaOrbit() {
       y: cy + (Math.random() - 0.5) * 20,
       vx: (Math.random() - 0.5) * 0.9,
       vy: 1.0 + Math.random() * 1.3,
-      size: 3 + Math.floor(Math.random() * 4),
+      size: 6 + Math.floor(Math.random() * 5),
       color: STAR_COLORS[i % STAR_COLORS.length],
       rotation: Math.random() * 360,
       cooldown: 0,
