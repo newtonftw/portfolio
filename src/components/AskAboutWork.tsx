@@ -100,12 +100,26 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
             />
 
             <div className="relative z-10 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <span
+              <div className="flex items-center gap-3">
+                {/* Toki Avatar */}
+                <div
                   aria-hidden="true"
-                  className="h-2.5 w-2.5 rounded-full shadow-[0_0_10px_currentColor]"
-                  style={{ backgroundColor: palette.accent, color: palette.accent }}
-                />
+                  className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/40 shadow-[0_4px_14px_rgba(0,0,0,0.45),inset_0_2px_4px_rgba(255,255,255,0.5)]"
+                  style={{ background: palette.core }}
+                >
+                  <motion.div
+                    className="pointer-events-none absolute -inset-2 rounded-full opacity-75 blur-[3px]"
+                    style={{ background: palette.swirlA }}
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 8, ease: "linear", repeat: Infinity }}
+                  />
+                  {/* Minimal glowing Toki eyes */}
+                  <div className="relative z-10 flex items-center gap-1.5">
+                    <span className="h-2 w-1 rounded-full bg-white shadow-[0_0_6px_#fff]" />
+                    <span className="h-2 w-1 rounded-full bg-white shadow-[0_0_6px_#fff]" />
+                  </div>
+                  <div className="pointer-events-none absolute left-1.5 top-1 h-1.5 w-3 -rotate-25 rounded-full bg-white/50 blur-[1px]" />
+                </div>
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-white/70">
                     Toki · AI
