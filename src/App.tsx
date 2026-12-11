@@ -202,7 +202,7 @@ export default function App() {
               }}
             >
               {/* Flex */}
-              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden">
+              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
                 <motion.div
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-[60%] rounded-full"
@@ -251,7 +251,7 @@ export default function App() {
               </div>
 
               {/* Local Grocer */}
-              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden">
+              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
                 <motion.div
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-[60%] rounded-full"
@@ -308,7 +308,7 @@ export default function App() {
               }}
             >
               {/* First Show */}
-              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden">
+              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
                 <motion.div
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-[60%] rounded-full"
@@ -347,7 +347,7 @@ export default function App() {
               </div>
 
               {/* HealthEase */}
-              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden">
+              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
                 <motion.div
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-[60%] rounded-full"
