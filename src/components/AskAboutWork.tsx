@@ -55,6 +55,12 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
   const isTyping = answer !== null && displayedAnswer.length < answer.length;
 
   useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener("open-toki-moki", onOpen);
+    return () => window.removeEventListener("open-toki-moki", onOpen);
+  }, []);
+
+  useEffect(() => {
     if (!answer) {
       setDisplayedAnswer("");
       return;
