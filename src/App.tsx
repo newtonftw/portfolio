@@ -202,11 +202,22 @@ export default function App() {
               }}
             >
               {/* Flex */}
-              <article
-                id="flex"
-                className="border bg-[#f7f7f7] border-[#e5e5e5] flex flex-col overflow-hidden rounded-[22px]"
-                data-node-id="14:13"
-              >
+              <div className="relative rounded-[24px] p-[2.5px] overflow-hidden">
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-[60%] rounded-full"
+                  style={{
+                    background:
+                      "conic-gradient(from 0deg, #145aaf, #38bdf8, #8b5cf6, #c4b5fd, #145aaf)",
+                  }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 5, ease: "linear", repeat: Infinity }}
+                />
+                <article
+                  id="flex"
+                  className="relative z-10 h-full bg-[#f7f7f7] flex flex-col overflow-hidden rounded-[22px]"
+                  data-node-id="14:13"
+                >
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
                   <div
                     className="absolute inset-0"
@@ -236,14 +247,26 @@ export default function App() {
                     A B2B SaaS operational command center and analytics dashboard unifying CRM, invoicing, project tracking, and resource planning into one modular workspace.
                   </p>
                 </div>
-              </article>
+                </article>
+              </div>
 
               {/* Local Grocer */}
-              <article
-                id="local-grocer"
-                className="border bg-[#f1f7ee] border-[#dde8d8] flex flex-col overflow-hidden rounded-[22px]"
-                data-node-id="14:22"
-              >
+              <div className="relative rounded-[24px] p-[2.5px] overflow-hidden">
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-[60%] rounded-full"
+                  style={{
+                    background:
+                      "conic-gradient(from 90deg, #217a4b, #34d399, #84cc16, #a7f3d0, #217a4b)",
+                  }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 5, ease: "linear", repeat: Infinity }}
+                />
+                <article
+                  id="local-grocer"
+                  className="relative z-10 h-full bg-[#f1f7ee] flex flex-col overflow-hidden rounded-[22px]"
+                  data-node-id="14:22"
+                >
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
                   <a href="/localgrocer/" aria-label="Open Local Grocer case study" className="absolute inset-0 z-10" />
                   <img
@@ -266,7 +289,8 @@ export default function App() {
                     A grocery delivery shopping app built around browsing and finding everyday staples.
                   </p>
                 </div>
-              </article>
+                </article>
+              </div>
             </motion.div>
 
             {/* Project Row Two */}
@@ -284,11 +308,22 @@ export default function App() {
               }}
             >
               {/* First Show */}
-              <article
-                id="first-show"
-                className="border bg-[#191816] border-[#2e2d29] flex flex-col overflow-hidden rounded-[22px]"
-                data-node-id="14:32"
-              >
+              <div className="relative rounded-[24px] p-[2.5px] overflow-hidden">
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-[60%] rounded-full"
+                  style={{
+                    background:
+                      "conic-gradient(from 180deg, #4ade5a, #22c55e, #a3e635, #10b981, #4ade5a)",
+                  }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 5, ease: "linear", repeat: Infinity }}
+                />
+                <article
+                  id="first-show"
+                  className="relative z-10 h-full bg-[#191816] flex flex-col overflow-hidden rounded-[22px]"
+                  data-node-id="14:32"
+                >
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
                   <img
                     alt="First Show"
@@ -308,14 +343,26 @@ export default function App() {
                     A moviegoing app for discovering films, comparing showtimes and booking tickets.
                   </p>
                 </div>
-              </article>
+                </article>
+              </div>
 
               {/* HealthEase */}
-              <article
-                id="healthease"
-                className="border bg-[#f3f7ff] border-[#d6e3fa] flex flex-col overflow-hidden rounded-[22px]"
-                data-node-id="14:41"
-              >
+              <div className="relative rounded-[24px] p-[2.5px] overflow-hidden">
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-[60%] rounded-full"
+                  style={{
+                    background:
+                      "conic-gradient(from 270deg, #3f6ac2, #38bdf8, #818cf8, #93c5fd, #3f6ac2)",
+                  }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 5, ease: "linear", repeat: Infinity }}
+                />
+                <article
+                  id="healthease"
+                  className="relative z-10 h-full bg-[#f3f7ff] flex flex-col overflow-hidden rounded-[22px]"
+                  data-node-id="14:41"
+                >
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
                   <img
                     alt="HealthEase"
@@ -335,7 +382,8 @@ export default function App() {
                     A healthcare app focused on finding care and managing appointments.
                   </p>
                 </div>
-              </article>
+                </article>
+              </div>
             </motion.div>
           </section>
 
