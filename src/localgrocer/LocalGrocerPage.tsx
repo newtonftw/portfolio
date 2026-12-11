@@ -57,7 +57,7 @@ export default function LocalGrocerPage() {
                 muted
                 playsInline
                 aria-label="Local Grocer first slide"
-                className="block max-h-full w-full object-contain"
+                className="block h-full w-full object-cover"
               />
             </div>
           </section>
@@ -67,7 +67,7 @@ export default function LocalGrocerPage() {
               <img
                 src="/assets/local-grocer-slide-2.gif"
                 alt="Local Grocer second slide"
-                className="block max-h-full w-full object-contain"
+                className="block h-full w-full object-cover"
                 loading="eager"
                 decoding="async"
               />
