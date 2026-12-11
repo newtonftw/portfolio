@@ -87,7 +87,7 @@ export default function App() {
                 data-node-id="11:142"
               >
                 <motion.p
-                  className="font-bold leading-[22px] text-[#5c32a6] text-[13px] sm:text-[15px] tracking-[2.1px]"
+                  className="font-bold leading-[22px] text-[#5c32a6] text-[13px] sm:text-[15px] tracking-[2.1px] drop-shadow-[0_0_12px_rgba(92,50,166,0.45)]"
                   data-node-id="11:139"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -97,7 +97,7 @@ export default function App() {
                 </motion.p>
 
                 <motion.div
-                  className="font-bold text-[#20182d] text-[40px] sm:text-7xl lg:text-[86px] tracking-[-1.8px] lg:tracking-[-5px] leading-[1.04] lg:leading-[85px]"
+                  className="font-bold text-[#20182d] text-[40px] sm:text-7xl lg:text-[86px] tracking-[-1.8px] lg:tracking-[-5px] leading-[1.04] lg:leading-[85px] drop-shadow-[0_0_24px_rgba(139,92,246,0.38)]"
                   data-node-id="8:104"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -108,7 +108,7 @@ export default function App() {
                 </motion.div>
 
                 <motion.p
-                  className="font-medium leading-[1.38] lg:leading-[33px] text-[#20182d] text-lg sm:text-[24px] tracking-[-0.42px]"
+                  className="font-medium leading-[1.38] lg:leading-[33px] text-[#20182d] text-lg sm:text-[24px] tracking-[-0.42px] drop-shadow-[0_0_16px_rgba(139,92,246,0.24)]"
                   data-node-id="11:439"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -118,7 +118,7 @@ export default function App() {
                 </motion.p>
 
                 <motion.p
-                  className="font-normal leading-[1.55] lg:leading-[29px] text-[#534b60] text-base sm:text-[19px]"
+                  className="font-normal leading-[1.55] lg:leading-[29px] text-[#534b60] text-base sm:text-[19px] drop-shadow-[0_0_14px_rgba(139,92,246,0.18)]"
                   data-node-id="11:195"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
