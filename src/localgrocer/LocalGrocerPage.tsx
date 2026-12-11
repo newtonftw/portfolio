@@ -73,6 +73,17 @@ export default function LocalGrocerPage() {
           />
         </motion.section>
 
+        {/* Third slide — edge-to-edge GIF */}
+        <motion.section {...fadeUp} className="relative z-10 w-full">
+          <img
+            src="/assets/local-grocer-slide-3.gif"
+            alt="Local Grocer third slide"
+            className="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+        </motion.section>
+
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-[80px]">
           <a
             href="/#local-grocer"
