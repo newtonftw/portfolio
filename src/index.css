@@ -114,4 +114,10 @@
     offset-path: none;
     transform: translate(-50%, -50%);
   }
+  .figma-orbit[data-logo="notion"] {
+    left: 88%;
+  }
+  .figma-orbit[data-logo="claude"] {
+    left: 76%;
+  }
 }
