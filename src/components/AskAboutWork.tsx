@@ -82,6 +82,13 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
     const trimmed = question.trim();
     if (!trimmed || loading) return;
 
+    if (/\b(send|write|compose)\b.*\b(e?mail)\b|\b(e?mail)\s+(indrajeet|him|you)\b/i.test(trimmed)) {
+      setOpen(false);
+      setQuestion("");
+      window.dispatchEvent(new CustomEvent("open-toki-moki-email"));
+      return;
+    }
+
     setLoading(true);
     setError(null);
 

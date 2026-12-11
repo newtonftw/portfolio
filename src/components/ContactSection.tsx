@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 export type ContactTheme = "portfolio" | "flex" | "localgrocer" | "firstshow";
@@ -76,6 +76,12 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
       { from: "toki", text: "Hi! I'm Toki Moki. What's your name?" },
     ]);
   }
+
+  useEffect(() => {
+    const onOpenEmail = () => openTokiChat();
+    window.addEventListener("open-toki-moki-email", onOpenEmail);
+    return () => window.removeEventListener("open-toki-moki-email", onOpenEmail);
+  }, []);
 
   async function handleChatSubmit(e: FormEvent) {
     e.preventDefault();
