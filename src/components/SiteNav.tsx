@@ -29,6 +29,8 @@ type Props = {
   active?: NavKey;
   /** "" when rendered on the home page (in-page anchors); "/" on other pages. */
   base?: "" | "/";
+  /** "flex" restyles the bar in the Flex product palette and swaps in the Flex logo. */
+  theme?: "portfolio" | "flex";
 };
 
 function keyFromHash(hash: string, fallback: NavKey): NavKey {
@@ -50,7 +52,8 @@ class ShaderBoundary extends Component<
 }
 
 /** Site-wide navigation, shared by the home page and the project pages. */
-export default function SiteNav({ active = "home", base = "" }: Props) {
+export default function SiteNav({ active = "home", base = "", theme = "portfolio" }: Props) {
+  const isFlex = theme === "flex";
   const [selected, setSelected] = useState<NavKey>(() =>
     base === "" && typeof window !== "undefined"
       ? keyFromHash(window.location.hash, active)
@@ -82,35 +85,58 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
 
   return (
     <header
-      className="site-nav-bg sticky top-0 z-30 w-full bg-white/95 backdrop-blur-sm border-b border-[#e2dbee]"
+      className={`sticky top-0 z-30 w-full backdrop-blur-sm border-b ${
+        isFlex
+          ? "bg-[#f7f7f7]/95 border-[#e5e5e5]"
+          : "site-nav-bg bg-white/95 border-[#e2dbee]"
+      }`}
       data-node-id="2:19"
       data-name="Navigation"
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-[80px] py-[12px] sm:py-[15px]">
-        <a
-          href={`${base}${base ? "" : "#top"}`}
-          onClick={() => {
-            if (base === "") setSelected("home");
-            setMenuOpen(false);
-          }}
-          className="flex items-center gap-[10px] sm:gap-[14px] shrink-0"
-          data-node-id="7:93"
-          data-name="Personal brand"
-        >
-          <div className="relative h-[32px] w-[26px] sm:h-[35px] sm:w-[29px] shrink-0" data-node-id="7:90">
-            <img
-              alt="Indrajeet Kumar"
-              className="size-full object-cover pointer-events-none"
-              src={imgImage1}
-            />
-          </div>
-          <p
-            className="font-bold leading-[22px] sm:leading-[24px] text-[#20182d] text-[15px] sm:text-[17px] tracking-[-0.35px] whitespace-nowrap"
-            data-node-id="16:2"
+        {isFlex ? (
+          <a
+            href="/flex/"
+            onClick={() => setMenuOpen(false)}
+            className="flex items-center shrink-0"
+            aria-label="Flex"
+            data-name="Flex brand"
           >
-            Indrajeet Kumar
-          </p>
-        </a>
+            <img
+              src="/assets/flex-logo.png"
+              alt="Flex"
+              width={240}
+              height={96}
+              draggable={false}
+              className="block h-[34px] w-auto select-none sm:h-[40px]"
+            />
+          </a>
+        ) : (
+          <a
+            href={`${base}${base ? "" : "#top"}`}
+            onClick={() => {
+              if (base === "") setSelected("home");
+              setMenuOpen(false);
+            }}
+            className="flex items-center gap-[10px] sm:gap-[14px] shrink-0"
+            data-node-id="7:93"
+            data-name="Personal brand"
+          >
+            <div className="relative h-[32px] w-[26px] sm:h-[35px] sm:w-[29px] shrink-0" data-node-id="7:90">
+              <img
+                alt="Indrajeet Kumar"
+                className="size-full object-cover pointer-events-none"
+                src={imgImage1}
+              />
+            </div>
+            <p
+              className="font-bold leading-[22px] sm:leading-[24px] text-[#20182d] text-[15px] sm:text-[17px] tracking-[-0.35px] whitespace-nowrap"
+              data-node-id="16:2"
+            >
+              Indrajeet Kumar
+            </p>
+          </a>
+        )}
 
         <nav
           className="hidden md:flex items-center gap-[8px]"
@@ -132,8 +158,12 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
                 aria-current={isSelected ? "page" : undefined}
                 className={`relative flex items-center justify-center px-[16px] py-[11px] rounded-[100px] leading-[20px] text-[15px] whitespace-nowrap transition-colors ${
                   isSelected
-                    ? "font-bold text-[#5c32a6]"
-                    : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+                    ? isFlex
+                      ? "font-bold text-[#282828]"
+                      : "font-bold text-[#5c32a6]"
+                    : isFlex
+                      ? "font-medium text-[#6a6a6a] hover:bg-[#ebebeb] hover:text-[#282828]"
+                      : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
                 }`}
                 data-node-id={item.nodeId}
               >
@@ -141,7 +171,7 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
                   <motion.span
                     layoutId="nav-pill"
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-[100px] bg-[#eee7fb]"
+                    className={`absolute inset-0 rounded-[100px] ${isFlex ? "bg-[#e5e5e5]" : "bg-[#eee7fb]"}`}
                     transition={{ type: "spring", stiffness: 500, damping: 38 }}
                   />
                 )}
@@ -160,7 +190,8 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
             data-name="Contact"
           >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[100px]">
-              <div className="absolute bg-[#5c32a6] inset-0 rounded-[100px]" />
+              <div className={`absolute inset-0 rounded-[100px] ${isFlex ? "bg-[#282828]" : "bg-[#5c32a6]"}`} />
+              {!isFlex && (
               <ShaderBoundary>
                 <ShaderFill
                 className="absolute opacity-20 rounded-[100px]"
@@ -190,6 +221,7 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
                 }}
               />
               </ShaderBoundary>
+              )}
             </div>
             <p className="relative z-10 font-bold leading-[20px] text-[14px] sm:text-[15px] text-white whitespace-nowrap">
               Contact
@@ -201,7 +233,11 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="flex md:hidden size-[38px] items-center justify-center rounded-[100px] border border-[#e2dbee] bg-white text-[#20182d] transition-colors hover:bg-[#eee7fb]"
+            className={`flex md:hidden size-[38px] items-center justify-center rounded-[100px] border transition-colors ${
+              isFlex
+                ? "border-[#e5e5e5] bg-white text-[#282828] hover:bg-[#ebebeb]"
+                : "border-[#e2dbee] bg-white text-[#20182d] hover:bg-[#eee7fb]"
+            }`}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
               {menuOpen ? (
@@ -233,7 +269,9 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
             aria-label="Mobile navigation"
-            className="site-nav-bg overflow-hidden border-t border-[#e2dbee] bg-white md:hidden"
+            className={`overflow-hidden border-t md:hidden ${
+              isFlex ? "border-[#e5e5e5] bg-[#f7f7f7]" : "site-nav-bg border-[#e2dbee] bg-white"
+            }`}
           >
             <div className="flex flex-wrap gap-2 px-4 py-3">
               {NAV_ITEMS.map((item) => {
@@ -252,8 +290,12 @@ export default function SiteNav({ active = "home", base = "" }: Props) {
                     aria-current={isSelected ? "page" : undefined}
                     className={`rounded-[100px] px-[14px] py-[9px] text-[14px] leading-[18px] transition-colors ${
                       isSelected
-                        ? "bg-[#eee7fb] font-bold text-[#5c32a6]"
-                        : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+                        ? isFlex
+                          ? "bg-[#e5e5e5] font-bold text-[#282828]"
+                          : "bg-[#eee7fb] font-bold text-[#5c32a6]"
+                        : isFlex
+                          ? "font-medium text-[#6a6a6a] hover:bg-[#ebebeb] hover:text-[#282828]"
+                          : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
                     }`}
                   >
                     {item.label}

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion, MotionConfig } from "motion/react";
 import BackToTop from "./BackToTop";
 import BrandIdentitySheet from "./BrandIdentitySheet";
@@ -19,31 +20,41 @@ const fadeUp = {
 };
 
 export default function FlexPage() {
+  // Match the overscroll / page background to the Flex palette.
+  useEffect(() => {
+    const prev = document.body.style.backgroundColor;
+    document.body.style.backgroundColor = "#f7f7f7";
+    return () => {
+      document.body.style.backgroundColor = prev;
+    };
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex-cursor min-h-screen w-full overflow-x-hidden bg-[#f9f8fc]">
+      <div className="flex-cursor min-h-screen w-full overflow-x-hidden bg-[#f7f7f7]">
         <FlexCursor />
-        <BackToTop />
-        <SiteNav active="flex" base="/" />
+        <BackToTop variant="flex" />
+        <SiteNav active="flex" base="/" theme="flex" />
 
         <main className="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-12 lg:px-[80px] lg:pt-20">
           <motion.section {...fadeUp} className="max-w-[900px]">
-            <p className="text-[12px] font-bold uppercase tracking-[1.65px] text-[#5c32a6] sm:text-[13px]">
+            <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#145aaf] sm:text-[13px]">
+              <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#338cff]" />
               SaaS Dashboard · 01 / 04
             </p>
-            <h1 className="mt-3 text-5xl font-bold leading-[1.05] tracking-[-2px] text-[#20182d] sm:text-7xl lg:text-[96px] lg:tracking-[-4px]">
+            <h1 className="mt-3 text-5xl font-bold leading-[1.05] tracking-[-2px] text-[#282828] sm:text-7xl lg:text-[96px] lg:tracking-[-4px]">
               Flex
             </h1>
             <a
               href="https://new-ten-ebon-92.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-[100px] border border-[#e2dbee] bg-[#eee7fb] px-4 py-2 text-[14px] font-bold text-[#5c32a6] transition-colors hover:bg-[#5c32a6] hover:text-white"
+              className="mt-4 inline-flex items-center gap-2 rounded-[100px] bg-[#282828] px-4 py-2 text-[14px] font-bold text-white transition-colors hover:bg-[#145aaf]"
             >
               <span>Live Prototype</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <p className="mt-4 text-[16px] leading-[26px] text-[#534b60] sm:mt-6 sm:text-[20px] sm:leading-[28px]">
+            <p className="mt-4 text-[16px] leading-[26px] text-[#6a6a6a] sm:mt-6 sm:text-[20px] sm:leading-[28px]">
               A B2B SaaS operational command center and analytics dashboard
               unifying CRM, invoicing, project tracking, and resource planning
               into one modular workspace.
@@ -52,7 +63,7 @@ export default function FlexPage() {
 
           <motion.section
             {...fadeUp}
-            className="mt-8 overflow-hidden rounded-[18px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] sm:mt-12 sm:rounded-[22px] lg:mt-16"
+            className="mt-8 overflow-hidden rounded-[18px] border border-[#e5e5e5] bg-white shadow-[0_24px_60px_-24px_rgba(40,40,40,0.18)] sm:mt-12 sm:rounded-[22px] lg:mt-16"
           >
             <img
               src="/assets/flex-cover.gif"
@@ -64,7 +75,7 @@ export default function FlexPage() {
 
           <motion.section
             {...fadeUp}
-            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e5e5e5] bg-white shadow-[0_24px_60px_-24px_rgba(40,40,40,0.18)] lg:mt-12"
           >
             <BrandIdentitySheet />
           </motion.section>
@@ -72,7 +83,7 @@ export default function FlexPage() {
           {/* Problems & design responses — crisp SVG/Tailwind on mobile, original GIF on desktop */}
           <motion.section
             {...fadeUp}
-            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e5e5e5] bg-white shadow-[0_24px_60px_-24px_rgba(40,40,40,0.18)] lg:mt-12"
           >
             <div className="md:hidden">
               <ProblemsSolutionSheet />
@@ -90,7 +101,7 @@ export default function FlexPage() {
 
           <motion.section
             {...fadeUp}
-            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e5e5e5] bg-white shadow-[0_24px_60px_-24px_rgba(40,40,40,0.18)] lg:mt-12"
           >
             <UserFlowSheet />
           </motion.section>
@@ -98,7 +109,7 @@ export default function FlexPage() {
           {/* Information architecture — crisp SVG/Tailwind on mobile, full image on desktop */}
           <motion.section
             {...fadeUp}
-            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e5e5e5] bg-white shadow-[0_24px_60px_-24px_rgba(40,40,40,0.18)] lg:mt-12"
           >
             <div className="md:hidden">
               <InformationArchitectureSheet />
@@ -117,7 +128,7 @@ export default function FlexPage() {
           {/* Design system — crisp SVG/Tailwind on mobile, full high-res export on desktop */}
           <motion.section
             {...fadeUp}
-            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e5e5e5] bg-white shadow-[0_24px_60px_-24px_rgba(40,40,40,0.18)] lg:mt-12"
           >
             <div className="md:hidden">
               <DesignSystemSheet />
@@ -136,7 +147,7 @@ export default function FlexPage() {
           {/* Screen 1 — exported directly from Figma at 2x resolution */}
           <motion.section
             {...fadeUp}
-            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e5e5e5] bg-white shadow-[0_24px_60px_-24px_rgba(40,40,40,0.18)] lg:mt-12"
           >
             <img
               src="/assets/flex-screen-1.png"
@@ -152,7 +163,7 @@ export default function FlexPage() {
           {/* Screen 2 — exported directly from Figma at 2x resolution */}
           <motion.section
             {...fadeUp}
-            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e5e5e5] bg-white shadow-[0_24px_60px_-24px_rgba(40,40,40,0.18)] lg:mt-12"
           >
             <img
               src="/assets/flex-screen-2.png"
@@ -168,7 +179,7 @@ export default function FlexPage() {
           {/* Project wrap-up — crisp SVG/Tailwind on mobile, 2x Figma export on desktop */}
           <motion.section
             {...fadeUp}
-            className="mt-8 overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white shadow-[0_24px_60px_-24px_rgba(92,50,166,0.35)] lg:mt-12"
+            className="mt-8 overflow-hidden rounded-[22px] border border-[#e5e5e5] bg-white shadow-[0_24px_60px_-24px_rgba(40,40,40,0.18)] lg:mt-12"
           >
             <div className="md:hidden">
               <ProjectWrapUpSheet />
@@ -195,12 +206,12 @@ export default function FlexPage() {
             ].map(([label, value]) => (
               <div
                 key={label}
-                className="rounded-[18px] border border-[#e2dbee] bg-white px-5 py-5 sm:rounded-[22px] sm:px-[25px] sm:py-[22px]"
+                className="rounded-[18px] border border-[#e5e5e5] bg-white px-5 py-5 sm:rounded-[22px] sm:px-[25px] sm:py-[22px]"
               >
-                <p className="text-[13px] font-bold uppercase tracking-[1.65px] text-[#5c32a6]">
+                <p className="text-[13px] font-bold uppercase tracking-[1.65px] text-[#145aaf]">
                   {label}
                 </p>
-                <p className="mt-2 text-[18px] font-bold leading-[26px] tracking-[-0.5px] text-[#20182d] sm:text-[20px] sm:leading-[28px]">
+                <p className="mt-2 text-[18px] font-bold leading-[26px] tracking-[-0.5px] text-[#282828] sm:text-[20px] sm:leading-[28px]">
                   {value}
                 </p>
               </div>
@@ -208,10 +219,10 @@ export default function FlexPage() {
           </motion.section>
 
           <motion.section {...fadeUp} className="mt-12 max-w-[900px] sm:mt-20">
-            <h2 className="text-3xl font-bold leading-[1.1] tracking-[-1.5px] text-[#20182d] sm:text-5xl sm:tracking-[-2px]">
+            <h2 className="text-3xl font-bold leading-[1.1] tracking-[-1.5px] text-[#282828] sm:text-5xl sm:tracking-[-2px]">
               The idea
             </h2>
-            <p className="mt-4 text-[16px] leading-[26px] text-[#534b60] sm:mt-5 sm:text-[18px] sm:leading-[28px]">
+            <p className="mt-4 text-[16px] leading-[26px] text-[#6a6a6a] sm:mt-5 sm:text-[18px] sm:leading-[28px]">
               Teams usually juggle separate tools for customers, invoices,
               projects, and staffing. Flex pulls them into a single modular
               workspace so the whole operation can be read and run from one
@@ -222,7 +233,7 @@ export default function FlexPage() {
           <motion.div {...fadeUp} className="mt-10 sm:mt-16">
             <a
               href="/"
-              className="inline-flex items-center rounded-[100px] bg-[#5c32a6] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#20182d]"
+              className="inline-flex items-center rounded-[100px] bg-[#282828] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#145aaf]"
             >
               ← See more projects
             </a>

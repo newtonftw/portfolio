@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
-const DOTS = ["#ff5c8a", "#ffb020", "#34d399", "#38bdf8", "#8b5cf6", "#f472b6"];
+const DOTS = ["#338cff", "#145aaf", "#282828", "#6a6a6a", "#8ab8ff", "#b3b3b3"];
 const RADIUS = 62; // px from the logo centre
 
 /** Flex logo that follows the mouse, with tiny coloured dots orbiting it. */
