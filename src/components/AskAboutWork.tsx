@@ -158,36 +158,78 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
           boxShadow: palette.glow,
         }}
       >
-        {/* Moving fluid swirl layer 1 */}
+        {/* Deep dark void base for 3D depth */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,transparent_15%,rgba(3,4,12,0.85)_75%,#020208_100%)]"
+        />
+
+        {/* Deep background nebula layer */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-3 rounded-full opacity-75 blur-[6px] mix-blend-screen"
+          className="pointer-events-none absolute -inset-4 rounded-full opacity-55 blur-[10px]"
           style={{ background: palette.swirlA }}
-          animate={{ rotate: 360, scale: [1, 1.12, 1] }}
+          animate={{ rotate: 360, scale: [1, 1.15, 1] }}
           transition={{
-            rotate: { duration: 7, ease: "linear", repeat: Infinity },
-            scale: { duration: 4, ease: "easeInOut", repeat: Infinity },
+            rotate: { duration: 10, ease: "linear", repeat: Infinity },
+            scale: { duration: 5, ease: "easeInOut", repeat: Infinity },
           }}
         />
-        {/* Moving fluid swirl layer 2 */}
+
+        {/* Mid-ground sculpted 3D ribbon/petal layer */}
+        <motion.svg
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]"
+          animate={{ rotate: -360, scale: [0.96, 1.06, 0.96] }}
+          transition={{
+            rotate: { duration: 8, ease: "linear", repeat: Infinity },
+            scale: { duration: 4, ease: "easeInOut", repeat: Infinity },
+          }}
+        >
+          <defs>
+            <linearGradient id={`orb-fold-${theme}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9" />
+              <stop offset="45%" stopColor={palette.accent} stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#050510" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M52,16 C68,20 82,36 78,54 C74,70 56,82 40,74 C28,68 24,52 34,42 C42,34 58,38 62,48 C65,56 56,64 48,60"
+            fill="none"
+            stroke={`url(#orb-fold-${theme})`}
+            strokeWidth="10"
+            strokeLinecap="round"
+          />
+          <path
+            d="M28,32 C42,18 66,22 76,40 C84,54 74,76 56,80"
+            fill="none"
+            stroke="rgba(255,255,255,0.45)"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </motion.svg>
+
+        {/* Foreground luminous swirl */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-2 rounded-full opacity-65 blur-[8px] mix-blend-color-dodge"
+          className="pointer-events-none absolute -inset-2 rounded-full opacity-55 blur-[5px] mix-blend-screen"
           style={{ background: palette.swirlB }}
-          animate={{ rotate: -360, scale: [1.08, 0.95, 1.08] }}
+          animate={{ rotate: 360, scale: [1.05, 0.92, 1.05] }}
           transition={{
-            rotate: { duration: 5.5, ease: "linear", repeat: Infinity },
+            rotate: { duration: 6, ease: "linear", repeat: Infinity },
             scale: { duration: 3.5, ease: "easeInOut", repeat: Infinity },
           }}
         />
-        {/* 3D glass sphere rim & specular highlight */}
+
+        {/* 3D glass sphere Fresnel rim & deep inner shadow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full border border-white/45 shadow-[inset_0_3px_8px_rgba(255,255,255,0.7),inset_0_-6px_12px_rgba(0,0,0,0.45)]"
+          className="pointer-events-none absolute inset-0 rounded-full border border-white/60 shadow-[inset_0_0_12px_rgba(255,255,255,0.55),inset_0_-10px_18px_rgba(0,0,0,0.75)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-6 -rotate-25 rounded-full bg-white/55 blur-[2px]"
+          className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-6 -rotate-25 rounded-full bg-white/65 blur-[1.5px]"
         />
       </motion.button>
     </div>
