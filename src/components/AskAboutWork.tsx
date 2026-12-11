@@ -133,9 +133,9 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
                     transition={{ duration: 8, ease: "linear", repeat: Infinity }}
                   />
                   {/* Animated Toki eyes & talking mouth */}
-                  <div className="relative z-10 flex flex-col items-center justify-center gap-1">
+                  <div className="relative z-10 flex flex-col items-center justify-center gap-1.5">
                     <motion.div
-                      className="flex items-center gap-1.5"
+                      className="flex items-center gap-2"
                       animate={{ x: [0, 1.5, -1.5, 0] }}
                       transition={{ duration: 4.5, ease: "easeInOut", repeat: Infinity }}
                     >
@@ -310,10 +310,10 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
         {/* Animated Toki eyes & mouth on the sticky orb */}
         <div
           aria-hidden="true"
-          className="pointer-events-none relative z-20 flex flex-col items-center justify-center gap-1.5"
+          className="pointer-events-none relative z-20 flex flex-col items-center justify-center gap-2.5"
         >
           <motion.div
-            className="flex items-center gap-2"
+            className="flex items-center gap-3"
             animate={{ x: [0, 2, -2, 0] }}
             transition={{ duration: 4.5, ease: "easeInOut", repeat: Infinity }}
           >
