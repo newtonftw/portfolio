@@ -48,14 +48,17 @@ export default function LocalGrocerPage() {
           </motion.section>
         </main>
 
-        {/* First slide — edge-to-edge */}
+        {/* First slide — edge-to-edge MP4 */}
         <motion.section {...fadeUp} className="relative z-10 w-full">
-          <img
-            src="/assets/local-grocer-slide-1.png"
-            alt="Local Grocer first slide"
+          <video
+            src="/assets/local-grocer-slide-1.mp4"
+            poster="/assets/local-grocer-slide-1.png"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label="Local Grocer first slide"
             className="block h-auto w-full"
-            loading="eager"
-            decoding="async"
           />
         </motion.section>
 
