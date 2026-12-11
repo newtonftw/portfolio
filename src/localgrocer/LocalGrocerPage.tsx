@@ -7,6 +7,21 @@ import LocalGrocerCursor from "./LocalGrocerCursor";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
 
+const IMAGE_SLIDES = [
+  { src: "/assets/local-grocer-slide-2.gif", alt: "Local Grocer slide 2" },
+  { src: "/assets/local-grocer-slide-3.gif", alt: "Local Grocer slide 3" },
+  { src: "/assets/local-grocer-slide-4.gif", alt: "Local Grocer slide 4" },
+  { src: "/assets/local-grocer-slide-5.png", alt: "Local Grocer slide 5" },
+  { src: "/assets/local-grocer-slide-6.png", alt: "Local Grocer slide 6" },
+  { src: "/assets/local-grocer-slide-7.gif", alt: "Local Grocer slide 7" },
+  { src: "/assets/local-grocer-slide-8.gif", alt: "Local Grocer slide 8" },
+  { src: "/assets/local-grocer-slide-9.png", alt: "Local Grocer slide 9" },
+  { src: "/assets/local-grocer-slide-10.png", alt: "Local Grocer slide 10" },
+  { src: "/assets/local-grocer-slide-11.png", alt: "Local Grocer slide 11" },
+  { src: "/assets/local-grocer-slide-12.png", alt: "Local Grocer slide 12" },
+  { src: "/assets/local-grocer-slide-13.gif", alt: "Local Grocer slide 13" },
+] as const;
+
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
@@ -62,27 +77,18 @@ export default function LocalGrocerPage() {
           />
         </motion.section>
 
-        {/* Second slide — edge-to-edge GIF */}
-        <motion.section {...fadeUp} className="relative z-10 w-full">
-          <img
-            src="/assets/local-grocer-slide-2.gif"
-            alt="Local Grocer second slide"
-            className="block h-auto w-full"
-            loading="lazy"
-            decoding="async"
-          />
-        </motion.section>
-
-        {/* Third slide — edge-to-edge GIF */}
-        <motion.section {...fadeUp} className="relative z-10 w-full">
-          <img
-            src="/assets/local-grocer-slide-3.gif"
-            alt="Local Grocer third slide"
-            className="block h-auto w-full"
-            loading="lazy"
-            decoding="async"
-          />
-        </motion.section>
+        {/* Slides 2–13 — edge-to-edge */}
+        {IMAGE_SLIDES.map((slide) => (
+          <motion.section key={slide.src} {...fadeUp} className="relative z-10 w-full">
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              className="block h-auto w-full"
+              loading="lazy"
+              decoding="async"
+            />
+          </motion.section>
+        ))}
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-[80px]">
           <a
