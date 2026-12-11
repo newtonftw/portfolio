@@ -172,7 +172,7 @@ export default function App() {
                 </h2>
               </div>
               <p className="font-medium leading-[25px] text-[#534b60] text-[18px]">
-                Four interface concepts
+                Four case studies
               </p>
             </motion.div>
 
@@ -193,7 +193,7 @@ export default function App() {
               {/* Flex */}
               <article
                 id="flex"
-                className="bg-white border border-[#e2dbee] flex flex-col overflow-hidden rounded-[22px]"
+                className="border bg-[#f7f7f7] border-[#e5e5e5] flex flex-col overflow-hidden rounded-[22px]"
                 data-node-id="14:13"
               >
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
@@ -212,16 +212,16 @@ export default function App() {
                   />
                 </div>
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
-                  <div className="flex font-bold items-center justify-between text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                  <div className="flex font-bold items-center justify-between text-[#145aaf] text-[13px] tracking-[1.65px]">
                     <span className="uppercase">SaaS Dashboard</span>
                     <span>01 / 04</span>
                   </div>
-                  <h3 className="font-bold leading-[40px] text-[#20182d] text-[28px] sm:text-[34px] tracking-[-1.25px]">
-                    <a href="/flex/" className="hover:text-[#5c32a6] transition-colors">
+                  <h3 className="font-bold leading-[40px] text-[#282828] text-[28px] sm:text-[34px] tracking-[-1.25px]">
+                    <a href="/flex/" className="hover:text-[#145aaf] transition-colors">
                       Flex →
                     </a>
                   </h3>
-                  <p className="font-normal leading-[24px] text-[#534b60] text-[16px] sm:text-[18px]">
+                  <p className="font-normal leading-[24px] text-[#6a6a6a] text-[16px] sm:text-[18px]">
                     A B2B SaaS operational command center and analytics dashboard unifying CRM, invoicing, project tracking, and resource planning into one modular workspace.
                   </p>
                 </div>
@@ -230,7 +230,7 @@ export default function App() {
               {/* Local Grocer */}
               <article
                 id="local-grocer"
-                className="bg-white border border-[#e2dbee] flex flex-col overflow-hidden rounded-[22px]"
+                className="border bg-[#f1f7ee] border-[#dde8d8] flex flex-col overflow-hidden rounded-[22px]"
                 data-node-id="14:22"
               >
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
@@ -242,17 +242,17 @@ export default function App() {
                   />
                 </div>
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
-                  <div className="flex font-bold items-center justify-between text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                  <div className="flex font-bold items-center justify-between text-[#217a4b] text-[13px] tracking-[1.65px]">
                     <span>GROCERY</span>
                     <span>02 / 04</span>
                   </div>
-                  <h3 className="font-bold leading-[40px] text-[#20182d] text-[28px] sm:text-[34px] tracking-[-1.25px]">
-                    <a href="/localgrocer/" className="hover:text-[#5c32a6] transition-colors">
+                  <h3 className="font-bold leading-[40px] text-[#134030] text-[28px] sm:text-[34px] tracking-[-1.25px]">
+                    <a href="/localgrocer/" className="hover:text-[#217a4b] transition-colors">
                       Local Grocer →
                     </a>
                   </h3>
-                  <p className="font-normal leading-[24px] text-[#534b60] text-[16px] sm:text-[18px]">
-                    A grocery delivery shopping concept built around browsing and finding everyday staples.
+                  <p className="font-normal leading-[24px] text-[#4a6358] text-[16px] sm:text-[18px]">
+                    A grocery delivery shopping app built around browsing and finding everyday staples.
                   </p>
                 </div>
               </article>
@@ -275,7 +275,7 @@ export default function App() {
               {/* First Show */}
               <article
                 id="first-show"
-                className="bg-white border border-[#e2dbee] flex flex-col overflow-hidden rounded-[22px]"
+                className="border bg-[#191816] border-[#2e2d29] flex flex-col overflow-hidden rounded-[22px]"
                 data-node-id="14:32"
               >
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
@@ -286,15 +286,15 @@ export default function App() {
                   />
                 </div>
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
-                  <div className="flex font-bold items-center justify-between text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                  <div className="flex font-bold items-center justify-between text-[#4ade5a] text-[13px] tracking-[1.65px]">
                     <span>ENTERTAINMENT</span>
                     <span>03 / 04</span>
                   </div>
-                  <h3 className="font-bold leading-[40px] text-[#20182d] text-[28px] sm:text-[34px] tracking-[-1.25px]">
+                  <h3 className="font-bold leading-[40px] text-white text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     First Show
                   </h3>
-                  <p className="font-normal leading-[24px] text-[#534b60] text-[16px] sm:text-[18px]">
-                    A moviegoing concept for discovering films and comparing showtimes and booking show ticket.
+                  <p className="font-normal leading-[24px] text-[#a9b2a9] text-[16px] sm:text-[18px]">
+                    A moviegoing app for discovering films, comparing showtimes and booking tickets.
                   </p>
                 </div>
               </article>
@@ -302,7 +302,7 @@ export default function App() {
               {/* HealthEase */}
               <article
                 id="healthease"
-                className="bg-white border border-[#e2dbee] flex flex-col overflow-hidden rounded-[22px]"
+                className="border bg-[#f3f7ff] border-[#d6e3fa] flex flex-col overflow-hidden rounded-[22px]"
                 data-node-id="14:41"
               >
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
@@ -313,15 +313,15 @@ export default function App() {
                   />
                 </div>
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
-                  <div className="flex font-bold items-center justify-between text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                  <div className="flex font-bold items-center justify-between text-[#3f6ac2] text-[13px] tracking-[1.65px]">
                     <span>HEALTHCARE</span>
                     <span>04 / 04</span>
                   </div>
-                  <h3 className="font-bold leading-[40px] text-[#20182d] text-[28px] sm:text-[34px] tracking-[-1.25px]">
+                  <h3 className="font-bold leading-[40px] text-[#1c2745] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     HealthEase
                   </h3>
-                  <p className="font-normal leading-[24px] text-[#534b60] text-[16px] sm:text-[18px]">
-                    A healthcare interface concept focused on finding care and managing appointments.
+                  <p className="font-normal leading-[24px] text-[#5b6785] text-[16px] sm:text-[18px]">
+                    A healthcare app focused on finding care and managing appointments.
                   </p>
                 </div>
               </article>

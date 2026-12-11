@@ -45,7 +45,7 @@ export default function LocalGrocerPage() {
               Local Grocer
             </h1>
             <p className="mt-4 text-[16px] leading-[26px] text-[#4a6358] sm:mt-6 sm:text-[20px] sm:leading-[28px]">
-              A grocery delivery shopping concept built around browsing and
+              A grocery delivery shopping app built around browsing and
               finding everyday staples.
             </p>
           </motion.section>
