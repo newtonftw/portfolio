@@ -24,13 +24,44 @@ const NAV_ITEMS: ReadonlyArray<{
   { key: "healthease", label: "HealthEase", hash: "#healthease", nodeId: "7:100" },
 ];
 
+const BRAND_THEMES = {
+  flex: {
+    header: "bg-[#f7f7f7]/95 border-[#e5e5e5]",
+    selected: "font-bold text-[#282828]",
+    idle: "font-medium text-[#6a6a6a] hover:bg-[#ebebeb] hover:text-[#282828]",
+    pill: "bg-[#e5e5e5]",
+    contact: "bg-[#282828]",
+    menuBtn: "border-[#e5e5e5] bg-white text-[#282828] hover:bg-[#ebebeb]",
+    drawer: "border-[#e5e5e5] bg-[#f7f7f7]",
+    drawerSelected: "bg-[#e5e5e5] font-bold text-[#282828]",
+    logo: { href: "/flex/", src: "/assets/flex-logo.png", alt: "Flex", w: 240, h: 96 },
+  },
+  localgrocer: {
+    header: "bg-[#f6f9f4]/95 border-[#dde8d8]",
+    selected: "font-bold text-[#134030]",
+    idle: "font-medium text-[#4a6358] hover:bg-[#e8f0e3] hover:text-[#134030]",
+    pill: "bg-[#dcebd3]",
+    contact: "bg-[#217a4b]",
+    menuBtn: "border-[#dde8d8] bg-white text-[#134030] hover:bg-[#e8f0e3]",
+    drawer: "border-[#dde8d8] bg-[#f6f9f4]",
+    drawerSelected: "bg-[#dcebd3] font-bold text-[#134030]",
+    logo: {
+      href: "/localgrocer/",
+      src: "/assets/localgrocer/brand-badge.png",
+      alt: "Local Grocer",
+      w: 330,
+      h: 90,
+    },
+  },
+} as const;
+
 type Props = {
   /** Which nav pill is highlighted. */
   active?: NavKey;
   /** "" when rendered on the home page (in-page anchors); "/" on other pages. */
   base?: "" | "/";
-  /** "flex" restyles the bar in the Flex product palette and swaps in the Flex logo. */
-  theme?: "portfolio" | "flex";
+  /** "flex" / "localgrocer" restyle the bar in that project's palette and swap in its logo. */
+  theme?: "portfolio" | "flex" | "localgrocer";
 };
 
 function keyFromHash(hash: string, fallback: NavKey): NavKey {
@@ -53,7 +84,8 @@ class ShaderBoundary extends Component<
 
 /** Site-wide navigation, shared by the home page and the project pages. */
 export default function SiteNav({ active = "home", base = "", theme = "portfolio" }: Props) {
-  const isFlex = theme === "flex";
+  const brand = theme === "portfolio" ? null : BRAND_THEMES[theme];
+  const isBrand = brand !== null;
   const [selected, setSelected] = useState<NavKey>(() =>
     base === "" && typeof window !== "undefined"
       ? keyFromHash(window.location.hash, active)
@@ -86,27 +118,25 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
   return (
     <header
       className={`sticky top-0 z-30 w-full backdrop-blur-sm border-b ${
-        isFlex
-          ? "bg-[#f7f7f7]/95 border-[#e5e5e5]"
-          : "site-nav-bg bg-white/95 border-[#e2dbee]"
+        brand ? brand.header : "site-nav-bg bg-white/95 border-[#e2dbee]"
       }`}
       data-node-id="2:19"
       data-name="Navigation"
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-[80px] py-[12px] sm:py-[15px]">
-        {isFlex ? (
+        {brand ? (
           <a
-            href="/flex/"
+            href={brand.logo.href}
             onClick={() => setMenuOpen(false)}
             className="flex items-center shrink-0"
-            aria-label="Flex"
-            data-name="Flex brand"
+            aria-label={brand.logo.alt}
+            data-name="Project brand"
           >
             <img
-              src="/assets/flex-logo.png"
-              alt="Flex"
-              width={240}
-              height={96}
+              src={brand.logo.src}
+              alt={brand.logo.alt}
+              width={brand.logo.w}
+              height={brand.logo.h}
               draggable={false}
               className="block h-[34px] w-auto select-none sm:h-[40px]"
             />
@@ -158,11 +188,11 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                 aria-current={isSelected ? "page" : undefined}
                 className={`relative flex items-center justify-center px-[16px] py-[11px] rounded-[100px] leading-[20px] text-[15px] whitespace-nowrap transition-colors ${
                   isSelected
-                    ? isFlex
-                      ? "font-bold text-[#282828]"
+                    ? brand
+                      ? brand.selected
                       : "font-bold text-[#5c32a6]"
-                    : isFlex
-                      ? "font-medium text-[#6a6a6a] hover:bg-[#ebebeb] hover:text-[#282828]"
+                    : brand
+                      ? brand.idle
                       : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
                 }`}
                 data-node-id={item.nodeId}
@@ -171,7 +201,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   <motion.span
                     layoutId="nav-pill"
                     aria-hidden="true"
-                    className={`absolute inset-0 rounded-[100px] ${isFlex ? "bg-[#e5e5e5]" : "bg-[#eee7fb]"}`}
+                    className={`absolute inset-0 rounded-[100px] ${brand ? brand.pill : "bg-[#eee7fb]"}`}
                     transition={{ type: "spring", stiffness: 500, damping: 38 }}
                   />
                 )}
@@ -190,8 +220,8 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             data-name="Contact"
           >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[100px]">
-              <div className={`absolute inset-0 rounded-[100px] ${isFlex ? "bg-[#282828]" : "bg-[#5c32a6]"}`} />
-              {!isFlex && (
+              <div className={`absolute inset-0 rounded-[100px] ${brand ? brand.contact : "bg-[#5c32a6]"}`} />
+              {!isBrand && (
               <ShaderBoundary>
                 <ShaderFill
                 className="absolute opacity-20 rounded-[100px]"
@@ -234,8 +264,8 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             className={`flex md:hidden size-[38px] items-center justify-center rounded-[100px] border transition-colors ${
-              isFlex
-                ? "border-[#e5e5e5] bg-white text-[#282828] hover:bg-[#ebebeb]"
+              brand
+                ? brand.menuBtn
                 : "border-[#e2dbee] bg-white text-[#20182d] hover:bg-[#eee7fb]"
             }`}
           >
@@ -270,7 +300,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             transition={{ duration: 0.2 }}
             aria-label="Mobile navigation"
             className={`overflow-hidden border-t md:hidden ${
-              isFlex ? "border-[#e5e5e5] bg-[#f7f7f7]" : "site-nav-bg border-[#e2dbee] bg-white"
+              brand ? brand.drawer : "site-nav-bg border-[#e2dbee] bg-white"
             }`}
           >
             <div className="flex flex-wrap gap-2 px-4 py-3">
@@ -290,11 +320,11 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                     aria-current={isSelected ? "page" : undefined}
                     className={`rounded-[100px] px-[14px] py-[9px] text-[14px] leading-[18px] transition-colors ${
                       isSelected
-                        ? isFlex
-                          ? "bg-[#e5e5e5] font-bold text-[#282828]"
+                        ? brand
+                          ? brand.drawerSelected
                           : "bg-[#eee7fb] font-bold text-[#5c32a6]"
-                        : isFlex
-                          ? "font-medium text-[#6a6a6a] hover:bg-[#ebebeb] hover:text-[#282828]"
+                        : brand
+                          ? brand.idle
                           : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
                     }`}
                   >
