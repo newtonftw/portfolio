@@ -129,7 +129,7 @@ export default function App() {
               </div>
 
               <motion.div
-                className="relative h-[260px] sm:h-[380px] lg:h-[432px] w-full lg:w-[500px] rounded-[31px] p-[3px] overflow-hidden shrink-0 shadow-[0_0_36px_-6px_rgba(139,92,246,0.45)]"
+                className="relative h-[260px] sm:h-[380px] lg:h-[432px] w-full lg:w-[500px] rounded-[32px] p-[10px] overflow-hidden shrink-0 shadow-[0_0_40px_-6px_rgba(139,92,246,0.5)]"
                 data-node-id="8:102"
                 data-name="Mountain portrait"
                 style={{ transformOrigin: "50% 50%" }}
@@ -141,50 +141,22 @@ export default function App() {
                   y: { duration: 0.9, delay: 0.15, ease: PORTRAIT_EASE },
                 }}
               >
-                {/* Outer stroke 1: warm coral -> amber -> magenta -> violet */}
+                {/* One big moving AI-style multicolor gradient stroke */}
                 <motion.div
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-[60%] rounded-full"
                   style={{
                     background:
-                      "conic-gradient(from 0deg, #ff5c8a, #ffb020, #f472b6, #a855f7, #ff5c8a)",
+                      "conic-gradient(from 0deg, #8b5cf6, #38bdf8, #34d399, #f472b6, #ffb020, #8b5cf6)",
                   }}
                   animate={{ rotate: 360 }}
-                  transition={{ duration: 6, ease: "linear", repeat: Infinity }}
+                  transition={{ duration: 4.5, ease: "linear", repeat: Infinity }}
                 />
-
-                {/* Middle stroke 2: cool cyan -> emerald -> sky -> indigo */}
-                <div className="relative z-10 size-full rounded-[28px] p-[3px] overflow-hidden">
-                  <motion.div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -inset-[60%] rounded-full"
-                    style={{
-                      background:
-                        "conic-gradient(from 120deg, #06b6d4, #34d399, #3b82f6, #6366f1, #06b6d4)",
-                    }}
-                    animate={{ rotate: -360 }}
-                    transition={{ duration: 5, ease: "linear", repeat: Infinity }}
-                  />
-
-                  {/* Inner stroke 3: AI violet -> sky -> mint -> rose -> gold */}
-                  <div className="relative z-10 size-full rounded-[25px] p-[3px] overflow-hidden">
-                    <motion.div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -inset-[60%] rounded-full"
-                      style={{
-                        background:
-                          "conic-gradient(from 240deg, #8b5cf6, #38bdf8, #34d399, #f472b6, #ffb020, #8b5cf6)",
-                      }}
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 4.5, ease: "linear", repeat: Infinity }}
-                    />
-                    <img
-                      alt="Mountain portrait"
-                      className="relative z-10 size-full object-cover rounded-[22px] bg-[#eee7fb]"
-                      src={imgMountainPortrait}
-                    />
-                  </div>
-                </div>
+                <img
+                  alt="Mountain portrait"
+                  className="relative z-10 size-full object-cover rounded-[22px] bg-[#eee7fb]"
+                  src={imgMountainPortrait}
+                />
               </motion.div>
             </div>
           </section>
