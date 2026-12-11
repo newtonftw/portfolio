@@ -66,7 +66,7 @@ const BRAND_THEMES = {
       href: "/firstshow/",
       src: "/assets/firstshow-logo.png",
       alt: "First Show",
-      w: 228,
+      w: 161,
       h: 48,
     },
   },
@@ -239,7 +239,22 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             data-name="Contact"
           >
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[100px]">
-              <div className={`absolute inset-0 rounded-[100px] ${brand ? brand.contact : "bg-[#5c32a6]"}`} />
+              <motion.div
+                className="absolute inset-0 rounded-[100px]"
+                style={{
+                  backgroundImage:
+                    theme === "flex"
+                      ? "linear-gradient(110deg, #18181b, #3f3f46, #52525b, #27272a, #18181b)"
+                      : theme === "localgrocer"
+                        ? "linear-gradient(110deg, #134030, #217a4b, #91be44, #217a4b, #134030)"
+                        : theme === "firstshow"
+                          ? "linear-gradient(110deg, #22c55e, #4ade5a, #5eead4, #4ade5a, #22c55e)"
+                          : "linear-gradient(110deg, #5c32a6, #7c3aed, #a855f7, #06b6d4, #5c32a6)",
+                  backgroundSize: "200% 200%",
+                }}
+                animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
+                transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
+              />
               {!isBrand && (
               <ShaderBoundary>
                 <ShaderFill
