@@ -366,6 +366,7 @@ export default function App() {
                   className="relative z-10 h-full bg-[#f3f7ff] flex flex-col overflow-hidden rounded-[22px]"
                   data-node-id="14:41"
                 >
+                <a href="/healthease/" className="flex flex-col h-full">
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
                   <img
                     alt="HealthEase"
@@ -385,6 +386,7 @@ export default function App() {
                     A healthcare app focused on finding care and managing appointments.
                   </p>
                 </div>
+                </a>
                 </article>
               </div>
             </motion.div>

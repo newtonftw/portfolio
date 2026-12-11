@@ -71,6 +71,23 @@ const BRAND_THEMES = {
       h: 48,
     },
   },
+  healthease: {
+    header: "bg-[#f4f7fc]/95 border-[#dbe4f3]",
+    selected: "font-bold text-[#172554]",
+    idle: "font-medium text-[#475569] hover:bg-[#e6eefb] hover:text-[#172554]",
+    pill: "bg-[#dbeafe]",
+    contact: "bg-[#3f6ac2]",
+    menuBtn: "border-[#dbe4f3] bg-white text-[#172554] hover:bg-[#e6eefb]",
+    drawer: "border-[#dbe4f3] bg-[#f4f7fc]",
+    drawerSelected: "bg-[#dbeafe] font-bold text-[#172554]",
+    logo: {
+      href: "/healthease/",
+      src: "/assets/814d31caf332c4e3.png",
+      alt: "HealthEase",
+      w: 48,
+      h: 48,
+    },
+  },
 } as const;
 
 type Props = {
@@ -78,8 +95,8 @@ type Props = {
   active?: NavKey;
   /** "" when rendered on the home page (in-page anchors); "/" on other pages. */
   base?: "" | "/";
-  /** "flex" / "localgrocer" / "firstshow" restyle the bar in that project's palette and swap in its logo. */
-  theme?: "portfolio" | "flex" | "localgrocer" | "firstshow";
+  /** "flex" / "localgrocer" / "firstshow" / "healthease" restyle the bar in that project's palette and swap in its logo. */
+  theme?: "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease";
 };
 
 function keyFromHash(hash: string, fallback: NavKey): NavKey {
@@ -131,7 +148,9 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
         ? "/localgrocer/"
         : item.key === "first-show"
           ? "/firstshow/"
-          : item.key === "home"
+          : item.key === "healthease"
+            ? "/healthease/"
+            : item.key === "home"
             ? `${base}${base ? "" : "#top"}`
             : `${base}${item.hash ?? ""}`;
 
@@ -251,7 +270,9 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                         ? "linear-gradient(110deg, #134030, #217a4b, #91be44, #217a4b, #134030)"
                         : theme === "firstshow"
                           ? "linear-gradient(110deg, #22c55e, #4ade5a, #5eead4, #4ade5a, #22c55e)"
-                          : "linear-gradient(110deg, #5c32a6, #7c3aed, #a855f7, #06b6d4, #5c32a6)",
+                          : theme === "healthease"
+                            ? "linear-gradient(110deg, #1e3a8a, #3f6ac2, #38bdf8, #3f6ac2, #1e3a8a)"
+                            : "linear-gradient(110deg, #5c32a6, #7c3aed, #a855f7, #06b6d4, #5c32a6)",
                   backgroundSize: "200% 200%",
                 }}
                 animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
