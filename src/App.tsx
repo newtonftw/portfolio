@@ -87,7 +87,7 @@ export default function App() {
                 data-node-id="11:142"
               >
                 <motion.p
-                  className="font-bold leading-[22px] text-[#5c32a6] text-[13px] sm:text-[15px] tracking-[2.1px] drop-shadow-[0_0_12px_rgba(92,50,166,0.45)]"
+                  className="font-bold leading-[22px] bg-gradient-to-r from-[#5c32a6] via-[#8b5cf6] to-[#5c32a6] bg-clip-text text-transparent text-[13px] sm:text-[15px] tracking-[2.1px] drop-shadow-[0_0_12px_rgba(139,92,246,0.55)]"
                   data-node-id="11:139"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -97,7 +97,7 @@ export default function App() {
                 </motion.p>
 
                 <motion.div
-                  className="font-bold text-[#20182d] text-[40px] sm:text-7xl lg:text-[86px] tracking-[-1.8px] lg:tracking-[-5px] leading-[1.04] lg:leading-[85px] drop-shadow-[0_0_24px_rgba(139,92,246,0.38)]"
+                  className="font-bold bg-gradient-to-r from-[#20182d] via-[#5c32a6] to-[#8b5cf6] bg-clip-text text-transparent text-[40px] sm:text-7xl lg:text-[86px] tracking-[-1.8px] lg:tracking-[-5px] leading-[1.04] lg:leading-[85px] drop-shadow-[0_0_24px_rgba(139,92,246,0.45)]"
                   data-node-id="8:104"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
