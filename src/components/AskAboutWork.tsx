@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 export type OrbTheme = "portfolio" | "flex" | "localgrocer" | "firstshow";
@@ -47,10 +47,29 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState<string | null>(null);
+  const [displayedAnswer, setDisplayedAnswer] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const palette = ORB_PALETTES[theme];
+  const isTyping = answer !== null && displayedAnswer.length < answer.length;
+
+  useEffect(() => {
+    if (!answer) {
+      setDisplayedAnswer("");
+      return;
+    }
+    setDisplayedAnswer("");
+    let i = 0;
+    const id = window.setInterval(() => {
+      i += 2;
+      setDisplayedAnswer(answer.slice(0, i));
+      if (i >= answer.length) {
+        window.clearInterval(id);
+      }
+    }, 18);
+    return () => window.clearInterval(id);
+  }, [answer]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -113,10 +132,37 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
                     animate={{ rotate: 360 }}
                     transition={{ duration: 8, ease: "linear", repeat: Infinity }}
                   />
-                  {/* Minimal glowing Toki eyes */}
-                  <div className="relative z-10 flex items-center gap-1.5">
-                    <span className="h-2 w-1 rounded-full bg-white shadow-[0_0_6px_#fff]" />
-                    <span className="h-2 w-1 rounded-full bg-white shadow-[0_0_6px_#fff]" />
+                  {/* Animated Toki eyes & talking mouth */}
+                  <div className="relative z-10 flex flex-col items-center justify-center gap-1">
+                    <motion.div
+                      className="flex items-center gap-1.5"
+                      animate={{ x: [0, 1.5, -1.5, 0] }}
+                      transition={{ duration: 4.5, ease: "easeInOut", repeat: Infinity }}
+                    >
+                      <motion.span
+                        className="h-2 w-1 rounded-full bg-white shadow-[0_0_6px_#fff]"
+                        animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
+                        transition={{ duration: 3.6, times: [0, 0.46, 0.5, 0.54, 1], repeat: Infinity }}
+                      />
+                      <motion.span
+                        className="h-2 w-1 rounded-full bg-white shadow-[0_0_6px_#fff]"
+                        animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
+                        transition={{ duration: 3.6, times: [0, 0.46, 0.5, 0.54, 1], repeat: Infinity }}
+                      />
+                    </motion.div>
+                    <motion.span
+                      className="w-2 rounded-full bg-white/90 shadow-[0_0_5px_#fff]"
+                      animate={
+                        isTyping || loading
+                          ? { height: [2, 4.5, 2, 5, 2] }
+                          : { height: 2 }
+                      }
+                      transition={
+                        isTyping || loading
+                          ? { duration: 0.45, repeat: Infinity, ease: "easeInOut" }
+                          : { duration: 0.2 }
+                      }
+                    />
                   </div>
                   <div className="pointer-events-none absolute left-1.5 top-1 h-1.5 w-3 -rotate-25 rounded-full bg-white/50 blur-[1px]" />
                 </div>
@@ -163,9 +209,12 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
               </p>
             )}
 
-            {answer && (
+            {displayedAnswer && (
               <div className="relative z-10 mt-3 max-h-[220px] overflow-y-auto rounded-2xl border border-white/15 bg-white/[0.07] px-3.5 py-2.5 text-[13.5px] leading-[20px] text-white/90 whitespace-pre-wrap shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
-                {answer}
+                {displayedAnswer}
+                {isTyping && (
+                  <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-white/80 align-middle" />
+                )}
               </div>
             )}
           </motion.div>
