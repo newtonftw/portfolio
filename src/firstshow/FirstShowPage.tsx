@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { motion, MotionConfig } from "motion/react";
 import BackToTop from "../flex/BackToTop";
 import SiteNav from "../components/SiteNav";
+import ContactSection from "../components/ContactSection";
 import FirstShowCursor from "./FirstShowCursor";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -45,13 +46,16 @@ export default function FirstShowPage() {
           </motion.section>
         </main>
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-[80px]">
-          <a
-            href="/#first-show"
-            className="inline-flex items-center rounded-[100px] bg-[#4ade5a] px-[22px] py-[13px] text-[15px] font-bold text-[#191816] transition-colors hover:bg-[#22c55e]"
-          >
-            ← See more projects
-          </a>
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-[80px] flex flex-col gap-12">
+          <div>
+            <a
+              href="/#first-show"
+              className="inline-flex items-center rounded-[100px] bg-[#4ade5a] px-[22px] py-[13px] text-[15px] font-bold text-[#191816] transition-colors hover:bg-[#22c55e]"
+            >
+              ← See more projects
+            </a>
+          </div>
+          <ContactSection theme="firstshow" />
         </div>
       </div>
     </MotionConfig>

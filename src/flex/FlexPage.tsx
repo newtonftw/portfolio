@@ -9,6 +9,7 @@ import InformationArchitectureSheet from "./InformationArchitectureSheet";
 import ProblemsSolutionSheet from "./ProblemsSolutionSheet";
 import ProjectWrapUpSheet from "./ProjectWrapUpSheet";
 import SiteNav from "../components/SiteNav";
+import ContactSection from "../components/ContactSection";
 import UserFlowSheet from "./UserFlowSheet";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -240,6 +241,9 @@ export default function FlexPage() {
               ← See more projects
             </a>
           </motion.div>
+          <div className="mt-12">
+            <ContactSection theme="flex" />
+          </div>
         </main>
       </div>
     </MotionConfig>

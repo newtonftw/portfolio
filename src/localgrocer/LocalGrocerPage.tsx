@@ -3,6 +3,7 @@ import { motion, MotionConfig } from "motion/react";
 import InteractiveBackground from "../components/InteractiveBackground";
 import BackToTop from "../flex/BackToTop";
 import SiteNav from "../components/SiteNav";
+import ContactSection from "../components/ContactSection";
 import LocalGrocerCursor from "./LocalGrocerCursor";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -90,13 +91,16 @@ export default function LocalGrocerPage() {
           </motion.section>
         ))}
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-[80px]">
-          <a
-            href="/#local-grocer"
-            className="inline-flex items-center rounded-[100px] bg-[#217a4b] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#134030]"
-          >
-            ← See more projects
-          </a>
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-[80px] flex flex-col gap-12">
+          <div>
+            <a
+              href="/#local-grocer"
+              className="inline-flex items-center rounded-[100px] bg-[#217a4b] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#134030]"
+            >
+              ← See more projects
+            </a>
+          </div>
+          <ContactSection theme="localgrocer" />
         </div>
       </div>
     </MotionConfig>

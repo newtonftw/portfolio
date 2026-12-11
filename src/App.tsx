@@ -1,5 +1,6 @@
 import { motion, MotionConfig } from "motion/react";
 import FigmaOrbit from "./components/FigmaOrbit";
+import ContactSection from "./components/ContactSection";
 import HomeCursor from "./components/HomeCursor";
 import InteractiveBackground from "./components/InteractiveBackground";
 import SiteNav from "./components/SiteNav";
@@ -462,49 +463,7 @@ export default function App() {
           </section>
 
           {/* Contact Invitation */}
-          <section
-            id="contact"
-            className="flex flex-col justify-between gap-6 sm:gap-8 rounded-[22px] sm:rounded-[28px] p-6 sm:p-12 lg:px-[48px] lg:pt-[42px] lg:pb-[38px]"
-            data-node-id="14:4"
-            style={{
-              backgroundImage:
-                "linear-gradient(145.48deg, rgb(36, 23, 56) 0%, rgb(76, 39, 133) 100%)",
-            }}
-          >
-            <div className="flex flex-col gap-[10px]">
-              <p className="font-bold leading-[18px] text-[#e4d4ff] text-[13px] tracking-[1.65px]">
-                03 / CONTACT
-              </p>
-              <h2 className="font-bold leading-[1.1] lg:leading-[75px] text-[34px] sm:text-5xl lg:text-[68px] text-white tracking-[-1.5px] lg:tracking-[-3.6px]">
-                Let’s work together.
-              </h2>
-              <p className="font-normal leading-[1.45] lg:leading-[32px] text-[#f0e5ff] text-base sm:text-[23px]">
-                Have a project in mind? I’d love to hear what you’re building.
-              </p>
-            </div>
-            <div className="bg-[#bea7e861] h-px w-full" />
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="mailto:hello@indrajeetkumar.com"
-                className="inline-flex items-center gap-2 rounded-[100px] bg-white px-5 py-3 text-[15px] font-bold text-[#241738] transition-transform hover:scale-[1.02]"
-              >
-                Email
-              </a>
-              <a
-                href="tel:+910000000000"
-                className="inline-flex items-center gap-2 rounded-[100px] border border-white/25 bg-white/10 px-5 py-3 text-[15px] font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-              >
-                Phone
-              </a>
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent("open-toki-moki"))}
-                className="inline-flex items-center gap-2 rounded-[100px] border border-[#c084fc]/50 bg-[#5c32a6]/60 px-5 py-3 text-[15px] font-bold text-white shadow-[0_0_20px_rgba(192,132,252,0.3)] backdrop-blur-sm transition-colors hover:bg-[#5c32a6]/85"
-              >
-                Email with Toki Moki
-              </button>
-            </div>
-          </section>
+          <ContactSection theme="portfolio" />
 
           {/* Footer */}
           <footer className="flex flex-col gap-[16px] pb-6" data-node-id="14:5">
