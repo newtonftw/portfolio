@@ -43,16 +43,16 @@ export default function FirstShowCursor() {
       className="pointer-events-none fixed left-0 top-0 z-[100]"
       style={{ x: sx, y: sy, opacity: visible ? 1 : 0, transition: "opacity .15s" }}
     >
-      <div className="relative flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.45),0_0_16px_rgba(94,234,212,0.28)]">
+      <div className="relative flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full backdrop-blur-[2px] shadow-[0_8px_24px_rgba(0,0,0,0.35),0_0_16px_rgba(94,234,212,0.28)]">
         <img
           src="/assets/firstshow-cursor.png"
           alt=""
-          className="h-full w-full rounded-full object-cover opacity-50"
+          className="h-full w-full rounded-full object-cover mix-blend-screen opacity-90"
         />
         {/* Liquid glass specular highlight & rim sheen */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full border border-white/25 bg-gradient-to-br from-white/35 via-transparent to-[#5eead4]/20 shadow-[inset_0_1px_4px_rgba(255,255,255,0.55),inset_0_-2px_6px_rgba(0,0,0,0.4)]"
+          className="pointer-events-none absolute inset-0 rounded-full border border-white/25 bg-gradient-to-br from-white/25 via-transparent to-[#5eead4]/15 shadow-[inset_0_1px_4px_rgba(255,255,255,0.45),inset_0_-2px_6px_rgba(0,0,0,0.2)]"
         />
       </div>
     </motion.div>
