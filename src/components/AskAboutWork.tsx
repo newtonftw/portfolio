@@ -168,7 +168,7 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
                 </div>
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-white/70">
-                    Toki · AI
+                    Toki Moki · AI
                   </p>
                   <h3 className="text-[16px] font-bold text-white">
                     Ask about my work
@@ -190,7 +190,7 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
                 type="text"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask Toki about Flex, First Show..."
+                placeholder="Ask Toki Moki about Flex, First Show..."
                 className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
               />
               <button
