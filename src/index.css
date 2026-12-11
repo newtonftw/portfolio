@@ -55,3 +55,63 @@
   background-attachment: fixed;
   border-color: hsla(var(--bg-hue, 262), 45%, 82%, 0.7);
 }
+
+/* Figma logo travelling around the home introduction card (FigmaOrbit). */
+.figma-orbit {
+  /* Fallback (no offset-path): straight laps along the card edges. */
+  transform: translate(-50%, -50%);
+  animation: figma-orbit-edges 18s linear infinite;
+}
+
+.figma-orbit-badge {
+  animation: figma-orbit-wobble 3.2s ease-in-out infinite;
+}
+
+@keyframes figma-orbit-edges {
+  0%   { left: 0;    top: 0; }
+  25%  { left: 100%; top: 0; }
+  50%  { left: 100%; top: 100%; }
+  75%  { left: 0;    top: 100%; }
+  100% { left: 0;    top: 0; }
+}
+
+@keyframes figma-orbit-wobble {
+  0%, 100% { transform: rotate(-8deg) scale(1); }
+  50%      { transform: rotate(8deg) scale(1.08); }
+}
+
+/* Modern browsers: follow the card's rounded outline exactly. */
+@supports (offset-path: inset(0 round 10px)) {
+  .figma-orbit {
+    transform: none;
+    left: 0;
+    top: 0;
+    offset-path: inset(0 round 22px);
+    offset-rotate: 0deg;
+    offset-anchor: 50% 50%;
+    animation: figma-orbit-path 18s linear infinite;
+  }
+  @media (min-width: 640px) {
+    .figma-orbit {
+      offset-path: inset(0 round 30px);
+    }
+  }
+}
+
+@keyframes figma-orbit-path {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figma-orbit,
+  .figma-orbit-badge {
+    animation: none;
+  }
+  .figma-orbit {
+    left: 100%;
+    top: 0;
+    offset-path: none;
+    transform: translate(-50%, -50%);
+  }
+}

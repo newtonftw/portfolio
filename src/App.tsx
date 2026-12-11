@@ -1,4 +1,5 @@
 import { motion, MotionConfig } from "motion/react";
+import FigmaOrbit from "./components/FigmaOrbit";
 import HomeCursor from "./components/HomeCursor";
 import InteractiveBackground from "./components/InteractiveBackground";
 import SiteNav from "./components/SiteNav";
@@ -72,10 +73,11 @@ export default function App() {
         <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-8 sm:py-14 lg:py-[64px] flex flex-col gap-12 sm:gap-16 lg:gap-[88px]">
           {/* Introduction Hero */}
           <section
-            className="bg-[#eee7fb] rounded-[22px] sm:rounded-[30px] p-5 sm:p-10 lg:p-[48px]"
+            className="relative bg-[#eee7fb] rounded-[22px] sm:rounded-[30px] p-5 sm:p-10 lg:p-[48px]"
             data-node-id="11:200"
             data-name="Introduction"
           >
+            <FigmaOrbit />
             <div
               className="flex flex-col lg:flex-row items-center justify-between gap-7 lg:gap-12"
               data-node-id="11:199"
