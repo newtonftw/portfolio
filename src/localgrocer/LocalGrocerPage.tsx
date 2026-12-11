@@ -20,19 +20,20 @@ export default function LocalGrocerPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex-cursor relative h-[100dvh] w-full overflow-hidden bg-[#f6f9f4]">
+      <div className="flex-cursor relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#f6f9f4]">
         <InteractiveBackground palette="localgrocer" />
         <LocalGrocerCursor />
         <SiteNav active="local-grocer" base="/" theme="localgrocer" />
 
-        {/* Both slides stacked on the same page; manual scrolling is locked */}
-        <motion.div
-          animate={{ y: slide === 1 ? "0%" : "-50%" }}
-          transition={{ duration: 0.65, ease: EASE }}
-          className="relative z-10 flex h-[200dvh] w-full flex-col"
-        >
-          {/* Slide 1 */}
-          <section className="flex h-[100dvh] w-full shrink-0 flex-col justify-between overflow-hidden pt-4 sm:pt-8">
+        {/* Both slides stacked in the remaining viewport below SiteNav; manual scrolling is locked */}
+        <div className="relative z-10 flex-1 overflow-hidden">
+          <motion.div
+            animate={{ y: slide === 1 ? "0%" : "-50%" }}
+            transition={{ duration: 0.65, ease: EASE }}
+            className="flex h-[200%] w-full flex-col"
+          >
+            {/* Slide 1 */}
+            <section className="flex h-1/2 w-full shrink-0 flex-col justify-between overflow-hidden pt-4 sm:pt-8">
             <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[80px]">
               <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#217a4b] sm:text-[13px]">
                 <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#91be44]" />
@@ -61,17 +62,18 @@ export default function LocalGrocerPage() {
             </div>
           </section>
 
-          {/* Slide 2 */}
-          <section className="flex h-[100dvh] w-full shrink-0 items-center justify-center overflow-hidden">
-            <img
-              src="/assets/local-grocer-slide-2.gif"
-              alt="Local Grocer second slide"
-              className="block max-h-full w-full object-contain"
-              loading="eager"
-              decoding="async"
-            />
-          </section>
-        </motion.div>
+            {/* Slide 2 */}
+            <section className="flex h-1/2 w-full shrink-0 items-center justify-center overflow-hidden">
+              <img
+                src="/assets/local-grocer-slide-2.gif"
+                alt="Local Grocer second slide"
+                className="block max-h-full w-full object-contain"
+                loading="eager"
+                decoding="async"
+              />
+            </section>
+          </motion.div>
+        </div>
 
         {/* Fixed on-screen slide button: ↓ on Slide 1, ↑ on Slide 2 */}
         <div className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2">
