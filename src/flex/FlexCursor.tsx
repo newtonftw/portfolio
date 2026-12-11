@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
-/** Flex logo that follows the mouse (replaces the native cursor on the Flex page). */
+const DOTS = ["#ff5c8a", "#ffb020", "#34d399", "#38bdf8", "#8b5cf6", "#f472b6"];
+const RADIUS = 62; // px from the logo centre
+
+/** Flex logo that follows the mouse, with tiny coloured dots orbiting it. */
 export default function FlexCursor() {
   const x = useMotionValue(-200);
   const y = useMotionValue(-200);
@@ -52,6 +55,19 @@ export default function FlexCursor() {
           className="block h-auto w-[96px] select-none"
           draggable={false}
         />
+        <div className="flex-orbit absolute left-1/2 top-1/2 size-0">
+          {DOTS.map((color, i) => (
+            <span
+              key={color}
+              className="absolute block size-[6px] rounded-full"
+              style={{
+                background: color,
+                boxShadow: `0 0 6px ${color}`,
+                transform: `rotate(${(360 / DOTS.length) * i}deg) translateX(${RADIUS}px) translate(-50%, -50%)`,
+              }}
+            />
+          ))}
+        </div>
       </div>
     </motion.div>
   );
