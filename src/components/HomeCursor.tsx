@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -6,6 +6,19 @@ import {
   useReducedMotion,
   useSpring,
 } from "motion/react";
+
+type FallingStar = {
+  id: number;
+  x: number;
+  y: number;
+  driftX: number;
+  size: number;
+  color: string;
+  duration: number;
+  rotate: number;
+};
+
+const STAR_COLORS = ["#5c32a6", "#8b5cf6", "#a78bfa", "#c4b5fd"] as const;
 
 const LOGOS = [
   { name: "Figma", src: "/assets/logos/figma.svg" },
@@ -32,6 +45,8 @@ export default function HomeCursor() {
   const [visible, setVisible] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [index, setIndex] = useState(0);
+  const [stars, setStars] = useState<FallingStar[]>([]);
+  const starIdRef = useRef(0);
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -71,12 +86,76 @@ export default function HomeCursor() {
     return () => window.clearInterval(id);
   }, [enabled, prefersReducedMotion]);
 
+  // Drop tiny stars whenever the logo switches/grows, drifting down to the bottom of the page.
+  useEffect(() => {
+    if (!enabled || !visible || prefersReducedMotion) return;
+    const cx = x.get();
+    const cy = y.get();
+    if (cx < -50 || cy < -50) return;
+
+    const batch: FallingStar[] = Array.from({ length: 7 }, (_, i) => ({
+      id: ++starIdRef.current,
+      x: cx + (Math.random() - 0.5) * 24,
+      y: cy + (Math.random() - 0.5) * 14,
+      driftX: (Math.random() - 0.5) * 90,
+      size: 5 + Math.floor(Math.random() * 5),
+      color: STAR_COLORS[i % STAR_COLORS.length],
+      duration: 2.6 + Math.random() * 1.8,
+      rotate: (Math.random() - 0.5) * 260,
+    }));
+
+    setStars((prev) => [...prev.slice(-41), ...batch]);
+  }, [index, enabled, visible, prefersReducedMotion, x, y]);
+
   if (!enabled) return null;
 
   const current = LOGOS[index];
+  const viewportBottom =
+    typeof window !== "undefined" ? window.innerHeight + 24 : 1000;
 
   return (
-    <motion.div
+    <>
+      {/* Falling tiny stars dropped as the logo grows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[99] overflow-hidden"
+      >
+        {stars.map((star) => (
+          <motion.svg
+            key={star.id}
+            width={star.size}
+            height={star.size}
+            viewBox="0 0 16 16"
+            fill={star.color}
+            className="absolute left-0 top-0"
+            initial={{
+              x: star.x,
+              y: star.y,
+              opacity: 0.95,
+              scale: 0.7,
+              rotate: 0,
+            }}
+            animate={{
+              x: star.x + star.driftX,
+              y: viewportBottom,
+              opacity: [0.95, 0.9, 0.4],
+              scale: [0.7, 1, 0.85],
+              rotate: star.rotate,
+            }}
+            transition={{
+              duration: star.duration,
+              ease: "easeIn",
+            }}
+            onAnimationComplete={() => {
+              setStars((prev) => prev.filter((s) => s.id !== star.id));
+            }}
+          >
+            <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
+          </motion.svg>
+        ))}
+      </div>
+
+      <motion.div
       aria-hidden="true"
       className="pointer-events-none fixed left-0 top-0 z-[100]"
       style={{
@@ -148,5 +227,6 @@ export default function HomeCursor() {
         </div>
       </div>
     </motion.div>
+    </>
   );
 }
