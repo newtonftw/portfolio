@@ -92,11 +92,60 @@ export default function LocalGrocerPage() {
           </AnimatePresence>
         </section>
 
-        {/* Circular next-slide / next-page button */}
+        {/* Circular back + next-slide / next-page buttons */}
         <motion.div
           {...fadeUp}
-          className="relative z-10 flex justify-center py-12 sm:py-16"
+          className="relative z-10 flex items-center justify-center gap-4 py-12 sm:py-16"
         >
+          {slide === 2 ? (
+            <button
+              type="button"
+              onClick={() => setSlide(1)}
+              aria-label="Previous slide"
+              title="Previous slide"
+              className="flex size-[56px] items-center justify-center rounded-full border border-[#dde8d8] bg-white text-[#217a4b] shadow-[0_14px_30px_-10px_rgba(19,64,48,0.22)] transition-all hover:scale-105 hover:bg-[#eef5ea] sm:size-[64px]"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19 12H5m6-6-6 6 6 6"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          ) : (
+            <a
+              href="/#local-grocer"
+              aria-label="Back to portfolio"
+              title="Back to portfolio"
+              className="flex size-[56px] items-center justify-center rounded-full border border-[#dde8d8] bg-white text-[#217a4b] shadow-[0_14px_30px_-10px_rgba(19,64,48,0.22)] transition-all hover:scale-105 hover:bg-[#eef5ea] sm:size-[64px]"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19 12H5m6-6-6 6 6 6"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+          )}
+
           {slide === 1 ? (
             <button
               type="button"
