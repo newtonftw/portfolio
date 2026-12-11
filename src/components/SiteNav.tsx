@@ -111,9 +111,11 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
       ? "/flex/"
       : item.key === "local-grocer"
         ? "/localgrocer/"
-        : item.key === "home"
-        ? `${base}${base ? "" : "#top"}`
-        : `${base}${item.hash ?? ""}`;
+        : item.key === "first-show"
+          ? "/firstshow/"
+          : item.key === "home"
+            ? `${base}${base ? "" : "#top"}`
+            : `${base}${item.hash ?? ""}`;
 
   return (
     <header

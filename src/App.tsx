@@ -324,6 +324,7 @@ export default function App() {
                   className="relative z-10 h-full bg-[#191816] flex flex-col overflow-hidden rounded-[22px]"
                   data-node-id="14:32"
                 >
+                <a href="/firstshow/" className="flex flex-col h-full">
                 <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden">
                   <img
                     alt="First Show"
@@ -343,6 +344,7 @@ export default function App() {
                     A moviegoing app for discovering films, comparing showtimes and booking tickets.
                   </p>
                 </div>
+                </a>
                 </article>
               </div>
 
