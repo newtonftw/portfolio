@@ -47,7 +47,7 @@ export default function FirstShowCursor() {
         <img
           src="/assets/firstshow-cursor.png"
           alt=""
-          className="h-full w-full rounded-full object-cover opacity-85"
+          className="h-full w-full rounded-full object-cover opacity-50"
         />
         {/* Liquid glass specular highlight & rim sheen */}
         <div
