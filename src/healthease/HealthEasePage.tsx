@@ -3,6 +3,7 @@ import { motion, MotionConfig } from "motion/react";
 import BackToTop from "../flex/BackToTop";
 import SiteNav from "../components/SiteNav";
 import ContactSection from "../components/ContactSection";
+import HealthEaseCursor from "./HealthEaseCursor";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
 
@@ -27,6 +28,7 @@ export default function HealthEasePage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex-cursor min-h-screen w-full overflow-x-hidden bg-[#f4f7fc]">
+        <HealthEaseCursor />
         <BackToTop variant="green" />
         <SiteNav active="healthease" base="/" theme="healthease" />
 
