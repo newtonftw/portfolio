@@ -118,7 +118,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
   return (
     <header
       className={`sticky top-0 z-30 w-full backdrop-blur-sm border-b ${
-        brand ? brand.header : "site-nav-bg bg-white/95 border-[#e2dbee]"
+        brand ? `site-nav-bg ${brand.header}` : "site-nav-bg bg-white/95 border-[#e2dbee]"
       }`}
       data-node-id="2:19"
       data-name="Navigation"
@@ -300,7 +300,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             transition={{ duration: 0.2 }}
             aria-label="Mobile navigation"
             className={`overflow-hidden border-t md:hidden ${
-              brand ? brand.drawer : "site-nav-bg border-[#e2dbee] bg-white"
+              `site-nav-bg ${brand ? brand.drawer : "border-[#e2dbee] bg-white"}`
             }`}
           >
             <div className="flex flex-wrap gap-2 px-4 py-3">

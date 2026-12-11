@@ -36,10 +36,10 @@
    glow (same gradient, same viewport-fixed position) over the same base colour, so
    its colour always matches the background behind it. */
 :root[data-live-bg] .site-nav-bg {
-  background-color: rgb(249 248 252 / 0.9);
+  background-color: var(--bg-nav-base, rgb(249 248 252 / 0.9));
   background-image: var(--bg-glow);
   background-attachment: fixed;
-  border-color: hsla(var(--bg-hue, 262), 45%, 82%, 0.7);
+  border-color: var(--bg-nav-border, hsla(var(--bg-hue, 262), 45%, 82%, 0.7));
 }
 
 /* Figma logo travelling around the home introduction card (FigmaOrbit). */

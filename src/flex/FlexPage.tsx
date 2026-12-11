@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { motion, MotionConfig } from "motion/react";
+import InteractiveBackground from "../components/InteractiveBackground";
 import BackToTop from "./BackToTop";
 import BrandIdentitySheet from "./BrandIdentitySheet";
 import DesignSystemSheet from "./DesignSystemSheet";
@@ -32,11 +33,12 @@ export default function FlexPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex-cursor min-h-screen w-full overflow-x-hidden bg-[#f7f7f7]">
+        <InteractiveBackground palette="flex" />
         <FlexCursor />
         <BackToTop variant="flex" />
         <SiteNav active="flex" base="/" theme="flex" />
 
-        <main className="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-12 lg:px-[80px] lg:pt-20">
+        <main className="relative z-10 mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-12 lg:px-[80px] lg:pt-20">
           <motion.section {...fadeUp} className="max-w-[900px]">
             <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#145aaf] sm:text-[13px]">
               <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#338cff]" />
