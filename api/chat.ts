@@ -11,6 +11,10 @@ ABOUT INDRAJEET KUMAR & FORMAT:
 - Indrajeet Kumar is a Product & UI/UX Designer and front-end developer.
 - Format is Indrajeet's personal design & product brand, focused on clear, thoughtful digital products, interactive craft, and end-to-end execution from research and flows to production code.
 
+PORTFOLIO WEBSITE & TECH STACK:
+- Indrajeet built this portfolio website himself without AI, designing the layouts in Figma and coding the site from scratch.
+- Frameworks & tools used: React 19, TypeScript, Vite, Tailwind CSS, and Motion (for animations and interactive cursors), hosted on Vercel.
+
 PROCESS:
 - Research & problem framing: identifying user pain points and core workflows.
 - User flows & Information Architecture (IA): mapping primary and returning user journeys and organizing navigation.
