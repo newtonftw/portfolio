@@ -21,6 +21,7 @@ const LOGOS = [
   { name: "lovable", src: "/assets/logos/lovable.ico", delay: "-2.4s" },
   { name: "antigravity", src: "/assets/logos/antigravity.ico", delay: "-1.2s" },
   { name: "mobbin", src: "/assets/logos/mobbin.png", delay: "0s" },
+  { name: "indesign", src: "/assets/logos/indesign.svg", delay: "1.2s" },
 ] as const;
 
 const GROW_EVERY_MS = 1800;

@@ -19,6 +19,7 @@ const LOGOS = [
   { name: "Behance", src: "/assets/logos/behance.svg" },
   { name: "VS Code", src: "/assets/logos/vscode.svg" },
   { name: "GitHub", src: "/assets/logos/github.svg" },
+  { name: "InDesign", src: "/assets/logos/indesign.svg" },
 ] as const;
 
 const SWITCH_INTERVAL_MS = 1600;
