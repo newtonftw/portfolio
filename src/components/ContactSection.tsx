@@ -1,3 +1,6 @@
+import { useState, type FormEvent } from "react";
+import { AnimatePresence, motion } from "motion/react";
+
 export type ContactTheme = "portfolio" | "flex" | "localgrocer" | "firstshow";
 
 const CONTACT_THEMES: Record<
@@ -49,6 +52,43 @@ const CONTACT_THEMES: Record<
 
 export default function ContactSection({ theme = "portfolio" }: { theme?: ContactTheme }) {
   const t = CONTACT_THEMES[theme];
+  const [phoneRevealed, setPhoneRevealed] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSend(e: FormEvent) {
+    e.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setError(null);
+    setSent(false);
+
+    try {
+      const res = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok) {
+        setError(data.error || "Failed to send email.");
+      } else {
+        setSent(true);
+        setName("");
+        setEmail("");
+        setMessage("");
+      }
+    } catch {
+      setError("Could not reach the email service.");
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <section
@@ -71,25 +111,116 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
       <div className={`h-px w-full ${t.divider}`} />
       <div className="flex flex-wrap items-center gap-3">
         <a
-          href="mailto:hello@indrajeetkumar.com"
+          href="mailto:indrajeet.kumar06092003@gmail.com"
           className={`inline-flex items-center gap-2 rounded-[100px] px-5 py-3 text-[15px] font-bold transition-transform hover:scale-[1.02] ${t.emailBtn}`}
         >
           Email
         </a>
-        <a
-          href="tel:+910000000000"
-          className="inline-flex items-center gap-2 rounded-[100px] border border-white/25 bg-white/10 px-5 py-3 text-[15px] font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-        >
-          Phone
-        </a>
         <button
           type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent("open-toki-moki"))}
+          onClick={() => setPhoneRevealed((prev) => !prev)}
+          className="inline-flex items-center gap-2 rounded-[100px] border border-white/25 bg-white/10 px-5 py-3 text-[15px] font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+        >
+          {phoneRevealed ? "+91 7251005033" : "Phone"}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setModalOpen(true);
+            setSent(false);
+            setError(null);
+          }}
           className={`inline-flex items-center gap-2 rounded-[100px] border px-5 py-3 text-[15px] font-bold backdrop-blur-sm transition-colors ${t.tokiBtn}`}
         >
           Email with Toki Moki
         </button>
       </div>
+
+      {/* Toki Moki Email Pop-up */}
+      <AnimatePresence>
+        {modalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+            onClick={() => setModalOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.96 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-[420px] rounded-[24px] border border-white/20 bg-[#080810]/90 p-5 text-white shadow-[0_24px_60px_-12px_rgba(0,0,0,0.8),inset_0_1px_1px_rgba(255,255,255,0.2)] backdrop-blur-xl"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-white/65">
+                    Toki Moki · Direct Mail
+                  </p>
+                  <h3 className="text-[18px] font-bold text-white">
+                    Send an email to Indrajeet
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(false)}
+                  aria-label="Close email pop-up"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/70 hover:bg-white/15 hover:text-white"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <form onSubmit={handleSend} className="mt-4 flex flex-col gap-3">
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
+                />
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your email"
+                  className="rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
+                />
+                <textarea
+                  required
+                  rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Tell Indrajeet about your project..."
+                  className="resize-none rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className={`mt-1 rounded-full px-5 py-2.5 text-[14px] font-bold transition-opacity hover:opacity-90 disabled:opacity-50 ${t.emailBtn}`}
+                >
+                  {sending ? "Sending..." : "Send Email"}
+                </button>
+              </form>
+
+              {error && (
+                <p className="mt-3 rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-[13px] text-red-200">
+                  {error}
+                </p>
+              )}
+              {sent && (
+                <p className="mt-3 rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-[13px] text-emerald-200">
+                  Email sent to Indrajeet!
+                </p>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
