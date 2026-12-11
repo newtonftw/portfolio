@@ -88,56 +88,69 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="mb-3 w-[calc(100vw-2.5rem)] max-w-[360px] rounded-[22px] border border-[#e2dbee] bg-white/95 p-4 shadow-[0_20px_45px_-12px_rgba(20,16,32,0.28)] backdrop-blur-md"
+            className="relative mb-3 w-[calc(100vw-2.5rem)] max-w-[360px] overflow-hidden rounded-[24px] border border-white/20 bg-[#080810]/85 p-4 text-white shadow-[0_24px_60px_-12px_rgba(0,0,0,0.75),inset_0_1px_1px_rgba(255,255,255,0.25)] backdrop-blur-xl"
           >
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <p
-                  className="text-[11px] font-bold uppercase tracking-[1.5px]"
-                  style={{ color: palette.accent }}
-                >
-                  AI Assistant
-                </p>
-                <h3 className="text-[17px] font-bold text-[#20182d]">
-                  Ask about my work
-                </h3>
+            {/* Ambient moving glow matching the orb */}
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full opacity-25 blur-2xl"
+              style={{ background: palette.swirlA }}
+              animate={{ rotate: 360 }}
+              transition={{ duration: 10, ease: "linear", repeat: Infinity }}
+            />
+
+            <div className="relative z-10 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5 rounded-full shadow-[0_0_10px_currentColor]"
+                  style={{ backgroundColor: palette.accent, color: palette.accent }}
+                />
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[1.5px] text-white/70">
+                    Toki · AI
+                  </p>
+                  <h3 className="text-[16px] font-bold text-white">
+                    Ask about my work
+                  </h3>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close AI assistant"
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[#6d667b] hover:bg-[#f3eff9] hover:text-[#20182d]"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/70 transition-colors hover:bg-white/15 hover:text-white"
               >
                 ✕
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-3 flex gap-2">
+            <form onSubmit={handleSubmit} className="relative z-10 mt-3.5 flex gap-2">
               <input
                 type="text"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask about Flex, First Show..."
-                className="min-w-0 flex-1 rounded-full border border-[#e2dbee] bg-white px-4 py-2 text-[14px] text-[#20182d] placeholder:text-[#9a93a8] focus:border-[#5c32a6] focus:outline-none"
+                placeholder="Ask Toki about Flex, First Show..."
+                className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={loading || !question.trim()}
-                style={{ backgroundColor: palette.accent }}
-                className="shrink-0 rounded-full px-4 py-2 text-[13px] font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                style={{ background: palette.core }}
+                className="shrink-0 rounded-full border border-white/25 px-4 py-2 text-[13px] font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.4)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {loading ? "..." : "Ask"}
               </button>
             </form>
 
             {error && (
-              <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-[13px] text-red-700">
+              <p className="relative z-10 mt-3 rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-[13px] text-red-200">
                 {error}
               </p>
             )}
 
             {answer && (
-              <div className="mt-3 max-h-[220px] overflow-y-auto rounded-xl border border-[#e2dbee] bg-[#faf8fd] px-3.5 py-2.5 text-[13.5px] leading-[20px] text-[#20182d] whitespace-pre-wrap">
+              <div className="relative z-10 mt-3 max-h-[220px] overflow-y-auto rounded-2xl border border-white/15 bg-white/[0.07] px-3.5 py-2.5 text-[13.5px] leading-[20px] text-white/90 whitespace-pre-wrap shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
                 {answer}
               </div>
             )}
