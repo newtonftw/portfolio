@@ -27,7 +27,7 @@ export default function FirstShowPage() {
       <div className="flex-cursor min-h-screen w-full overflow-x-hidden bg-[#191816]">
         <FirstShowCursor />
         <BackToTop variant="green" />
-        <SiteNav active="first-show" base="/" />
+        <SiteNav active="first-show" base="/" theme="firstshow" />
 
         <main className="relative z-10 mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-12 lg:px-[80px] lg:pt-20">
           <motion.section {...fadeUp} className="max-w-[900px]">

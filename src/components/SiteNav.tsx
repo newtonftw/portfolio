@@ -53,6 +53,23 @@ const BRAND_THEMES = {
       h: 90,
     },
   },
+  firstshow: {
+    header: "bg-[#191816]/95 border-[#2c2a26]",
+    selected: "font-bold text-[#191816]",
+    idle: "font-medium text-[#a9b2a9] hover:bg-[#262421] hover:text-white",
+    pill: "bg-[#4ade5a]",
+    contact: "bg-[#4ade5a] !text-[#191816]",
+    menuBtn: "border-[#2c2a26] bg-[#24221f] text-white hover:bg-[#2f2c28]",
+    drawer: "border-[#2c2a26] bg-[#191816]",
+    drawerSelected: "bg-[#4ade5a] font-bold text-[#191816]",
+    logo: {
+      href: "/firstshow/",
+      src: "/assets/firstshow-logo.png",
+      alt: "First Show",
+      w: 228,
+      h: 48,
+    },
+  },
 } as const;
 
 type Props = {
@@ -60,8 +77,8 @@ type Props = {
   active?: NavKey;
   /** "" when rendered on the home page (in-page anchors); "/" on other pages. */
   base?: "" | "/";
-  /** "flex" / "localgrocer" restyle the bar in that project's palette and swap in its logo. */
-  theme?: "portfolio" | "flex" | "localgrocer";
+  /** "flex" / "localgrocer" / "firstshow" restyle the bar in that project's palette and swap in its logo. */
+  theme?: "portfolio" | "flex" | "localgrocer" | "firstshow";
 };
 
 function keyFromHash(hash: string, fallback: NavKey): NavKey {
