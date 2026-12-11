@@ -307,6 +307,41 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
           aria-hidden="true"
           className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-6 -rotate-25 rounded-full bg-white/65 blur-[1.5px]"
         />
+        {/* Animated Toki eyes & mouth on the sticky orb */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none relative z-20 flex flex-col items-center justify-center gap-1.5"
+        >
+          <motion.div
+            className="flex items-center gap-2"
+            animate={{ x: [0, 2, -2, 0] }}
+            transition={{ duration: 4.5, ease: "easeInOut", repeat: Infinity }}
+          >
+            <motion.span
+              className="h-2.5 w-1.5 rounded-full bg-white shadow-[0_0_8px_#fff]"
+              animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
+              transition={{ duration: 3.6, times: [0, 0.46, 0.5, 0.54, 1], repeat: Infinity }}
+            />
+            <motion.span
+              className="h-2.5 w-1.5 rounded-full bg-white shadow-[0_0_8px_#fff]"
+              animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
+              transition={{ duration: 3.6, times: [0, 0.46, 0.5, 0.54, 1], repeat: Infinity }}
+            />
+          </motion.div>
+          <motion.span
+            className="w-2.5 rounded-full bg-white/90 shadow-[0_0_6px_#fff]"
+            animate={
+              isTyping || loading
+                ? { height: [2.5, 6, 2.5, 6.5, 2.5] }
+                : { height: 2.5 }
+            }
+            transition={
+              isTyping || loading
+                ? { duration: 0.45, repeat: Infinity, ease: "easeInOut" }
+                : { duration: 0.2 }
+            }
+          />
+        </div>
       </motion.button>
     </div>
   );
