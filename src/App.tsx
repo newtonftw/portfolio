@@ -4,6 +4,7 @@ import ContactSection from "./components/ContactSection";
 import { EducationSection, ExperienceSection } from "./components/CvSections";
 import HomeCursor from "./components/HomeCursor";
 import InteractiveBackground from "./components/InteractiveBackground";
+import LoadingScreen from "./components/LoadingScreen";
 import SiteNav from "./components/SiteNav";
 
 const imgMountainPortrait = "/assets/7f5eb424f17deac5.png";
@@ -446,6 +447,7 @@ export default function App() {
           </footer>
         </main>
       </div>
+      <LoadingScreen />
     </MotionConfig>
   );
 }
