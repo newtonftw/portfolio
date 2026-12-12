@@ -1,6 +1,7 @@
 import { motion, MotionConfig } from "motion/react";
 import FigmaOrbit from "./components/FigmaOrbit";
 import ContactSection from "./components/ContactSection";
+import { EducationSection, ExperienceSection } from "./components/CvSections";
 import HomeCursor from "./components/HomeCursor";
 import InteractiveBackground from "./components/InteractiveBackground";
 import SiteNav from "./components/SiteNav";
@@ -71,7 +72,7 @@ export default function App() {
         <SiteNav active="home" />
 
         {/* Main Content */}
-        <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-8 sm:py-14 lg:py-[64px] flex flex-col gap-12 sm:gap-16 lg:gap-[88px]">
+        <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-12 sm:py-20 lg:py-[96px] flex flex-col gap-24 sm:gap-32 lg:gap-[160px]">
           {/* Introduction Hero */}
           <section
             className="relative bg-[#eee7fb] rounded-[22px] sm:rounded-[30px] p-5 sm:p-10 lg:p-[48px]"
@@ -163,7 +164,7 @@ export default function App() {
           </section>
 
           {/* Selected Work */}
-          <section className="flex flex-col gap-[26px]" data-node-id="14:2" data-name="Selected work">
+          <section className="flex flex-col gap-8 lg:gap-[56px]" data-node-id="14:2" data-name="Selected work">
             <div className="bg-[#e2dbee] h-px w-full" data-node-id="14:6" />
 
             <motion.div
@@ -190,7 +191,7 @@ export default function App() {
 
             {/* Project Row One */}
             <motion.div
-              className="grid grid-cols-1 md:grid-cols-2 gap-[24px]"
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10"
               data-node-id="14:12"
               data-name="Project row one"
               style={{ transformOrigin: "50% 50%" }}
@@ -203,17 +204,7 @@ export default function App() {
               }}
             >
               {/* Flex */}
-              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
-                <motion.div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-[60%] rounded-full"
-                  style={{
-                    background:
-                      "conic-gradient(from 0deg, #145aaf, #38bdf8, #8b5cf6, #c4b5fd, #145aaf)",
-                  }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 5, ease: "linear", repeat: Infinity }}
-                />
+              <div className="relative rounded-[22px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
                 <article
                   id="flex"
                   className="relative z-10 h-full bg-[#f7f7f7] flex flex-col overflow-hidden rounded-[22px]"
@@ -252,17 +243,7 @@ export default function App() {
               </div>
 
               {/* Local Grocer */}
-              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
-                <motion.div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-[60%] rounded-full"
-                  style={{
-                    background:
-                      "conic-gradient(from 90deg, #217a4b, #34d399, #84cc16, #a7f3d0, #217a4b)",
-                  }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 5, ease: "linear", repeat: Infinity }}
-                />
+              <div className="relative rounded-[22px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
                 <article
                   id="local-grocer"
                   className="relative z-10 h-full bg-[#f1f7ee] flex flex-col overflow-hidden rounded-[22px]"
@@ -296,7 +277,7 @@ export default function App() {
 
             {/* Project Row Two */}
             <motion.div
-              className="grid grid-cols-1 md:grid-cols-2 gap-[24px]"
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10"
               data-node-id="14:31"
               data-name="Project row two"
               style={{ transformOrigin: "50% 50%" }}
@@ -309,17 +290,7 @@ export default function App() {
               }}
             >
               {/* First Show */}
-              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
-                <motion.div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-[60%] rounded-full"
-                  style={{
-                    background:
-                      "conic-gradient(from 180deg, #4ade5a, #22c55e, #a3e635, #10b981, #4ade5a)",
-                  }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 5, ease: "linear", repeat: Infinity }}
-                />
+              <div className="relative rounded-[22px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
                 <article
                   id="first-show"
                   className="relative z-10 h-full bg-[#191816] flex flex-col overflow-hidden rounded-[22px]"
@@ -350,17 +321,7 @@ export default function App() {
               </div>
 
               {/* HealthEase */}
-              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
-                <motion.div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-[60%] rounded-full"
-                  style={{
-                    background:
-                      "conic-gradient(from 270deg, #3f6ac2, #38bdf8, #818cf8, #93c5fd, #3f6ac2)",
-                  }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 5, ease: "linear", repeat: Infinity }}
-                />
+              <div className="relative rounded-[22px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
                 <article
                   id="healthease"
                   className="relative z-10 h-full bg-[#f3f7ff] flex flex-col overflow-hidden rounded-[22px]"
@@ -393,7 +354,7 @@ export default function App() {
           </section>
 
           {/* Design Approach */}
-          <section className="flex flex-col gap-[26px]" data-node-id="14:3" data-name="Design approach">
+          <section className="flex flex-col gap-8 lg:gap-[56px]" data-node-id="14:3" data-name="Design approach">
             <div className="bg-[#e2dbee] h-px w-full" data-node-id="14:50" />
 
             <motion.div
@@ -414,7 +375,7 @@ export default function App() {
             </motion.div>
 
             <motion.div
-              className="grid grid-cols-1 md:grid-cols-3 gap-[24px]"
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10"
               data-node-id="14:55"
               data-name="Design steps"
               style={{ transformOrigin: "50% 50%" }}
@@ -463,6 +424,10 @@ export default function App() {
               </div>
             </motion.div>
           </section>
+
+          {/* Work experience & education (from CV) */}
+          <ExperienceSection />
+          <EducationSection />
 
           {/* Contact Invitation */}
           <ContactSection theme="portfolio" />
