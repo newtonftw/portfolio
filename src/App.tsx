@@ -3,6 +3,7 @@ import FigmaOrbit from "./components/FigmaOrbit";
 import ContactSection from "./components/ContactSection";
 import { EducationSection, ExperienceSection } from "./components/CvSections";
 import HomeCursor from "./components/HomeCursor";
+import ScrollDarken from "./components/ScrollDarken";
 import InteractiveBackground from "./components/InteractiveBackground";
 import SiteNav from "./components/SiteNav";
 
@@ -27,6 +28,7 @@ export default function App() {
       >
         <InteractiveBackground />
         <HomeCursor />
+        <ScrollDarken />
         {/* Radial background motion */}
         <div
           className="pointer-events-none fixed inset-0 opacity-40 overflow-hidden"
@@ -99,7 +101,7 @@ export default function App() {
                 </motion.p>
 
                 <motion.div
-                  className="font-bold bg-gradient-to-r from-[#20182d] via-[#5c32a6] to-[#8b5cf6] bg-clip-text text-transparent text-[40px] sm:text-7xl lg:text-[86px] tracking-[-1.8px] lg:tracking-[-5px] leading-[1.04] lg:leading-[85px] drop-shadow-[0_0_24px_rgba(139,92,246,0.45)]"
+                  className="fade-text font-bold bg-gradient-to-r from-[#20182d] via-[#5c32a6] to-[#8b5cf6] bg-clip-text text-transparent text-[40px] sm:text-7xl lg:text-[86px] tracking-[-1.8px] lg:tracking-[-5px] leading-[1.04] lg:leading-[85px] drop-shadow-[0_0_24px_rgba(139,92,246,0.45)]"
                   data-node-id="8:104"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}

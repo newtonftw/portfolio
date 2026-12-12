@@ -126,3 +126,14 @@
   .figma-orbit[data-logo="antigravity"] { left: 19%; }
   .figma-orbit[data-logo="mobbin"]      { left: 10%; }
 }
+
+
+/* Home page text starts faded and gets darker as you scroll (--scroll-p set by ScrollDarken). */
+main :where(h1, h2, h3, h4, p, li, span.uppercase),
+footer :where(p, a, span.uppercase) {
+  opacity: calc(0.4 + 0.6 * var(--scroll-p, 1)) !important;
+}
+
+/* Gradient headline paints its own text, so fade the wrapper and not its lines (avoids double fading). */
+main .fade-text { opacity: calc(0.4 + 0.6 * var(--scroll-p, 1)) !important; }
+main .fade-text p { opacity: 1 !important; }
