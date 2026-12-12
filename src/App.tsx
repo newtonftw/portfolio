@@ -126,7 +126,7 @@ export default function App() {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.8, delay: 0.45, ease: TEXT_EASE }}
                 >
-                  A designer and visual thinker dedicated to crafting impactful digital experiences and brand identities. Blending creativity with strategy, I help turn unique ideas into thoughtful, user-centered designs. Let’s build something remarkable together.
+                  A designer and visual thinker dedicated to crafting impactful digital experiences and brand identities. Blending creativity with strategy, I help turn unique ideas into thoughtful, user-centered designs. This portfolio showcases my web work and digital experiences. Let’s build something remarkable together.
                 </motion.p>
               </div>
 
@@ -160,6 +160,39 @@ export default function App() {
                   src={imgMountainPortrait}
                 />
               </motion.div>
+            </div>
+          </section>
+
+          {/* Other interests */}
+          <section className="flex flex-col gap-8 lg:gap-10" aria-labelledby="interests-heading">
+            <div className="flex flex-col gap-[10px]">
+              <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                BEYOND DESIGN
+              </p>
+              <h2
+                id="interests-heading"
+                className="font-bold leading-[1.15] text-[#20182d] text-4xl sm:text-5xl tracking-[-2px]"
+              >
+                Other interests
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10">
+              <article className="bg-[#f0ebf8] border border-[#e2dbee] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
+                <h3 className="font-bold leading-[37px] text-[#20182d] text-[28px] sm:text-[31px] tracking-[-0.9px]">
+                  Web development
+                </h3>
+                <p className="font-normal leading-[25px] text-[#534b60] text-[16px] sm:text-[18px]">
+                  This portfolio is where I share my web projects and digital experiences.
+                </p>
+              </article>
+              <article className="bg-[#f0ebf8] border border-[#e2dbee] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
+                <h3 className="font-bold leading-[37px] text-[#20182d] text-[28px] sm:text-[31px] tracking-[-0.9px]">
+                  Building with AI
+                </h3>
+                <p className="font-normal leading-[25px] text-[#534b60] text-[16px] sm:text-[18px]">
+                  Exploring ideas and building with Toki Moki.
+                </p>
+              </article>
             </div>
           </section>
 
