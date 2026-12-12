@@ -1,4 +1,4 @@
-import { Component, type ReactNode, useEffect, useState } from "react";
+import { Component, type ReactNode, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import AskAboutWork from "./AskAboutWork";
 import { ShaderFill } from "@figma/expressive-components";
@@ -12,17 +12,23 @@ const imgImage1 = "/assets/64e17918d0e4fd6c.png";
 
 type NavKey = "home" | "flex" | "local-grocer" | "first-show" | "healthease";
 
-const NAV_ITEMS: ReadonlyArray<{
+type NavItem = {
   key: NavKey;
   label: string;
   hash?: string;
+  href?: string;
   nodeId: string;
-}> = [
+};
+
+const NAV_ITEMS: ReadonlyArray<NavItem> = [
   { key: "home", label: "Home", hash: "#top", nodeId: "2:5" },
   { key: "flex", label: "Flex", nodeId: "7:94" },
   { key: "local-grocer", label: "Local Grocer", hash: "#local-grocer", nodeId: "7:96" },
   { key: "first-show", label: "First Show", hash: "#first-show", nodeId: "7:98" },
-  { key: "healthease", label: "HealthEase", hash: "#healthease", nodeId: "7:100" },
+];
+
+const MORE_PROJECTS: ReadonlyArray<NavItem> = [
+  { key: "healthease", label: "HealthEase", hash: "#healthease", href: "/healthease/", nodeId: "7:100" },
 ];
 
 const BRAND_THEMES = {
@@ -100,7 +106,7 @@ type Props = {
 };
 
 function keyFromHash(hash: string, fallback: NavKey): NavKey {
-  const match = NAV_ITEMS.find((item) => item.hash === hash);
+  const match = [...NAV_ITEMS, ...MORE_PROJECTS].find((item) => item.hash === hash);
   return match ? match.key : fallback;
 }
 
@@ -127,6 +133,8 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
       : active,
   );
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setSelected(active);
@@ -141,22 +149,48 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [active, base]);
 
-  const getHref = (item: (typeof NAV_ITEMS)[number]) =>
-    item.key === "flex"
-      ? "/flex/"
-      : item.key === "local-grocer"
-        ? "/localgrocer/"
-        : item.key === "first-show"
-          ? "/firstshow/"
-          : item.key === "healthease"
-            ? "/healthease/"
-            : item.key === "home"
-            ? `${base}${base ? "" : "#top"}`
-            : `${base}${item.hash ?? ""}`;
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setMoreOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMoreOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [moreOpen]);
+
+  const getHref = (item: NavItem) => {
+    if (item.href) return item.href;
+    if (item.key === "flex") return "/flex/";
+    if (item.key === "local-grocer") return "/localgrocer/";
+    if (item.key === "first-show") return "/firstshow/";
+    if (item.key === "home") return `${base}${base ? "" : "#top"}`;
+    return `${base}${item.hash ?? ""}`;
+  };
+
+  const projectLinkClass = (isSelected: boolean) =>
+    `block rounded-xl px-3 py-2.5 text-[14px] leading-[18px] transition-colors ${
+      isSelected
+        ? brand
+          ? brand.drawerSelected
+          : "bg-[#eee7fb] font-bold text-[#5c32a6]"
+        : brand
+          ? brand.idle
+          : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+    }`;
 
   return (
     <>
     <header
+      ref={headerRef}
       className={`sticky top-0 z-30 w-full backdrop-blur-sm border-b ${
         brand ? `site-nav-bg ${brand.header}` : "site-nav-bg bg-white/95 border-[#e2dbee]"
       }`}
@@ -167,7 +201,10 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
         {brand ? (
           <a
             href={brand.logo.href}
-            onClick={() => setMenuOpen(false)}
+            onClick={() => {
+              setMenuOpen(false);
+              setMoreOpen(false);
+            }}
             className="flex items-center shrink-0"
             aria-label={brand.logo.alt}
             data-name="Project brand"
@@ -187,6 +224,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             onClick={() => {
               if (base === "") setSelected("home");
               setMenuOpen(false);
+              setMoreOpen(false);
             }}
             className="flex items-center gap-[10px] sm:gap-[14px] shrink-0"
             data-node-id="7:93"
@@ -224,6 +262,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   if (item.key !== "flex") {
                     setSelected(item.key);
                   }
+                  setMoreOpen(false);
                 }}
                 aria-current={isSelected ? "page" : undefined}
                 className={`relative flex items-center justify-center px-[16px] py-[11px] rounded-[100px] leading-[20px] text-[15px] whitespace-nowrap transition-colors ${
@@ -249,12 +288,83 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
               </a>
             );
           })}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setMoreOpen((prev) => !prev)}
+              aria-expanded={moreOpen}
+              className={`relative flex items-center gap-1.5 justify-center px-[16px] py-[11px] rounded-[100px] leading-[20px] text-[15px] whitespace-nowrap transition-colors ${
+                MORE_PROJECTS.some((item) => item.key === selected)
+                  ? brand
+                    ? brand.selected
+                    : "font-bold text-[#5c32a6]"
+                  : brand
+                    ? brand.idle
+                    : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+              }`}
+            >
+              {MORE_PROJECTS.some((item) => item.key === selected) && (
+                <motion.span
+                  layoutId="nav-pill"
+                  aria-hidden="true"
+                  className={`absolute inset-0 rounded-[100px] ${brand ? brand.pill : "bg-[#eee7fb]"}`}
+                  transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                />
+              )}
+              <span className="relative z-10">More</span>
+              <svg
+                className={`relative z-10 size-3.5 transition-transform ${moreOpen ? "rotate-180" : ""}`}
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <AnimatePresence>
+              {moreOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.15 }}
+                  role="group"
+                  aria-label="More projects"
+                  className={`absolute right-0 top-[calc(100%+10px)] z-40 min-w-[190px] rounded-2xl border p-2 shadow-xl ${
+                    brand ? brand.drawer : "border-[#e2dbee] bg-white"
+                  }`}
+                >
+                  {MORE_PROJECTS.map((item) => {
+                    const isSelected = selected === item.key;
+                    return (
+                      <a
+                        key={item.key}
+                        href={getHref(item)}
+                        onClick={() => {
+                          setSelected(item.key);
+                          setMoreOpen(false);
+                          setMenuOpen(false);
+                        }}
+                        aria-current={isSelected ? "page" : undefined}
+                        className={projectLinkClass(isSelected)}
+                      >
+                        {item.label}
+                      </a>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
           <a
             href="#contact"
-            onClick={() => setMenuOpen(false)}
+            onClick={() => {
+              setMenuOpen(false);
+              setMoreOpen(false);
+            }}
             className="relative flex items-center justify-center px-4 sm:px-[25px] py-[9px] sm:py-[11px] rounded-[100px] shrink-0 overflow-hidden"
             data-node-id="2:22"
             data-name="Contact"
@@ -317,7 +427,10 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
 
           <button
             type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
+            onClick={() => {
+              setMenuOpen((prev) => !prev);
+              setMoreOpen(false);
+            }}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             className={`flex md:hidden size-[38px] items-center justify-center rounded-[100px] border transition-colors ${
@@ -372,6 +485,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                       if (item.key !== "flex") {
                         setSelected(item.key);
                       }
+                      setMoreOpen(false);
                       setMenuOpen(false);
                     }}
                     aria-current={isSelected ? "page" : undefined}
@@ -389,6 +503,70 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   </a>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => setMoreOpen((prev) => !prev)}
+                aria-expanded={moreOpen}
+                className={`rounded-[100px] px-[14px] py-[9px] text-[14px] leading-[18px] transition-colors ${
+                  MORE_PROJECTS.some((item) => item.key === selected)
+                    ? brand
+                      ? brand.drawerSelected
+                      : "bg-[#eee7fb] font-bold text-[#5c32a6]"
+                    : brand
+                      ? brand.idle
+                      : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+                }`}
+              >
+                More
+                <svg
+                  className={`ml-1 inline size-3.5 transition-transform ${moreOpen ? "rotate-180" : ""}`}
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <AnimatePresence>
+                {moreOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.15 }}
+                    role="group"
+                    aria-label="More projects"
+                    className="flex basis-full flex-wrap gap-2"
+                  >
+                    {MORE_PROJECTS.map((item) => {
+                      const isSelected = selected === item.key;
+                      return (
+                        <a
+                          key={item.key}
+                          href={getHref(item)}
+                          onClick={() => {
+                            setSelected(item.key);
+                            setMoreOpen(false);
+                            setMenuOpen(false);
+                          }}
+                          aria-current={isSelected ? "page" : undefined}
+                          className={`rounded-[100px] px-[14px] py-[9px] text-[14px] leading-[18px] transition-colors ${
+                            isSelected
+                              ? brand
+                                ? brand.drawerSelected
+                                : "bg-[#eee7fb] font-bold text-[#5c32a6]"
+                              : brand
+                                ? brand.idle
+                                : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+                          }`}
+                        >
+                          {item.label}
+                        </a>
+                      );
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </motion.nav>
         )}
