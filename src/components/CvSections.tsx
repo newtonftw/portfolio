@@ -51,6 +51,11 @@ const CERTIFICATIONS = [
   { title: "React JS: The Complete Course", issuer: "Easy Shiksha" },
 ];
 
+const OTHER_INTERESTS = [
+  { title: "Web development", detail: "This portfolio" },
+  { title: "AI building", detail: "Toki Moki" },
+];
+
 function Heading({ label, title }: { label: string; title: string }) {
   return (
     <motion.div className="flex flex-col gap-[10px]" {...reveal}>
@@ -147,6 +152,22 @@ export function EducationSection() {
                 {c.title}
               </span>
               <span className="text-[#534b60] text-[16px] leading-[24px]">{c.issuer}</span>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
+
+      <motion.div {...reveal} className="flex flex-col gap-5">
+        <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
+          OTHER INTERESTS
+        </p>
+        <ul className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
+          {OTHER_INTERESTS.map((interest) => (
+            <li key={interest.title} className="flex flex-col gap-0.5">
+              <span className="font-bold text-[#20182d] text-[18px] leading-[26px] tracking-[-0.3px]">
+                {interest.title}
+              </span>
+              <span className="text-[#534b60] text-[16px] leading-[24px]">{interest.detail}</span>
             </li>
           ))}
         </ul>
