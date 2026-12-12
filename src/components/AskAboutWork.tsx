@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 export type OrbTheme = "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease";
 
@@ -118,8 +118,28 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
     }
   }
 
+  // Opening flight: the button starts at the top-left, hits the middle of the right edge,
+  // then travels to its resting spot at the bottom-left.
+  const reduceMotion = useReducedMotion();
+  const [flight] = useState(() => {
+    if (typeof window === "undefined") return null;
+    const rest = window.innerWidth < 640 ? 20 : 32; // matches left/bottom offsets
+    const size = window.innerWidth < 640 ? 56 : 64;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    return {
+      x: [0, 0, w - size - rest * 2, 0],
+      y: [-(h - size - rest * 2), -(h - size - rest * 2), -(h - size) / 2 + rest, 0],
+    };
+  });
+
   return (
-    <div className="fixed bottom-5 left-5 z-40 sm:bottom-8 sm:left-8">
+    <motion.div
+      className="fixed bottom-5 left-5 z-40 sm:bottom-8 sm:left-8"
+      initial={reduceMotion || !flight ? false : { x: 0, y: flight.y[0] }}
+      animate={reduceMotion || !flight ? undefined : { x: flight.x, y: flight.y }}
+      transition={{ duration: 2.6, times: [0, 0.1, 0.5, 1], ease: ["easeIn", "easeIn", "easeInOut"], delay: 0.3 }}
+    >
       <AnimatePresence>
         {open && (
           <motion.div
@@ -305,6 +325,6 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
           />
         </div>
       </motion.button>
-    </div>
+    </motion.div>
   );
 }
