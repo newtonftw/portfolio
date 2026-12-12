@@ -50,6 +50,44 @@ const ORB_PALETTES: Record<
   },
 };
 
+const PROJECT_PAGES = [
+  { name: "Flex", path: "/flex/", match: /\bflex\b/i },
+  { name: "Local Grocer", path: "/localgrocer/", match: /\blocal\s*grocer\b/i },
+  { name: "First Show", path: "/firstshow/", match: /\bfirst\s*show\b/i },
+  { name: "HealthEase", path: "/healthease/", match: /\bhealth\s*ease\b/i },
+] as const;
+
+const PROMPT_SUGGESTIONS = [
+  "What is Flex designed to solve?",
+  "Open the Local Grocer project page",
+  "How was this portfolio built?",
+  "Tell me about the First Show app",
+  "What makes HealthEase accessible?",
+  "What are Indrajeet's core design skills?",
+  "How did Format influence the design work?",
+  "Open the Flex project page",
+  "What design process does Indrajeet use?",
+];
+
+function getRandomPromptSuggestions() {
+  const shuffled = [...PROMPT_SUGGESTIONS];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled.slice(0, 3);
+}
+
+function getRequestedProjectPage(question: string) {
+  const asksToOpenPage =
+    /\b(?:open|show|view|visit|go\s+to|take\s+me\s+to|navigate\s+to|bring\s+me\s+to|let\s+me\s+see)\b/i.test(
+      question,
+    ) && !/\bshow\s+me\s+how\b/i.test(question);
+
+  if (!asksToOpenPage) return null;
+  return PROJECT_PAGES.find((project) => project.match.test(question)) ?? null;
+}
+
 export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme }) {
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
@@ -57,6 +95,7 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
   const [displayedAnswer, setDisplayedAnswer] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
 
   const palette = ORB_PALETTES[theme];
   const isTyping = answer !== null && displayedAnswer.length < answer.length;
@@ -66,6 +105,10 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
     window.addEventListener("open-toki-moki", onOpen);
     return () => window.removeEventListener("open-toki-moki", onOpen);
   }, []);
+
+  useEffect(() => {
+    if (open) setSuggestions(getRandomPromptSuggestions());
+  }, [open]);
 
   useEffect(() => {
     if (!answer) {
@@ -84,15 +127,23 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
     return () => window.clearInterval(id);
   }, [answer]);
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    const trimmed = question.trim();
+  async function submitQuestion(value: string) {
+    const trimmed = value.trim();
     if (!trimmed || loading) return;
 
     if (/\b(send|write|compose)\b.*\b(e?mail)\b|\b(e?mail)\s+(indrajeet|him|you)\b/i.test(trimmed)) {
       setOpen(false);
       setQuestion("");
       window.dispatchEvent(new CustomEvent("open-toki-moki-email"));
+      return;
+    }
+
+    const projectPage = getRequestedProjectPage(trimmed);
+    if (projectPage) {
+      setError(null);
+      setQuestion("");
+      setAnswer(`Opening the ${projectPage.name} project page...`);
+      window.setTimeout(() => window.location.assign(projectPage.path), 500);
       return;
     }
 
@@ -116,6 +167,11 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
     } finally {
       setLoading(false);
     }
+  }
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    void submitQuestion(question);
   }
 
   // Opening flight: a random start point on the screen edge, a random "hit" point on a
@@ -237,12 +293,31 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
               </button>
             </div>
 
+            {!answer && (
+              <div className="relative z-10 mt-3.5 flex flex-wrap gap-1.5">
+                <p className="basis-full px-1 text-[10px] font-bold uppercase tracking-[1.4px] text-white/55">
+                  Try asking
+                </p>
+                {suggestions.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    onClick={() => void submitQuestion(suggestion)}
+                    disabled={loading}
+                    className="rounded-full border border-white/15 bg-white/[0.07] px-2.5 py-1.5 text-left text-[11px] leading-[15px] text-white/80 transition-colors hover:border-white/30 hover:bg-white/[0.14] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {suggestion}
+                  </button>
+                ))}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} className="relative z-10 mt-3.5 flex gap-2">
               <input
                 type="text"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask Toki Moki about Flex, First Show..."
+                placeholder="Ask about a project or open its page..."
                 className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[14px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
               />
               <button
