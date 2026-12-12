@@ -138,7 +138,7 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
       className="fixed bottom-5 left-5 z-40 sm:bottom-8 sm:left-8"
       initial={reduceMotion || !flight ? false : { x: 0, y: flight.y[0] }}
       animate={reduceMotion || !flight ? undefined : { x: flight.x, y: flight.y }}
-      transition={{ duration: 2.6, times: [0, 0.1, 0.5, 1], ease: ["easeIn", "easeIn", "easeInOut"], delay: 0.3 }}
+      transition={{ duration: 1.1, times: [0, 0.04, 0.45, 1], ease: ["easeOut", "easeOut", "easeInOut"], delay: 0.1 }}
     >
       <AnimatePresence>
         {open && (
