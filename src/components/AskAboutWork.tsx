@@ -118,8 +118,8 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
     }
   }
 
-  // Opening flight: the button starts at the top-left, hits the middle of the right edge,
-  // then travels to its resting spot at the bottom-left.
+  // Opening flight: a random start point on the screen edge, a random "hit" point on a
+  // different edge, then it travels to its resting spot at the bottom-left.
   const reduceMotion = useReducedMotion();
   const [flight] = useState(() => {
     if (typeof window === "undefined") return null;
@@ -127,16 +127,28 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
     const size = window.innerWidth < 640 ? 56 : 64;
     const w = window.innerWidth;
     const h = window.innerHeight;
+    const maxX = w - size - rest; // button left edge, max
+    const maxY = h - size - rest; // button top edge, max
+    const edgePoint = (edge: number) => {
+      const rx = rest + Math.random() * (maxX - rest);
+      const ry = rest + Math.random() * (maxY - rest);
+      return edge === 0 ? [rx, rest] : edge === 1 ? [maxX, ry] : edge === 2 ? [rx, maxY] : [rest, ry];
+    };
+    const startEdge = Math.floor(Math.random() * 4);
+    const hitEdge = (startEdge + 1 + Math.floor(Math.random() * 3)) % 4; // always a different edge
+    const [sx, sy] = edgePoint(startEdge);
+    const [hx, hy] = edgePoint(hitEdge);
+    // offsets are relative to the resting position (left: rest, top: maxY)
     return {
-      x: [0, 0, w - size - rest * 2, 0],
-      y: [-(h - size - rest * 2), -(h - size - rest * 2), -(h - size) / 2 + rest, 0],
+      x: [sx - rest, sx - rest, hx - rest, 0],
+      y: [sy - maxY, sy - maxY, hy - maxY, 0],
     };
   });
 
   return (
     <motion.div
       className="fixed bottom-5 left-5 z-40 sm:bottom-8 sm:left-8"
-      initial={reduceMotion || !flight ? false : { x: 0, y: flight.y[0] }}
+      initial={reduceMotion || !flight ? false : { x: flight.x[0], y: flight.y[0] }}
       animate={reduceMotion || !flight ? undefined : { x: flight.x, y: flight.y }}
       transition={{ duration: 1.1, times: [0, 0.04, 0.45, 1], ease: ["easeOut", "easeOut", "easeInOut"], delay: 0.1 }}
     >
