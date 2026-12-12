@@ -126,11 +126,3 @@
   .figma-orbit[data-logo="antigravity"] { left: 19%; }
   .figma-orbit[data-logo="mobbin"]      { left: 10%; }
 }
-
-
-/* Buttons start faded at the top of the home page and get darker as you scroll
-   (--scroll-p is set by ScrollDarken; without it the fallback of 1 = full strength). */
-.scroll-darken {
-  opacity: calc(0.45 + 0.55 * var(--scroll-p, 1));
-  filter: brightness(calc(1.4 - 0.4 * var(--scroll-p, 1))) saturate(calc(0.5 + 0.5 * var(--scroll-p, 1)));
-}

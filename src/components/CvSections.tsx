@@ -72,7 +72,7 @@ export function ExperienceSection() {
       data-name="Work experience"
     >
       <div className="bg-[#e2dbee] h-px w-full" />
-      <Heading label="01 / EXPERIENCE" title="Work experience" />
+      <Heading label="03 / EXPERIENCE" title="Work experience" />
       <div className="flex flex-col">
         {EXPERIENCE.map((job, i) => (
           <motion.article

@@ -241,16 +241,92 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
         )}
       </AnimatePresence>
 
-      {/* Sticky AI button — flat, no depth */}
+      {/* Sticky 3D Glass AI Orb */}
       <motion.button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Ask AI about my work"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.94 }}
-        className="scroll-darken group relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full sm:h-16 sm:w-16"
-        style={{ background: palette.accent }}
+        className="group relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full sm:h-16 sm:w-16"
+        style={{
+          background: palette.core,
+          boxShadow: palette.glow,
+        }}
       >
+        {/* Deep dark void base for 3D depth */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,transparent_15%,rgba(3,4,12,0.85)_75%,#020208_100%)]"
+        />
+
+        {/* Deep background nebula layer */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-4 rounded-full opacity-55 blur-[10px]"
+          style={{ background: palette.swirlA }}
+          animate={{ rotate: 360, scale: [1, 1.15, 1] }}
+          transition={{
+            rotate: { duration: 10, ease: "linear", repeat: Infinity },
+            scale: { duration: 5, ease: "easeInOut", repeat: Infinity },
+          }}
+        />
+
+        {/* Mid-ground sculpted 3D ribbon/petal layer */}
+        <motion.svg
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]"
+          animate={{ rotate: -360, scale: [0.96, 1.06, 0.96] }}
+          transition={{
+            rotate: { duration: 8, ease: "linear", repeat: Infinity },
+            scale: { duration: 4, ease: "easeInOut", repeat: Infinity },
+          }}
+        >
+          <defs>
+            <linearGradient id={`orb-fold-${theme}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9" />
+              <stop offset="45%" stopColor={palette.accent} stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#050510" stopOpacity="0.2" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M52,16 C68,20 82,36 78,54 C74,70 56,82 40,74 C28,68 24,52 34,42 C42,34 58,38 62,48 C65,56 56,64 48,60"
+            fill="none"
+            stroke={`url(#orb-fold-${theme})`}
+            strokeWidth="10"
+            strokeLinecap="round"
+          />
+          <path
+            d="M28,32 C42,18 66,22 76,40 C84,54 74,76 56,80"
+            fill="none"
+            stroke="rgba(255,255,255,0.45)"
+            strokeWidth="4"
+            strokeLinecap="round"
+          />
+        </motion.svg>
+
+        {/* Foreground luminous swirl */}
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-2 rounded-full opacity-55 blur-[5px] mix-blend-screen"
+          style={{ background: palette.swirlB }}
+          animate={{ rotate: 360, scale: [1.05, 0.92, 1.05] }}
+          transition={{
+            rotate: { duration: 6, ease: "linear", repeat: Infinity },
+            scale: { duration: 3.5, ease: "easeInOut", repeat: Infinity },
+          }}
+        />
+
+        {/* 3D glass sphere Fresnel rim & deep inner shadow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-full border border-white/60 shadow-[inset_0_0_12px_rgba(255,255,255,0.55),inset_0_-10px_18px_rgba(0,0,0,0.75)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-6 -rotate-25 rounded-full bg-white/65 blur-[1.5px]"
+        />
         {/* Animated Toki eyes & mouth on the sticky orb */}
         <div
           aria-hidden="true"
