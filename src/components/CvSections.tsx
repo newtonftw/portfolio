@@ -15,47 +15,40 @@ const EXPERIENCE = [
     role: "UI/UX Designer Intern",
     dates: "Jan 2026 – Jun 2026",
     points: [
-      "Designed responsive web experiences elevating visual hierarchy, WCAG accessibility standards, and site usability.",
-      "Architected scalable design systems in Figma, accelerating cross-functional design-to-development handoffs.",
-      "Created low-to-high fidelity wireframes and interactive prototypes in Figma and Adobe XD for usability testing.",
+      "Redesigned responsive web experiences with a clearer visual hierarchy, WCAG-aligned accessibility and easier site navigation.",
+      "Architected a scalable Figma design system that sped up design-to-development handoff across the team.",
+      "Turned briefs into low- and high-fidelity wireframes, then interactive prototypes in Figma and Adobe XD for usability testing.",
     ],
   },
   {
-    company: "HawksCode Softwares Pvt. Ltd.",
-    role: "React JS Intern",
-    dates: "Jun 2024 – Jul 2024",
+    company: "Format (TheFormat.in)",
+    role: "Founder",
+    dates: "Jan 2024 – Aug 2025",
     points: [
-      "Engineered responsive, accessible front-end interfaces using React.js, Tailwind CSS, and Material-UI components.",
-      "Implemented client-side state management using Redux and React Context to streamline complex web application flows.",
-      "Collaborated closely with product managers and designers to translate high-fidelity wireframes into clean code.",
+      "Founded and ran Format (@theformattt), a college clothing brand, managing the business end-to-end from product to marketing and sales.",
+      "Validated demand through on-campus sales and Instagram marketing, generating INR 20,000 in early sales.",
+      "Learned first-hand what blocks online growth (customer acquisition, brand positioning), which now shapes how I design e-commerce flows for conversion.",
     ],
   },
 ];
 
 const EDUCATION = [
   {
-    title: "Bachelor of Design — Product & Industrial Design",
-    place: "Lovely Professional University, India",
-    dates: "Aug 2023 – Present",
-    note: "Lateral Entry · CGPA 7.02",
+    title: "Bachelor of Design, Product & Industrial Design",
+    place: "Lovely Professional University",
+    dates: "Aug 2023 – May 2026",
+    note: "Lateral Entry",
   },
   {
     title: "Diploma in Computer Science & Engineering",
     place: "Maharaja Agrasen Himalayan Garhwal University",
-    dates: "Apr 2020 – Mar 2023",
-  },
-  {
-    title: "Matriculation (10th)",
-    place: "Lord Krishna Public School, Saharanpur, UP",
-    dates: "2019 – 2020",
+    dates: "2020 – 2023",
   },
 ];
 
 const CERTIFICATIONS = [
-  { title: "Google UX Design Professional Certificate", issuer: "Google (Coursera)" },
   { title: "Meta Front-End Developer Specialization", issuer: "Meta (Coursera)" },
-  { title: "Google Project Management Certificate", issuer: "Google (Coursera)" },
-  { title: "React JS — The Complete Course", issuer: "Easy Shiksha" },
+  { title: "React JS: The Complete Course", issuer: "Easy Shiksha" },
 ];
 
 function Heading({ label, title }: { label: string; title: string }) {
@@ -79,7 +72,7 @@ export function ExperienceSection() {
       data-name="Work experience"
     >
       <div className="bg-[#e2dbee] h-px w-full" />
-      <Heading label="03 / EXPERIENCE" title="Work experience" />
+      <Heading label="01 / EXPERIENCE" title="Work experience" />
       <div className="flex flex-col">
         {EXPERIENCE.map((job, i) => (
           <motion.article

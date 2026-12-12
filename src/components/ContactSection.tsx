@@ -190,21 +190,21 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
       <div className="flex flex-wrap items-center gap-3">
         <a
           href="mailto:indrajeet.kumar06092003@gmail.com"
-          className={`inline-flex items-center gap-2 rounded-[100px] px-5 py-3 text-[15px] font-bold transition-transform hover:scale-[1.02] ${t.emailBtn}`}
+          className={`scroll-darken inline-flex items-center gap-2 rounded-[100px] px-5 py-3 text-[15px] font-bold transition-transform hover:scale-[1.02] ${t.emailBtn}`}
         >
           Email
         </a>
         <button
           type="button"
           onClick={() => setPhoneRevealed((prev) => !prev)}
-          className="inline-flex items-center gap-2 rounded-[100px] border border-white/25 bg-white/10 px-5 py-3 text-[15px] font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+          className="scroll-darken inline-flex items-center gap-2 rounded-[100px] border border-white/25 bg-white/10 px-5 py-3 text-[15px] font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
         >
           {phoneRevealed ? "+91 7251005033" : "Phone"}
         </button>
         <button
           type="button"
           onClick={openTokiChat}
-          className={`inline-flex items-center gap-2 rounded-[100px] border px-5 py-3 text-[15px] font-bold backdrop-blur-sm transition-colors ${t.tokiBtn}`}
+          className={`scroll-darken inline-flex items-center gap-2 rounded-[100px] border px-5 py-3 text-[15px] font-bold backdrop-blur-sm transition-colors ${t.tokiBtn}`}
         >
           Email with Toki Moki
         </button>

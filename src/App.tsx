@@ -3,6 +3,7 @@ import FigmaOrbit from "./components/FigmaOrbit";
 import ContactSection from "./components/ContactSection";
 import { EducationSection, ExperienceSection } from "./components/CvSections";
 import HomeCursor from "./components/HomeCursor";
+import ScrollDarken from "./components/ScrollDarken";
 import InteractiveBackground from "./components/InteractiveBackground";
 import SiteNav from "./components/SiteNav";
 
@@ -27,6 +28,7 @@ export default function App() {
       >
         <InteractiveBackground />
         <HomeCursor />
+        <ScrollDarken />
         {/* Radial background motion */}
         <div
           className="pointer-events-none fixed inset-0 opacity-40 overflow-hidden"
@@ -163,6 +165,9 @@ export default function App() {
             </div>
           </section>
 
+          {/* Work experience (from CV) — straight after the intro */}
+          <ExperienceSection />
+
           {/* Selected Work */}
           <section className="flex flex-col gap-8 lg:gap-[56px]" data-node-id="14:2" data-name="Selected work">
             <div className="bg-[#e2dbee] h-px w-full" data-node-id="14:6" />
@@ -178,7 +183,7 @@ export default function App() {
             >
               <div className="flex flex-col font-bold gap-[8px]" data-node-id="14:8">
                 <p className="leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
-                  01 / PORTFOLIO
+                  02 / PORTFOLIO
                 </p>
                 <h2 className="leading-[1.1] lg:leading-[70px] text-[#20182d] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
                   Selected work
@@ -367,7 +372,7 @@ export default function App() {
               transition={{ duration: 0.55, ease: SECTION_EASE }}
             >
               <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
-                02 / PROCESS
+                03 / PROCESS
               </p>
               <h2 className="font-bold leading-[1.15] lg:leading-[77px] text-[#20182d] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
                 How I design
@@ -425,8 +430,7 @@ export default function App() {
             </motion.div>
           </section>
 
-          {/* Work experience & education (from CV) */}
-          <ExperienceSection />
+          {/* Education (from CV) */}
           <EducationSection />
 
           {/* Contact Invitation */}

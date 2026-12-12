@@ -255,7 +255,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
           <a
             href="#contact"
             onClick={() => setMenuOpen(false)}
-            className="relative flex items-center justify-center px-4 sm:px-[25px] py-[9px] sm:py-[11px] rounded-[100px] shrink-0 overflow-hidden"
+            className="scroll-darken relative flex items-center justify-center px-4 sm:px-[25px] py-[9px] sm:py-[11px] rounded-[100px] shrink-0 overflow-hidden"
             data-node-id="2:22"
             data-name="Contact"
           >
