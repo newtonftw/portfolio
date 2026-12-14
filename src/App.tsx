@@ -233,7 +233,7 @@ export default function App() {
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#282828] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     <a href="/flex/" className="hover:text-[#145aaf] transition-colors">
-                      Flex →
+                      Flex
                     </a>
                   </h3>
                   <p className="font-normal leading-[24px] text-[#6a6a6a] text-[16px] sm:text-[18px]">
@@ -265,7 +265,7 @@ export default function App() {
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#134030] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     <a href="/localgrocer/" className="hover:text-[#217a4b] transition-colors">
-                      Local Grocer →
+                      Local Grocer
                     </a>
                   </h3>
                   <p className="font-normal leading-[24px] text-[#4a6358] text-[16px] sm:text-[18px]">
