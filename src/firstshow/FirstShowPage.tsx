@@ -59,6 +59,15 @@ export default function FirstShowPage() {
             <h1 className="mt-3 text-5xl font-bold leading-[1.05] tracking-[-2px] text-white sm:text-7xl lg:text-[96px] lg:tracking-[-4px]">
               First Show
             </h1>
+            <a
+              href="https://first-show-flame.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-[100px] bg-[#4ade5a] px-4 py-2 text-[14px] font-bold text-[#191816] transition-colors hover:bg-[#22c55e]"
+            >
+              <span>Live Prototype</span>
+              <span aria-hidden="true">↗</span>
+            </a>
             <p className="mt-4 text-[16px] leading-[26px] text-[#a9b2a9] sm:mt-6 sm:text-[20px] sm:leading-[28px]">
               A moviegoing app for discovering films, comparing showtimes and
               booking tickets.
