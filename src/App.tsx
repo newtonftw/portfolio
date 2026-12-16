@@ -353,20 +353,20 @@ export default function App() {
               </div>
 
               {/* Toki Moki */}
-              <div className="relative rounded-[22px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
+              <div className="relative rounded-[22px] overflow-hidden md:col-span-2 shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
                 <article
                   id="toki-moki"
                   className="relative z-10 h-full bg-[#f3eefc] flex flex-col overflow-hidden rounded-[22px]"
                 >
-                <a href="/tokimoki/" className="flex flex-col h-full">
-                <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden bg-[linear-gradient(145deg,#20182d_0%,#5c32a6_100%)] flex items-center justify-center">
+                <a href="/tokimoki/" className="flex flex-col h-full lg:h-[480px] lg:flex-row">
+                <div className="relative h-[240px] sm:h-[316px] w-full lg:h-full lg:w-1/2 shrink-0 overflow-hidden bg-[linear-gradient(145deg,#20182d_0%,#5c32a6_100%)] flex items-center justify-center">
                   <div aria-hidden="true" className="relative flex h-[120px] w-[120px] items-center justify-center rounded-full bg-[#7c3aed] shadow-[0_0_60px_rgba(192,132,252,0.55)]">
                     <span className="mr-[14px] h-[26px] w-[14px] rounded-full bg-white" />
                     <span className="h-[26px] w-[14px] rounded-full bg-white" />
                     <span className="absolute bottom-[30px] h-[6px] w-[26px] rounded-full bg-white" />
                   </div>
                 </div>
-                <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
+                <div className="flex flex-col justify-center gap-[6px] px-[25px] py-[22px] lg:flex-1 lg:px-[40px]">
                   <div className="flex font-bold items-center justify-between text-[#5c32a6] text-[13px] tracking-[1.65px]">
                     <span>AI</span>
                     <span>05 / 05</span>
