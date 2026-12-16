@@ -79,11 +79,10 @@ PROJECTS:
 
 4. HealthEase (04 / 05 — Healthcare)
    - Summary: A healthcare product concept focused on accessible, calm patient experiences.
-5. Toki Moki (05 / 05 — AI Assistant)
-   - Summary: The AI companion on this portfolio. A floating orb with blinking eyes and a talking mouth that is on every page and re-colours itself to match each project (Flex grey, Local Grocer green, First Show neon green, HealthEase blue, portfolio purple).
-   - How it works: visitors type a question or tap shuffled suggestion chips. Asking for a project page opens it, and asking to email Indrajeet opens a guided email chat. Other questions go to a Vercel serverless function that asks the Gemini API to answer from written portfolio notes, in short plain text. Unrelated questions get a polite redirect.
-   - Live site: Toki Moki — Project Chat is also available on its own at https://toki-moki.vercel.app/ .
-   - Role: concept, UX writing, UI design and front-end build. Built with React, TypeScript, Motion, Vercel serverless functions and the Gemini API.
+5. Toki Moki (05 / 05 — AI)
+   - Toki Moki is two products. Part 1 is the assistant on this portfolio. Part 2 is Toki Moki Project Chat at https://toki-moki.vercel.app/ . Both are on the Toki Moki project page.
+   - Part 1, the portfolio assistant: a floating orb with blinking eyes and a talking mouth on every page, re-coloured to match each project. Visitors type a question or tap shuffled suggestion chips. Asking for a project page opens it, and asking to email Indrajeet opens a guided email chat. Other questions go to a Vercel serverless function that asks the Gemini API to answer from written portfolio notes, in short plain text. Unrelated questions get a polite redirect. Role: concept, UX writing, UI design and front-end build, using React, TypeScript and Motion.
+   - Part 2, Project Chat: a project-first AI chat workspace that keeps conversations organized around the work they support while letting you choose an AI model per message. Chats start inside a project, the selected model is visible, replies render Markdown, there are starter prompts, an adjustable Enter-to-send setting and light and dark themes. The model menu includes Nemotron 3.5 Lightning (default), Further (Claude + Gemini collaboration), Gemini and GLM 5.3 Flash, Toki Moki Sticky (Liquid LFM3-1.7B), Gemma, Muse Ember, ScaleDown Toolcall Fast and Decider. Built with React and TypeScript; requests go to a server endpoint that routes to the selected provider with credentials kept server-side. Replies are not streamed. Projects and chats live in browser or session state; there is no sign-in or cloud chat storage in this version.
 `.trim();
 
 type ApiReq = {

@@ -15,9 +15,30 @@ const fadeUp = {
 
 const LIVE_URL = "https://toki-moki.vercel.app/";
 
+const PC_FEATURES = [
+  { title: "Projects keep context close", text: "Start a chat inside a project, so each conversation belongs to a clear area of work rather than one long, mixed inbox." },
+  { title: "Choose a model as needed", text: "Switch response models from the chat or settings. The selected model is visible, and the interface distinguishes it from a model that is currently responding." },
+  { title: "A calm, readable chat", text: "Assistant replies render Markdown. Starter prompts help begin an empty project chat, and Enter-to-send can be adjusted in settings." },
+  { title: "Your workspace, your look", text: "Light and dark themes are available. Model accents use a soft palette that fits the app's visual style." },
+];
+
+const PC_MODELS = [
+  { name: "Nemotron 3.5 Lightning", note: "Default chat model" },
+  { name: "Further", note: "Claude + Gemini collaboration and synthesis" },
+  { name: "Gemini / GLM 5.3 Flash", note: "Direct provider routes" },
+  { name: "Toki Moki Sticky", note: "Liquid LFM3-1.7B, available as a named model" },
+  { name: "More choices", note: "Gemma, Muse Ember, ScaleDown Toolcall Fast, and Decider" },
+];
+
+const PC_STEPS = [
+  { title: "Pick a project", text: "Select an existing project or create one." },
+  { title: "Choose a model", text: "Set the response model for your next message." },
+  { title: "Talk through the work", text: "The server routes the prompt and recent history to that model." },
+];
+
 const FACTS = [
   { label: "Role", value: "Concept, UX writing, UI design and front-end build" },
-  { label: "Where it lives", value: "A floating button on every page of this portfolio, and its own Project Chat site" },
+  { label: "Where it lives", value: "A floating button on every page of this portfolio" },
   { label: "Built with", value: "React, TypeScript, Motion, a Vercel serverless function and the Gemini API" },
   { label: "Answers from", value: "A written set of notes about my projects, process and CV" },
 ];
@@ -109,25 +130,35 @@ export default function TokiMokiPage() {
             <div className="max-w-[860px]">
               <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#5c32a6] sm:text-[13px]">
                 <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#5c32a6]" />
-                AI Assistant · 05 / 05
+                AI · 05 / 05
               </p>
               <h1 className="mt-3 text-5xl font-bold leading-[1.05] tracking-[-2px] text-[#20182d] sm:text-7xl lg:text-[96px] lg:tracking-[-4px]">
                 Toki Moki
               </h1>
               <p className="mt-4 text-[16px] leading-[26px] text-[#5d5470] sm:mt-6 sm:text-[20px] sm:leading-[28px]">
-                A small AI companion that answers questions about my work, opens project pages and
-                starts an email to me, right from the portfolio.
+                One character, two products: the AI guide that lives on this portfolio, and Toki Moki
+                Project Chat, a project-first AI workspace.
               </p>
-              <a
-                href={LIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-[100px] bg-[#5c32a6] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#3f2275] sm:mt-8"
-              >
-                Toki Moki — Project Chat ↗
-              </a>
+              <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
+                <a href="#assistant" className="inline-flex items-center rounded-[100px] bg-[#5c32a6] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#3f2275]">
+                  01 · Portfolio assistant
+                </a>
+                <a href="#project-chat" className="inline-flex items-center rounded-[100px] border border-[#5c32a6] px-[22px] py-[13px] text-[15px] font-bold text-[#5c32a6] transition-colors hover:bg-[#5c32a6] hover:text-white">
+                  02 · Project Chat
+                </a>
+              </div>
             </div>
             <Orb color="#5c32a6" size={160} />
+          </motion.section>
+
+          {/* PART 1 — portfolio assistant */}
+          <motion.section {...fadeUp} id="assistant" className="flex max-w-[860px] flex-col gap-4">
+            <p className="text-[12px] font-bold uppercase tracking-[1.65px] text-[#5c32a6] sm:text-[13px]">01 / The portfolio assistant</p>
+            <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-1.2px] text-[#20182d] sm:text-[44px]">A small AI companion for this site</h2>
+            <p className="text-[17px] leading-[28px] text-[#5d5470]">
+              It answers questions about my work, opens project pages and starts an email to me, right
+              from the portfolio.
+            </p>
           </motion.section>
 
           {/* Facts */}
@@ -192,16 +223,9 @@ export default function TokiMokiPage() {
               <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-1.2px] text-[#20182d] sm:text-[44px]">Ask it anything about the work</h2>
               <p className="text-[17px] leading-[28px] text-[#5d5470]">
                 An example of a real conversation. Try it yourself with the orb in the corner of
-                this page, or open the full Project Chat in its own tab.
+                this page.
               </p>
-              <a
-                href={LIVE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-2 rounded-[100px] border border-[#5c32a6] px-[22px] py-[13px] text-[15px] font-bold text-[#5c32a6] transition-colors hover:bg-[#5c32a6] hover:text-white"
-              >
-                Open Toki Moki — Project Chat ↗
-              </a>
+
             </div>
             <div className="flex min-h-[320px] flex-col gap-3 rounded-[22px] bg-[#20182d] p-5 sm:p-6" aria-label="Example conversation">
               {CHAT.slice(0, shown).map((m, i) => (
@@ -239,6 +263,99 @@ export default function TokiMokiPage() {
                 </motion.div>
               ))}
             </div>
+          </section>
+
+          {/* PART 2 — Project Chat */}
+          <section id="project-chat" className="flex flex-col gap-16 border-t border-[#e2dbee] pt-16 sm:gap-24 sm:pt-24 lg:gap-[96px]">
+            <motion.div {...fadeUp} className="flex max-w-[900px] flex-col gap-4">
+              <p className="text-[12px] font-bold uppercase tracking-[1.65px] text-[#5c32a6] sm:text-[13px]">02 / Toki Moki Project Chat · Product overview 2026</p>
+              <h2 className="text-[36px] font-bold leading-[1.05] tracking-[-1.5px] text-[#20182d] sm:text-[56px] lg:text-[64px]">A home for project-focused AI conversations.</h2>
+              <p className="text-[17px] leading-[28px] text-[#5d5470] sm:text-[19px]">
+                Toki Moki is a project-first AI chat workspace. It keeps conversations organized
+                around the work they support, while letting you choose an AI model for the task at hand.
+              </p>
+              <a
+                href={LIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex w-fit items-center gap-2 rounded-[100px] bg-[#5c32a6] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#3f2275]"
+              >
+                Toki Moki — Project Chat ↗
+              </a>
+            </motion.div>
+
+            {/* The simple idea */}
+            <motion.div {...fadeUp} className="flex flex-col gap-5 rounded-[22px] bg-[#20182d] p-6 text-white sm:p-10">
+              <span className="text-[12px] font-bold uppercase tracking-[1.65px] text-[#e4d4ff]">The simple idea</span>
+              <div className="flex flex-wrap items-center gap-3 text-[22px] font-bold tracking-[-0.5px] sm:text-[32px]">
+                <span>Projects</span><span aria-hidden="true" className="text-[#c084fc]">›</span>
+                <span>Conversations</span><span aria-hidden="true" className="text-[#c084fc]">›</span>
+                <span>The right model</span>
+              </div>
+              <p className="text-[16px] leading-[26px] text-[#f0e5ff]">One workspace. Different ways to think through the work.</p>
+            </motion.div>
+
+            {/* Designed around your work */}
+            <div className="flex flex-col gap-8">
+              <motion.h3 {...fadeUp} className="text-[28px] font-bold leading-[1.1] tracking-[-1px] text-[#20182d] sm:text-[40px]">Designed around your work</motion.h3>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {PC_FEATURES.map((f) => (
+                  <motion.div key={f.title} {...fadeUp} className="flex flex-col gap-3 rounded-[22px] bg-white p-6 shadow-[0_14px_30px_-14px_rgba(32,24,45,0.18)] sm:p-8">
+                    <h4 className="text-[22px] font-bold tracking-[-0.5px] text-[#20182d]">{f.title}</h4>
+                    <p className="text-[16px] leading-[26px] text-[#5d5470]">{f.text}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Models */}
+            <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-[80px]">
+              <motion.div {...fadeUp} className="flex flex-col gap-4">
+                <h3 className="text-[28px] font-bold leading-[1.1] tracking-[-1px] text-[#20182d] sm:text-[40px]">A flexible model workspace</h3>
+                <p className="text-[17px] leading-[28px] text-[#5d5470]">
+                  Toki Moki connects its chat interface to several model routes. The model menu
+                  includes general chat models, provider-specific options, and specialized experiences.
+                </p>
+              </motion.div>
+              <motion.ul {...fadeUp} className="flex flex-col overflow-hidden rounded-[22px] border border-[#e2dbee] bg-white" aria-label="Examples in the model menu">
+                {PC_MODELS.map((m, i) => (
+                  <li key={m.name} className={`flex flex-col gap-1 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 ${i ? "border-t border-[#e2dbee]" : ""}`}>
+                    <span className="text-[16px] font-bold text-[#20182d]">{m.name}</span>
+                    <span className="text-[15px] text-[#5d5470] sm:text-right">{m.note}</span>
+                  </li>
+                ))}
+              </motion.ul>
+            </div>
+
+            {/* How a chat works */}
+            <div className="flex flex-col gap-8">
+              <motion.h3 {...fadeUp} className="text-[28px] font-bold leading-[1.1] tracking-[-1px] text-[#20182d] sm:text-[40px]">How a chat works</motion.h3>
+              <div className="grid gap-5 sm:grid-cols-3">
+                {PC_STEPS.map((st, i) => (
+                  <motion.div key={st.title} {...fadeUp} className="flex flex-col gap-3 rounded-[22px] border border-[#e2dbee] bg-white/60 p-6 sm:p-8">
+                    <span className="text-[13px] font-bold tracking-[1.65px] text-[#5c32a6]">0{i + 1}</span>
+                    <h4 className="text-[22px] font-bold tracking-[-0.5px] text-[#20182d]">{st.title}</h4>
+                    <p className="text-[16px] leading-[24px] text-[#5d5470]">{st.text}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* What to know */}
+            <motion.div {...fadeUp} className="flex flex-col gap-5 rounded-[22px] border border-[#e2dbee] bg-[#efe9fa] p-6 sm:p-10">
+              <h3 className="text-[22px] font-bold tracking-[-0.5px] text-[#20182d] sm:text-[28px]">What to know about this version</h3>
+              <div className="grid gap-6 sm:grid-cols-2">
+                <p className="text-[16px] leading-[26px] text-[#5d5470]">
+                  The interface is built with React and TypeScript. It sends chat requests to a server
+                  endpoint, which routes them to the selected provider; provider credentials stay
+                  server-side. Replies are not streamed.
+                </p>
+                <p className="text-[16px] leading-[26px] text-[#5d5470]">
+                  Projects and chats currently live in browser/session state rather than a user account
+                  or database. Authentication and persistent cloud chat storage are not part of this version.
+                </p>
+              </div>
+            </motion.div>
           </section>
         </main>
 

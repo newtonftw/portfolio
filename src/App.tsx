@@ -368,14 +368,14 @@ export default function App() {
                 </div>
                 <div className="flex flex-col justify-center gap-[6px] px-[25px] py-[22px] lg:flex-1 lg:px-[40px]">
                   <div className="flex font-bold items-center justify-between text-[#5c32a6] text-[13px] tracking-[1.65px]">
-                    <span>AI ASSISTANT</span>
+                    <span>AI</span>
                     <span>05 / 05</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#20182d] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     Toki Moki
                   </h3>
                   <p className="font-normal leading-[24px] text-[#5d5470] text-[16px] sm:text-[18px]">
-                    A small AI guide that answers questions about my work and opens the right case study. Also live as Toki Moki — Project Chat.
+                    Two AI products in one: the guide on this site that answers questions about my work, and Project Chat, a project-first AI workspace.
                   </p>
                 </div>
                 </a>
