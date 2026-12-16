@@ -13,7 +13,7 @@ const fadeUp = {
   transition: { duration: 0.5, ease: EASE },
 };
 
-const LIVE_URL = "https://toki-moki.vercel.app/";
+const LIVE_URL = "https://www.tokimoki.app/";
 
 const PC_FEATURES = [
   { title: "Projects keep context close", text: "Start a chat inside a project, so each conversation belongs to a clear area of work rather than one long, mixed inbox." },
