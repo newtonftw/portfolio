@@ -375,7 +375,7 @@ export default function App() {
                     Toki Moki
                   </h3>
                   <p className="font-normal leading-[24px] text-[#5d5470] text-[16px] sm:text-[18px]">
-                    A small AI guide that answers questions about my work and opens the right case study.
+                    A small AI guide that answers questions about my work and opens the right case study. Also live as Toki Moki — Project Chat.
                   </p>
                 </div>
                 </a>

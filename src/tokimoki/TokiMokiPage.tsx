@@ -13,9 +13,11 @@ const fadeUp = {
   transition: { duration: 0.5, ease: EASE },
 };
 
+const LIVE_URL = "https://toki-moki.vercel.app/";
+
 const FACTS = [
   { label: "Role", value: "Concept, UX writing, UI design and front-end build" },
-  { label: "Where it lives", value: "A floating button on every page of this portfolio" },
+  { label: "Where it lives", value: "A floating button on every page of this portfolio, and its own Project Chat site" },
   { label: "Built with", value: "React, TypeScript, Motion, a Vercel serverless function and the Gemini API" },
   { label: "Answers from", value: "A written set of notes about my projects, process and CV" },
 ];
@@ -116,6 +118,14 @@ export default function TokiMokiPage() {
                 A small AI companion that answers questions about my work, opens project pages and
                 starts an email to me, right from the portfolio.
               </p>
+              <a
+                href={LIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-[100px] bg-[#5c32a6] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#3f2275] sm:mt-8"
+              >
+                Toki Moki — Project Chat ↗
+              </a>
             </div>
             <Orb color="#5c32a6" size={160} />
           </motion.section>
@@ -182,8 +192,16 @@ export default function TokiMokiPage() {
               <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-1.2px] text-[#20182d] sm:text-[44px]">Ask it anything about the work</h2>
               <p className="text-[17px] leading-[28px] text-[#5d5470]">
                 An example of a real conversation. Try it yourself with the orb in the corner of
-                this page.
+                this page, or open the full Project Chat in its own tab.
               </p>
+              <a
+                href={LIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-2 rounded-[100px] border border-[#5c32a6] px-[22px] py-[13px] text-[15px] font-bold text-[#5c32a6] transition-colors hover:bg-[#5c32a6] hover:text-white"
+              >
+                Open Toki Moki — Project Chat ↗
+              </a>
             </div>
             <div className="flex min-h-[320px] flex-col gap-3 rounded-[22px] bg-[#20182d] p-5 sm:p-6" aria-label="Example conversation">
               {CHAT.slice(0, shown).map((m, i) => (

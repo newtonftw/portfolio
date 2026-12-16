@@ -82,6 +82,7 @@ PROJECTS:
 5. Toki Moki (05 / 05 — AI Assistant)
    - Summary: The AI companion on this portfolio. A floating orb with blinking eyes and a talking mouth that is on every page and re-colours itself to match each project (Flex grey, Local Grocer green, First Show neon green, HealthEase blue, portfolio purple).
    - How it works: visitors type a question or tap shuffled suggestion chips. Asking for a project page opens it, and asking to email Indrajeet opens a guided email chat. Other questions go to a Vercel serverless function that asks the Gemini API to answer from written portfolio notes, in short plain text. Unrelated questions get a polite redirect.
+   - Live site: Toki Moki — Project Chat is also available on its own at https://toki-moki.vercel.app/ .
    - Role: concept, UX writing, UI design and front-end build. Built with React, TypeScript, Motion, Vercel serverless functions and the Gemini API.
 `.trim();
 
