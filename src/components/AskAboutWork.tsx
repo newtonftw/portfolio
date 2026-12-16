@@ -366,22 +366,41 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
         {/* Deep dark void base for 3D depth */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,transparent_15%,rgba(3,4,12,0.85)_75%,#020208_100%)]"
+          className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,transparent_20%,rgba(3,4,12,0.3)_75%,rgba(2,2,8,0.65)_100%)]"
         />
 
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-1 rounded-full opacity-55 mix-blend-screen blur-[5px]"
-          style={{ background: palette.swirlA }}
+          className="pointer-events-none absolute inset-0 rounded-full"
+          style={{
+            background: palette.swirlA,
+            opacity: 0.78,
+            mixBlendMode: "screen",
+            filter: "blur(1px)",
+          }}
           animate={{ rotate: 360 }}
           transition={{ duration: 14, ease: "linear", repeat: Infinity }}
         />
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-2.5 rounded-full opacity-40 mix-blend-screen blur-[4px]"
-          style={{ background: palette.swirlB }}
+          className="pointer-events-none absolute inset-2 rounded-full"
+          style={{
+            background: palette.swirlB,
+            opacity: 0.65,
+            mixBlendMode: "screen",
+            filter: "blur(2px)",
+          }}
           animate={{ rotate: -360 }}
           transition={{ duration: 9, ease: "linear", repeat: Infinity }}
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-full"
+          style={{
+            background:
+              "radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.22) 12%, transparent 36%), radial-gradient(circle at 50% 50%, transparent 48%, rgba(0,0,0,0.2) 72%, rgba(0,0,0,0.65) 100%)",
+          }}
         />
 
         {/* 3D glass sphere Fresnel rim & deep inner shadow */}
