@@ -78,6 +78,14 @@ export function ExperienceSection() {
     >
       <div className="bg-[#e2dbee] h-px w-full" />
       <Heading label="03 / EXPERIENCE" title="Work experience" />
+      <motion.a
+        {...reveal}
+        href="/Indrajeet-Kumar-CV.pdf"
+        download="Indrajeet-Kumar-CV.pdf"
+        className="-mt-2 inline-flex w-fit items-center gap-2 rounded-[100px] bg-[#5c32a6] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#3f2275] lg:-mt-6"
+      >
+        Download CV (PDF) ↓
+      </motion.a>
       <div className="flex flex-col">
         {EXPERIENCE.map((job, i) => (
           <motion.article
