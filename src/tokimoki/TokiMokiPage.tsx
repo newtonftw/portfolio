@@ -36,6 +36,34 @@ const PC_STEPS = [
   { title: "Talk through the work", text: "The server routes the prompt and recent history to that model." },
 ];
 
+const TECH_STACK = [
+  { title: "Frontend", text: "React 19 builds the interactive chat interface. TypeScript provides typed application code, and TSX combines components and UI markup." },
+  { title: "Styling and motion", text: "Tailwind CSS 4 utilities and a small global stylesheet provide the visual system. Motion adds interface transitions, and Lucide supplies icons." },
+  { title: "Build and development", text: "Vite serves the frontend and creates the production bundle. TypeScript build checks validate client and server code." },
+  { title: "Server", text: "Node.js runs the TypeScript chat service. Express 5 hosts the local API, and Vercel serverless functions expose the deployed chat and health endpoints." },
+];
+
+const TECH_PATH = [
+  { title: "Chat UI", note: "prompt + history" },
+  { title: "POST /api/chat", note: "mode + project" },
+  { title: "Server router", note: "validate + route" },
+  { title: "AI provider", note: "key stays server-side" },
+  { title: "Chat UI", note: "render reply" },
+];
+
+const TECH_ROUTES = [
+  { title: "OpenRouter", text: "Nemotron (default), Gemma, Muse Ember, GLM, Toki Moki Sticky and other listed modes. Uses OpenRouter Chat Completions through a shared server-side key; Decider uses the Decisions API." },
+  { title: "Puter / Further", text: "Further calls Claude and Gemini models through Puter, then makes another Puter call to synthesize their candidate answers." },
+  { title: "Google", text: "Gemini-only mode calls the Google Gemini generateContent API directly." },
+  { title: "Ollama Cloud", text: "GLM 5.3 Flash mode calls the Ollama Cloud chat API directly." },
+];
+
+const FURTHER_STEPS = [
+  { title: "Same request goes to both", text: "Claude Fable and Gemini receive the user prompt and recent conversation history concurrently." },
+  { title: "Each drafts independently", text: "Both models return a candidate answer. They are instructed to respond independently." },
+  { title: "Further synthesizes", text: "A third model call receives the original request and both drafts, then produces one cohesive answer." },
+];
+
 const FACTS = [
   { label: "Role", value: "Concept, UX writing, UI design and front-end build" },
   { label: "Where it lives", value: "A floating button on every page of this portfolio" },
@@ -224,6 +252,88 @@ export default function TokiMokiPage() {
                     <p className="text-[16px] leading-[24px] text-[#5d5470]">{st.text}</p>
                   </motion.div>
                 ))}
+              </div>
+            </div>
+
+            {/* Technical overview */}
+            <div className="flex flex-col gap-16 sm:gap-20">
+              <div className="flex flex-col gap-8">
+                <motion.div {...fadeUp} className="flex max-w-[860px] flex-col gap-3">
+                  <p className="text-[12px] font-bold uppercase tracking-[1.65px] text-[#5c32a6] sm:text-[13px]">Technical overview · The technology</p>
+                  <h3 className="text-[28px] font-bold leading-[1.1] tracking-[-1px] text-[#20182d] sm:text-[40px]">What the app is built with</h3>
+                  <p className="text-[17px] leading-[28px] text-[#5d5470]">
+                    Toki Moki is a project-first chat application. The browser interface organizes work
+                    into projects and routes each chat message to a server-side AI service.
+                  </p>
+                </motion.div>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {TECH_STACK.map((t) => (
+                    <motion.div key={t.title} {...fadeUp} className="flex flex-col gap-3 rounded-[22px] bg-white p-6 shadow-[0_14px_30px_-14px_rgba(32,24,45,0.18)] sm:p-8">
+                      <h4 className="text-[22px] font-bold tracking-[-0.5px] text-[#20182d]">{t.title}</h4>
+                      <p className="text-[16px] leading-[26px] text-[#5d5470]">{t.text}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-8">
+                <motion.div {...fadeUp} className="flex max-w-[860px] flex-col gap-3">
+                  <h3 className="text-[28px] font-bold leading-[1.1] tracking-[-1px] text-[#20182d] sm:text-[40px]">How a message reaches an AI</h3>
+                  <p className="text-[17px] leading-[28px] text-[#5d5470]">
+                    In local development, Vite proxies /api requests to the local Node server. On
+                    Vercel, API functions handle the request. The server validates input, selects the
+                    configured provider, and returns a single non-streamed answer.
+                  </p>
+                </motion.div>
+                <motion.ol {...fadeUp} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                  {TECH_PATH.map((st, i) => (
+                    <li key={i} className="relative flex flex-col gap-1 rounded-[18px] bg-[#20182d] px-5 py-5 text-white">
+                      <span className="text-[12px] font-bold tracking-[1.65px] text-[#c084fc]">0{i + 1}</span>
+                      <span className="text-[17px] font-bold tracking-[-0.3px]">{st.title}</span>
+                      <span className="text-[14px] text-[#f0e5ff]">{st.note}</span>
+                    </li>
+                  ))}
+                </motion.ol>
+              </div>
+
+              <div className="flex flex-col gap-8">
+                <motion.div {...fadeUp} className="flex max-w-[860px] flex-col gap-3">
+                  <p className="text-[12px] font-bold uppercase tracking-[1.65px] text-[#5c32a6] sm:text-[13px]">Model connections</p>
+                  <h3 className="text-[28px] font-bold leading-[1.1] tracking-[-1px] text-[#20182d] sm:text-[40px]">One chat UI, multiple AI routes</h3>
+                  <p className="text-[17px] leading-[28px] text-[#5d5470]">
+                    The selected model mode determines the server route. OpenRouter serves several
+                    choices through a shared server-side key; other modes connect to their respective
+                    API services.
+                  </p>
+                </motion.div>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {TECH_ROUTES.map((r) => (
+                    <motion.div key={r.title} {...fadeUp} className="flex flex-col gap-3 rounded-[22px] border border-[#e2dbee] bg-white/60 p-6 sm:p-8">
+                      <h4 className="text-[22px] font-bold tracking-[-0.5px] text-[#20182d]">{r.title}</h4>
+                      <p className="text-[16px] leading-[26px] text-[#5d5470]">{r.text}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-8">
+                <motion.div {...fadeUp} className="flex max-w-[860px] flex-col gap-3">
+                  <p className="text-[12px] font-bold uppercase tracking-[1.65px] text-[#5c32a6] sm:text-[13px]">How Further works</p>
+                  <h3 className="text-[28px] font-bold leading-[1.1] tracking-[-1px] text-[#20182d] sm:text-[40px]">A three-call collaboration</h3>
+                </motion.div>
+                <div className="grid gap-5 sm:grid-cols-3">
+                  {FURTHER_STEPS.map((f, i) => (
+                    <motion.div key={f.title} {...fadeUp} className="flex flex-col gap-3 rounded-[22px] bg-white p-6 shadow-[0_14px_30px_-14px_rgba(32,24,45,0.18)] sm:p-8">
+                      <span className="text-[13px] font-bold tracking-[1.65px] text-[#5c32a6]">0{i + 1}</span>
+                      <h4 className="text-[22px] font-bold tracking-[-0.5px] text-[#20182d]">{f.title}</h4>
+                      <p className="text-[16px] leading-[24px] text-[#5d5470]">{f.text}</p>
+                    </motion.div>
+                  ))}
+                </div>
+                <motion.p {...fadeUp} className="max-w-[860px] text-[16px] leading-[26px] text-[#5d5470]">
+                  Further is the app's coordination and synthesis mode, not a separate foundation model.
+                  It needs a server-side Puter auth token to run.
+                </motion.p>
               </div>
             </div>
 
