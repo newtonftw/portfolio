@@ -26,7 +26,7 @@ const PC_MODELS = [
   { name: "Nemotron 3.5 Lightning", note: "Default chat model" },
   { name: "Further", note: "Claude + Gemini collaboration and synthesis" },
   { name: "Gemini / GLM 5.3 Flash", note: "Direct provider routes" },
-  { name: "Toki Moki Sticky", note: "Liquid LFM3-1.7B, available as a named model" },
+  { name: "Toki Moki Sticky", note: "Powered by Liquid LFM3-1.7B, a 7B-parameter text model post-trained for agents, tool calling, and structured outputs" },
   { name: "More choices", note: "Gemma, Muse Ember, ScaleDown Toolcall Fast, and Decider" },
 ];
 
