@@ -375,7 +375,7 @@ export default function App() {
                     Toki Moki
                   </h3>
                   <p className="font-normal leading-[24px] text-[#5d5470] text-[16px] sm:text-[18px]">
-                    Two AI products in one: the guide on this site that answers questions about my work, and Project Chat, a project-first AI workspace.
+                    Two AI products in one: Project Chat, a project-first AI workspace, and the guide on this site that answers questions about my work.
                   </p>
                 </div>
                 </a>
