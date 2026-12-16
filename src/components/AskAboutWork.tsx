@@ -295,6 +295,10 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
               </button>
             </div>
 
+            <p className="relative z-10 mt-3 rounded-xl border border-amber-300/20 bg-amber-300/[0.08] px-3 py-2 text-[11px] leading-[16px] text-amber-100/85">
+              Due to credit issues, these models may or may not answer: Claude Fable 5.2 + Gemini · Further; GLM 5.3 Flash · Ollama Cloud; Gemini · Google API.
+            </p>
+
             {!answer && (
               <div className="relative z-10 mt-3.5 flex flex-wrap gap-1.5">
                 <p className="basis-full px-1 text-[10px] font-bold uppercase tracking-[1.4px] text-white/55">
