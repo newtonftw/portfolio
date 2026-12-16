@@ -239,6 +239,9 @@ export default function TokiMokiPage() {
                   </li>
                 ))}
               </motion.ul>
+              <motion.p {...fadeUp} className="rounded-[18px] border border-amber-200 bg-amber-50 px-5 py-4 text-[15px] leading-[24px] text-[#6b4d13] lg:col-start-2">
+                Due to credit limitations, responses may be intermittent for Claude Fable 5.2 + Gemini via Further, GLM 5.3 Flash via Ollama Cloud, and Gemini via Google API.
+              </motion.p>
             </div>
 
             {/* How a chat works */}
