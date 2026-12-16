@@ -52,7 +52,7 @@ export default function LocalGrocerPage() {
           <motion.section {...fadeUp} className="max-w-[900px]">
             <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#217a4b] sm:text-[13px]">
               <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#91be44]" />
-              Grocery · 02 / 04
+              Grocery · 02 / 05
             </p>
             <h1 className="mt-3 text-5xl font-bold leading-[1.05] tracking-[-2px] text-[#134030] sm:text-7xl lg:text-[96px] lg:tracking-[-4px]">
               Local Grocer

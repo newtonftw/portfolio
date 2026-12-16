@@ -33,7 +33,7 @@ PROCESS:
 - Prototyping & development: bringing designs to life with interactive motion, custom cursors, and responsive web code.
 
 PROJECTS:
-1. FLEX (01 / 04 — B2B SaaS Dashboard)
+1. FLEX (01 / 05 — B2B SaaS Dashboard)
    - Role: Website development, Product & UI/UX Design.
    - 1. Project Overview & Positioning:
      - Product Name: FLEX (corrected from its earlier working title, Reflex).
@@ -69,16 +69,20 @@ PROJECTS:
      - Overview Highlights: 24 Total Workflows | 12.4K Total Runs | 98.7% Success Rate | $42.60 / $42.80 Total AI Cost; 73.4M total tokens tracked led by GPT-4o (50.2%) and Claude 3.5 Sonnet (21.8%), followed by GPT-4o mini and Llama 3; Recent Executions Log (Customer Support Bot, Lead Outreach Agent, CRM Sync, Invoice Data Parser).
    - 9. Key Takeaway: FLEX bridges no-code accessibility and enterprise-grade AI observability via guided 3-minute setup, no-code workflow creation, and transparent visibility into run health and AI spend.
 
-2. Local Grocer (02 / 04 — Grocery)
+2. Local Grocer (02 / 05 — Grocery)
    - Summary: A grocery delivery shopping app built around browsing and finding everyday staples.
    - Key highlights: Visual case study presented across edge-to-edge slides covering branding, browsing, and shopping flows.
 
-3. First Show (03 / 04 — Entertainment)
+3. First Show (03 / 05 — Entertainment)
    - Summary: A moviegoing app for discovering films, comparing showtimes, and booking tickets.
    - Key highlights: Dark cinema-inspired aesthetic (#191816 with #4ade5a accents) and a custom liquid-glass cursor.
 
-4. HealthEase (04 / 04 — Healthcare)
+4. HealthEase (04 / 05 — Healthcare)
    - Summary: A healthcare product concept focused on accessible, calm patient experiences.
+5. Toki Moki (05 / 05 — AI Assistant)
+   - Summary: The AI companion on this portfolio. A floating orb with blinking eyes and a talking mouth that is on every page and re-colours itself to match each project (Flex grey, Local Grocer green, First Show neon green, HealthEase blue, portfolio purple).
+   - How it works: visitors type a question or tap shuffled suggestion chips. Asking for a project page opens it, and asking to email Indrajeet opens a guided email chat. Other questions go to a Vercel serverless function that asks the Gemini API to answer from written portfolio notes, in short plain text. Unrelated questions get a polite redirect.
+   - Role: concept, UX writing, UI design and front-end build. Built with React, TypeScript, Motion, Vercel serverless functions and the Gemini API.
 `.trim();
 
 type ApiReq = {

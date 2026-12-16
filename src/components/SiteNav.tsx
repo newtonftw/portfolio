@@ -10,7 +10,7 @@ import {
 
 const imgImage1 = "/assets/64e17918d0e4fd6c.png";
 
-type NavKey = "home" | "flex" | "local-grocer" | "first-show" | "healthease";
+type NavKey = "home" | "flex" | "local-grocer" | "first-show" | "healthease" | "toki-moki";
 
 type NavItem = {
   key: NavKey;
@@ -29,6 +29,7 @@ const NAV_ITEMS: ReadonlyArray<NavItem> = [
 
 const MORE_PROJECTS: ReadonlyArray<NavItem> = [
   { key: "healthease", label: "HealthEase", hash: "#healthease", href: "/healthease/", nodeId: "7:100" },
+  { key: "toki-moki", label: "Toki Moki", hash: "#toki-moki", href: "/tokimoki/", nodeId: "7:102" },
 ];
 
 const BRAND_THEMES = {

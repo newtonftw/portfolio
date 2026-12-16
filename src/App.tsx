@@ -186,7 +186,7 @@ export default function App() {
                 </h2>
               </div>
               <p className="font-medium leading-[25px] text-[#534b60] text-[18px]">
-                Four case studies
+                Five case studies
               </p>
             </motion.div>
 
@@ -229,7 +229,7 @@ export default function App() {
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
                   <div className="flex font-bold items-center justify-between text-[#145aaf] text-[13px] tracking-[1.65px]">
                     <span className="uppercase">SaaS Dashboard</span>
-                    <span>01 / 04</span>
+                    <span>01 / 05</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#282828] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     <a href="/flex/" className="hover:text-[#145aaf] transition-colors">
@@ -261,7 +261,7 @@ export default function App() {
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
                   <div className="flex font-bold items-center justify-between text-[#217a4b] text-[13px] tracking-[1.65px]">
                     <span>GROCERY</span>
-                    <span>02 / 04</span>
+                    <span>02 / 05</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#134030] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     <a href="/localgrocer/" className="hover:text-[#217a4b] transition-colors">
@@ -308,7 +308,7 @@ export default function App() {
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
                   <div className="flex font-bold items-center justify-between text-[#4ade5a] text-[13px] tracking-[1.65px]">
                     <span>ENTERTAINMENT</span>
-                    <span>03 / 04</span>
+                    <span>03 / 05</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-white text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     First Show
@@ -339,13 +339,43 @@ export default function App() {
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
                   <div className="flex font-bold items-center justify-between text-[#3f6ac2] text-[13px] tracking-[1.65px]">
                     <span>HEALTHCARE</span>
-                    <span>04 / 04</span>
+                    <span>04 / 05</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#1c2745] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     HealthEase
                   </h3>
                   <p className="font-normal leading-[24px] text-[#5b6785] text-[16px] sm:text-[18px]">
                     A healthcare app focused on finding care and managing appointments.
+                  </p>
+                </div>
+                </a>
+                </article>
+              </div>
+
+              {/* Toki Moki */}
+              <div className="relative rounded-[22px] overflow-hidden md:col-span-2 shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
+                <article
+                  id="toki-moki"
+                  className="relative z-10 h-full bg-[#f3eefc] flex flex-col overflow-hidden rounded-[22px]"
+                >
+                <a href="/tokimoki/" className="flex flex-col h-full lg:flex-row">
+                <div className="relative h-[240px] sm:h-[316px] w-full lg:w-1/2 shrink-0 overflow-hidden bg-[linear-gradient(145deg,#20182d_0%,#5c32a6_100%)] flex items-center justify-center">
+                  <div aria-hidden="true" className="relative flex h-[120px] w-[120px] items-center justify-center rounded-full bg-[#7c3aed] shadow-[0_0_60px_rgba(192,132,252,0.55)]">
+                    <span className="mr-[14px] h-[26px] w-[14px] rounded-full bg-white" />
+                    <span className="h-[26px] w-[14px] rounded-full bg-white" />
+                    <span className="absolute bottom-[30px] h-[6px] w-[26px] rounded-full bg-white" />
+                  </div>
+                </div>
+                <div className="flex flex-col justify-center gap-[6px] px-[25px] py-[22px] lg:flex-1 lg:px-[40px]">
+                  <div className="flex font-bold items-center justify-between text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                    <span>AI ASSISTANT</span>
+                    <span>05 / 05</span>
+                  </div>
+                  <h3 className="font-bold leading-[40px] text-[#20182d] text-[28px] sm:text-[34px] tracking-[-1.25px]">
+                    Toki Moki
+                  </h3>
+                  <p className="font-normal leading-[24px] text-[#5d5470] text-[16px] sm:text-[18px]">
+                    A small AI guide that answers questions about my work and opens the right case study.
                   </p>
                 </div>
                 </a>

@@ -14,6 +14,7 @@ export default defineConfig({
         localgrocer: resolve(__dirname, 'localgrocer/index.html'),
         firstshow: resolve(__dirname, 'firstshow/index.html'),
         healthease: resolve(__dirname, 'healthease/index.html'),
+        tokimoki: resolve(__dirname, 'tokimoki/index.html'),
       },
     },
   },

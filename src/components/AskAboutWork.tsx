@@ -55,6 +55,7 @@ const PROJECT_PAGES = [
   { name: "Local Grocer", path: "/localgrocer/", match: /\blocal\s*grocer\b/i },
   { name: "First Show", path: "/firstshow/", match: /\bfirst\s*show\b/i },
   { name: "HealthEase", path: "/healthease/", match: /\bhealth\s*ease\b/i },
+  { name: "Toki Moki", path: "/tokimoki/", match: /\btoki\s*moki\b/i },
 ] as const;
 
 const PROMPT_SUGGESTIONS = [
@@ -63,6 +64,7 @@ const PROMPT_SUGGESTIONS = [
   "How was this portfolio built?",
   "Tell me about the First Show app",
   "What makes HealthEase accessible?",
+  "How does Toki Moki work?",
   "What are Indrajeet's core design skills?",
   "How did Format influence the design work?",
   "Open the Flex project page",
