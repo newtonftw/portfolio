@@ -367,6 +367,21 @@ export default function AskAboutWork({ theme = "portfolio" }: { theme?: OrbTheme
           className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,transparent_15%,rgba(3,4,12,0.85)_75%,#020208_100%)]"
         />
 
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-1 rounded-full opacity-55 mix-blend-screen blur-[5px]"
+          style={{ background: palette.swirlA }}
+          animate={{ rotate: 360 }}
+          transition={{ duration: 14, ease: "linear", repeat: Infinity }}
+        />
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-2.5 rounded-full opacity-40 mix-blend-screen blur-[4px]"
+          style={{ background: palette.swirlB }}
+          animate={{ rotate: -360 }}
+          transition={{ duration: 9, ease: "linear", repeat: Infinity }}
+        />
+
         {/* 3D glass sphere Fresnel rim & deep inner shadow */}
         <div
           aria-hidden="true"
