@@ -178,7 +178,7 @@ export default function App() {
               transition={{ duration: 0.55, ease: SECTION_EASE }}
             >
               <div className="flex flex-col font-bold gap-[8px]" data-node-id="14:8">
-                <p className="leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                <p className="leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
                   01 / PORTFOLIO
                 </p>
                 <h2 className="leading-[1.1] lg:leading-[70px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
@@ -367,7 +367,7 @@ export default function App() {
                   </div>
                 </div>
                 <div className="flex flex-col justify-center gap-[6px] px-[25px] py-[22px] lg:flex-1 lg:px-[40px]">
-                  <div className="flex font-bold items-center justify-between text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                  <div className="flex font-bold items-center justify-between text-[#c084fc] text-[13px] tracking-[1.65px]">
                     <span>AI</span>
                     <span>05 / 05</span>
                   </div>
@@ -397,7 +397,7 @@ export default function App() {
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.55, ease: SECTION_EASE }}
             >
-              <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
+              <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
                 02 / PROCESS
               </p>
               <h2 className="font-bold leading-[1.15] lg:leading-[77px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
@@ -419,7 +419,7 @@ export default function App() {
               }}
             >
               <div className="bg-[#f0ebf8] border border-[#e2dbee] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
-                <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
                   01 / STEP
                 </p>
                 <h3 className="font-bold leading-[37px] text-[#f5f3ff] text-[28px] sm:text-[31px] tracking-[-0.9px]">
@@ -431,7 +431,7 @@ export default function App() {
               </div>
 
               <div className="bg-[#f0ebf8] border border-[#e2dbee] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
-                <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
                   02 / STEP
                 </p>
                 <h3 className="font-bold leading-[37px] text-[#f5f3ff] text-[28px] sm:text-[31px] tracking-[-0.9px]">
@@ -443,7 +443,7 @@ export default function App() {
               </div>
 
               <div className="bg-[#f0ebf8] border border-[#e2dbee] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
-                <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
+                <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
                   03 / STEP
                 </p>
                 <h3 className="font-bold leading-[37px] text-[#f5f3ff] text-[28px] sm:text-[31px] tracking-[-0.9px]">

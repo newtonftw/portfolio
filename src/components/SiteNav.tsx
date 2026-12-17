@@ -182,10 +182,10 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
       isSelected
         ? brand
           ? brand.drawerSelected
-          : "bg-[#eee7fb] font-bold text-[#5c32a6]"
+          : "bg-[#241c38] font-bold text-[#c084fc]"
         : brand
           ? brand.idle
-          : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+          : "font-medium text-[#b8b0cc] hover:bg-[#241c38]/60 hover:text-[#f5f3ff]"
     }`;
 
   return (
@@ -239,7 +239,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
               />
             </div>
             <p
-              className="font-bold leading-[22px] sm:leading-[24px] text-[#20182d] text-[15px] sm:text-[17px] tracking-[-0.35px] whitespace-nowrap"
+              className="font-bold leading-[22px] sm:leading-[24px] text-[#f5f3ff] text-[15px] sm:text-[17px] tracking-[-0.35px] whitespace-nowrap"
               data-node-id="16:2"
             >
               Indrajeet Kumar
@@ -270,10 +270,10 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   isSelected
                     ? brand
                       ? brand.selected
-                      : "font-bold text-[#5c32a6]"
+                      : "font-bold text-[#c084fc]"
                     : brand
                       ? brand.idle
-                      : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+                      : "font-medium text-[#b8b0cc] hover:bg-[#241c38]/60 hover:text-[#f5f3ff]"
                 }`}
                 data-node-id={item.nodeId}
               >
@@ -281,7 +281,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   <motion.span
                     layoutId="nav-pill"
                     aria-hidden="true"
-                    className={`absolute inset-0 rounded-[100px] ${brand ? brand.pill : "bg-[#eee7fb]"}`}
+                    className={`absolute inset-0 rounded-[100px] ${brand ? brand.pill : "bg-[#241c38]"}`}
                     transition={{ type: "spring", stiffness: 500, damping: 38 }}
                   />
                 )}
@@ -298,17 +298,17 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                 MORE_PROJECTS.some((item) => item.key === selected)
                   ? brand
                     ? brand.selected
-                    : "font-bold text-[#5c32a6]"
+                    : "font-bold text-[#c084fc]"
                   : brand
                     ? brand.idle
-                    : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+                    : "font-medium text-[#b8b0cc] hover:bg-[#241c38]/60 hover:text-[#f5f3ff]"
               }`}
             >
               {MORE_PROJECTS.some((item) => item.key === selected) && (
                 <motion.span
                   layoutId="nav-pill"
                   aria-hidden="true"
-                  className={`absolute inset-0 rounded-[100px] ${brand ? brand.pill : "bg-[#eee7fb]"}`}
+                  className={`absolute inset-0 rounded-[100px] ${brand ? brand.pill : "bg-[#241c38]"}`}
                   transition={{ type: "spring", stiffness: 500, damping: 38 }}
                 />
               )}
@@ -332,7 +332,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   role="group"
                   aria-label="More projects"
                   className={`absolute right-0 top-[calc(100%+10px)] z-40 min-w-[190px] rounded-2xl border p-2 shadow-xl ${
-                    brand ? brand.drawer : "border-[#e2dbee] bg-white"
+                    brand ? brand.drawer : "border-[#2a223d] bg-[#161224]"
                   }`}
                 >
                   {MORE_PROJECTS.map((item) => {
@@ -437,7 +437,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             className={`flex md:hidden size-[38px] items-center justify-center rounded-[100px] border transition-colors ${
               brand
                 ? brand.menuBtn
-                : "border-[#e2dbee] bg-white text-[#20182d] hover:bg-[#eee7fb]"
+                : "border-[#2a223d] bg-[#161224] text-[#f5f3ff] hover:bg-[#241c38]"
             }`}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -471,7 +471,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             transition={{ duration: 0.2 }}
             aria-label="Mobile navigation"
             className={`overflow-hidden border-t md:hidden ${
-              `site-nav-bg ${brand ? brand.drawer : "border-[#e2dbee] bg-white"}`
+              `site-nav-bg ${brand ? brand.drawer : "border-[#2a223d] bg-[#161224]"}`
             }`}
           >
             <div className="flex flex-wrap gap-2 px-4 py-3">
@@ -512,10 +512,10 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   MORE_PROJECTS.some((item) => item.key === selected)
                     ? brand
                       ? brand.drawerSelected
-                      : "bg-[#eee7fb] font-bold text-[#5c32a6]"
+                      : "bg-[#241c38] font-bold text-[#c084fc]"
                     : brand
                       ? brand.idle
-                      : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+                      : "font-medium text-[#b8b0cc] hover:bg-[#241c38]/60 hover:text-[#f5f3ff]"
                 }`}
               >
                 More
@@ -555,10 +555,10 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                             isSelected
                               ? brand
                                 ? brand.drawerSelected
-                                : "bg-[#eee7fb] font-bold text-[#5c32a6]"
+                                : "bg-[#241c38] font-bold text-[#c084fc]"
                               : brand
                                 ? brand.idle
-                                : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+                                : "font-medium text-[#b8b0cc] hover:bg-[#241c38]/60 hover:text-[#f5f3ff]"
                           }`}
                         >
                           {item.label}

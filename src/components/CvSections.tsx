@@ -59,7 +59,7 @@ const OTHER_INTERESTS = [
 function Heading({ label, title }: { label: string; title: string }) {
   return (
     <motion.div className="flex flex-col gap-[10px]" {...reveal}>
-      <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
+      <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
         {label}
       </p>
       <h2 className="font-bold leading-[1.15] lg:leading-[77px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
@@ -101,7 +101,7 @@ export function ExperienceSection() {
             <div className="flex flex-col gap-3">
               <h3 className="font-bold text-[#f5f3ff] text-[24px] sm:text-[28px] leading-[1.2] tracking-[-0.9px]">
                 {job.role}
-                <span className="text-[#5c32a6]"> · {job.company}</span>
+                <span className="text-[#c084fc]"> · {job.company}</span>
               </h3>
               <ul className="flex flex-col gap-2 text-[#b8b0cc] text-[16px] sm:text-[18px] leading-[26px]">
                 {job.points.map((p) => (
@@ -142,7 +142,7 @@ export function EducationSection() {
               </h3>
               <p className="text-[#b8b0cc] text-[16px] sm:text-[18px] leading-[26px]">{ed.place}</p>
               {"note" in ed && ed.note && (
-                <p className="font-medium text-[#5c32a6] text-[15px] leading-[22px]">{ed.note}</p>
+                <p className="font-medium text-[#c084fc] text-[15px] leading-[22px]">{ed.note}</p>
               )}
             </div>
           </motion.article>
@@ -150,7 +150,7 @@ export function EducationSection() {
       </div>
 
       <motion.div {...reveal} className="flex flex-col gap-5">
-        <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
+        <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
           CERTIFICATIONS
         </p>
         <ul className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
@@ -166,7 +166,7 @@ export function EducationSection() {
       </motion.div>
 
       <motion.div {...reveal} className="flex flex-col gap-5">
-        <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
+        <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
           OTHER INTERESTS
         </p>
         <ul className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
