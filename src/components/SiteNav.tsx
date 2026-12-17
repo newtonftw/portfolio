@@ -193,7 +193,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
     <header
       ref={headerRef}
       className={`sticky top-0 z-30 w-full backdrop-blur-sm border-b ${
-        brand ? `site-nav-bg ${brand.header}` : "site-nav-bg bg-white/95 border-[#e2dbee]"
+        brand ? `site-nav-bg ${brand.header}` : "site-nav-bg bg-[#0b0912]/90 border-[#2a223d]"
       }`}
       data-node-id="2:19"
       data-name="Navigation"
@@ -494,10 +494,10 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                       isSelected
                         ? brand
                           ? brand.drawerSelected
-                          : "bg-[#eee7fb] font-bold text-[#5c32a6]"
+                          : "bg-[#241c38] font-bold text-[#c084fc]"
                         : brand
                           ? brand.idle
-                          : "font-medium text-[#534b60] hover:bg-[#eee7fb]/60 hover:text-[#20182d]"
+                          : "font-medium text-[#b8b0cc] hover:bg-[#1e1830] hover:text-white"
                     }`}
                   >
                     {item.label}

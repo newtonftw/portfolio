@@ -62,7 +62,7 @@ function Heading({ label, title }: { label: string; title: string }) {
       <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
         {label}
       </p>
-      <h2 className="font-bold leading-[1.15] lg:leading-[77px] text-[#20182d] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
+      <h2 className="font-bold leading-[1.15] lg:leading-[77px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
         {title}
       </h2>
     </motion.div>
@@ -92,18 +92,18 @@ export function ExperienceSection() {
             key={job.company}
             {...reveal}
             className={`grid grid-cols-1 gap-3 py-8 md:grid-cols-[260px_1fr] md:gap-10 lg:py-10 ${
-              i > 0 ? "border-t border-[#e2dbee]" : ""
+              i > 0 ? "border-t border-[#2a223d]" : ""
             }`}
           >
-            <p className="font-medium text-[#534b60] text-[16px] leading-[24px] md:pt-1">
+            <p className="font-medium text-[#b8b0cc] text-[16px] leading-[24px] md:pt-1">
               {job.dates}
             </p>
             <div className="flex flex-col gap-3">
-              <h3 className="font-bold text-[#20182d] text-[24px] sm:text-[28px] leading-[1.2] tracking-[-0.9px]">
+              <h3 className="font-bold text-[#f5f3ff] text-[24px] sm:text-[28px] leading-[1.2] tracking-[-0.9px]">
                 {job.role}
                 <span className="text-[#5c32a6]"> · {job.company}</span>
               </h3>
-              <ul className="flex flex-col gap-2 text-[#534b60] text-[16px] sm:text-[18px] leading-[26px]">
+              <ul className="flex flex-col gap-2 text-[#b8b0cc] text-[16px] sm:text-[18px] leading-[26px]">
                 {job.points.map((p) => (
                   <li key={p} className="flex gap-3">
                     <span aria-hidden="true" className="mt-[11px] size-[6px] shrink-0 rounded-full bg-[#5c32a6]" />
@@ -130,17 +130,17 @@ export function EducationSection() {
             key={ed.title}
             {...reveal}
             className={`grid grid-cols-1 gap-3 py-8 md:grid-cols-[260px_1fr] md:gap-10 lg:py-10 ${
-              i > 0 ? "border-t border-[#e2dbee]" : ""
+              i > 0 ? "border-t border-[#2a223d]" : ""
             }`}
           >
-            <p className="font-medium text-[#534b60] text-[16px] leading-[24px] md:pt-1">
+            <p className="font-medium text-[#b8b0cc] text-[16px] leading-[24px] md:pt-1">
               {ed.dates}
             </p>
             <div className="flex flex-col gap-1">
-              <h3 className="font-bold text-[#20182d] text-[22px] sm:text-[26px] leading-[1.25] tracking-[-0.8px]">
+              <h3 className="font-bold text-[#f5f3ff] text-[22px] sm:text-[26px] leading-[1.25] tracking-[-0.8px]">
                 {ed.title}
               </h3>
-              <p className="text-[#534b60] text-[16px] sm:text-[18px] leading-[26px]">{ed.place}</p>
+              <p className="text-[#b8b0cc] text-[16px] sm:text-[18px] leading-[26px]">{ed.place}</p>
               {"note" in ed && ed.note && (
                 <p className="font-medium text-[#5c32a6] text-[15px] leading-[22px]">{ed.note}</p>
               )}
@@ -156,10 +156,10 @@ export function EducationSection() {
         <ul className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
           {CERTIFICATIONS.map((c) => (
             <li key={c.title} className="flex flex-col gap-0.5">
-              <span className="font-bold text-[#20182d] text-[18px] leading-[26px] tracking-[-0.3px]">
+              <span className="font-bold text-[#f5f3ff] text-[18px] leading-[26px] tracking-[-0.3px]">
                 {c.title}
               </span>
-              <span className="text-[#534b60] text-[16px] leading-[24px]">{c.issuer}</span>
+              <span className="text-[#b8b0cc] text-[16px] leading-[24px]">{c.issuer}</span>
             </li>
           ))}
         </ul>
@@ -172,10 +172,10 @@ export function EducationSection() {
         <ul className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
           {OTHER_INTERESTS.map((interest) => (
             <li key={interest.title} className="flex flex-col gap-0.5">
-              <span className="font-bold text-[#20182d] text-[18px] leading-[26px] tracking-[-0.3px]">
+              <span className="font-bold text-[#f5f3ff] text-[18px] leading-[26px] tracking-[-0.3px]">
                 {interest.title}
               </span>
-              <span className="text-[#534b60] text-[16px] leading-[24px]">{interest.detail}</span>
+              <span className="text-[#b8b0cc] text-[16px] leading-[24px]">{interest.detail}</span>
             </li>
           ))}
         </ul>

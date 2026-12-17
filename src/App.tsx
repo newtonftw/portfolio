@@ -22,7 +22,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className="flex-cursor bg-[#f9f8fc] relative min-h-screen w-full overflow-x-hidden"
+        className="flex-cursor bg-[#0b0912] text-[#f5f3ff] relative min-h-screen w-full overflow-x-hidden"
         data-node-id="2:2"
         data-name="home"
       >
@@ -111,7 +111,7 @@ export default function App() {
                 </motion.div>
 
                 <motion.p
-                  className="font-medium leading-[1.38] lg:leading-[33px] text-[#20182d] text-lg sm:text-[24px] tracking-[-0.42px] drop-shadow-[0_0_16px_rgba(139,92,246,0.24)]"
+                  className="font-medium leading-[1.38] lg:leading-[33px] text-[#f5f3ff] text-lg sm:text-[24px] tracking-[-0.42px] drop-shadow-[0_0_16px_rgba(139,92,246,0.24)]"
                   data-node-id="11:439"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -121,7 +121,7 @@ export default function App() {
                 </motion.p>
 
                 <motion.p
-                  className="font-normal leading-[1.55] lg:leading-[29px] text-[#534b60] text-base sm:text-[19px] drop-shadow-[0_0_14px_rgba(139,92,246,0.18)]"
+                  className="font-normal leading-[1.55] lg:leading-[29px] text-[#b8b0cc] text-base sm:text-[19px] drop-shadow-[0_0_14px_rgba(139,92,246,0.18)]"
                   data-node-id="11:195"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -166,7 +166,7 @@ export default function App() {
 
           {/* Selected Work */}
           <section className="flex flex-col gap-8 lg:gap-[56px]" data-node-id="14:2" data-name="Selected work">
-            <div className="bg-[#e2dbee] h-px w-full" data-node-id="14:6" />
+            <div className="bg-[#2a223d] h-px w-full" data-node-id="14:6" />
 
             <motion.div
               className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
@@ -181,11 +181,11 @@ export default function App() {
                 <p className="leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
                   01 / PORTFOLIO
                 </p>
-                <h2 className="leading-[1.1] lg:leading-[70px] text-[#20182d] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
+                <h2 className="leading-[1.1] lg:leading-[70px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
                   Selected work
                 </h2>
               </div>
-              <p className="font-medium leading-[25px] text-[#534b60] text-[18px]">
+              <p className="font-medium leading-[25px] text-[#b8b0cc] text-[18px]">
                 Five case studies
               </p>
             </motion.div>
@@ -371,7 +371,7 @@ export default function App() {
                     <span>AI</span>
                     <span>05 / 05</span>
                   </div>
-                  <h3 className="font-bold leading-[40px] text-[#20182d] text-[28px] sm:text-[34px] tracking-[-1.25px]">
+                  <h3 className="font-bold leading-[40px] text-[#f5f3ff] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     Toki Moki
                   </h3>
                   <p className="font-normal leading-[24px] text-[#5d5470] text-[16px] sm:text-[18px]">
@@ -386,7 +386,7 @@ export default function App() {
 
           {/* Design Approach */}
           <section className="flex flex-col gap-8 lg:gap-[56px]" data-node-id="14:3" data-name="Design approach">
-            <div className="bg-[#e2dbee] h-px w-full" data-node-id="14:50" />
+            <div className="bg-[#2a223d] h-px w-full" data-node-id="14:50" />
 
             <motion.div
               className="flex flex-col gap-[10px]"
@@ -400,7 +400,7 @@ export default function App() {
               <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
                 02 / PROCESS
               </p>
-              <h2 className="font-bold leading-[1.15] lg:leading-[77px] text-[#20182d] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
+              <h2 className="font-bold leading-[1.15] lg:leading-[77px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
                 How I design
               </h2>
             </motion.div>
@@ -422,10 +422,10 @@ export default function App() {
                 <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
                   01 / STEP
                 </p>
-                <h3 className="font-bold leading-[37px] text-[#20182d] text-[28px] sm:text-[31px] tracking-[-0.9px]">
+                <h3 className="font-bold leading-[37px] text-[#f5f3ff] text-[28px] sm:text-[31px] tracking-[-0.9px]">
                   Understand
                 </h3>
-                <p className="font-normal leading-[25px] text-[#534b60] text-[16px] sm:text-[18px]">
+                <p className="font-normal leading-[25px] text-[#b8b0cc] text-[16px] sm:text-[18px]">
                   Start with the people, the problem, and what makes the task harder than it needs to be.
                 </p>
               </div>
@@ -434,10 +434,10 @@ export default function App() {
                 <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
                   02 / STEP
                 </p>
-                <h3 className="font-bold leading-[37px] text-[#20182d] text-[28px] sm:text-[31px] tracking-[-0.9px]">
+                <h3 className="font-bold leading-[37px] text-[#f5f3ff] text-[28px] sm:text-[31px] tracking-[-0.9px]">
                   Explore
                 </h3>
-                <p className="font-normal leading-[25px] text-[#534b60] text-[16px] sm:text-[18px]">
+                <p className="font-normal leading-[25px] text-[#b8b0cc] text-[16px] sm:text-[18px]">
                   Sketch and prototype different flows before committing to a visual direction.
                 </p>
               </div>
@@ -446,10 +446,10 @@ export default function App() {
                 <p className="font-bold leading-[18px] text-[#5c32a6] text-[13px] tracking-[1.65px]">
                   03 / STEP
                 </p>
-                <h3 className="font-bold leading-[37px] text-[#20182d] text-[28px] sm:text-[31px] tracking-[-0.9px]">
+                <h3 className="font-bold leading-[37px] text-[#f5f3ff] text-[28px] sm:text-[31px] tracking-[-0.9px]">
                   Refine
                 </h3>
-                <p className="font-normal leading-[25px] text-[#534b60] text-[16px] sm:text-[18px]">
+                <p className="font-normal leading-[25px] text-[#b8b0cc] text-[16px] sm:text-[18px]">
                   Use feedback to simplify interaction, clarify hierarchy, and polish the details.
                 </p>
               </div>
@@ -465,12 +465,12 @@ export default function App() {
 
           {/* Footer */}
           <footer className="flex flex-col gap-[16px] pb-6" data-node-id="14:5">
-            <div className="bg-[#e2dbee] h-px w-full" />
+            <div className="bg-[#2a223d] h-px w-full" />
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-              <p className="font-bold leading-[24px] text-[#20182d] text-[17px]">
+              <p className="font-bold leading-[24px] text-[#f5f3ff] text-[17px]">
                 Indrajeet Kumar
               </p>
-              <p className="font-medium leading-[23px] text-[#534b60] text-[16px]">
+              <p className="font-medium leading-[23px] text-[#b8b0cc] text-[16px]">
                 UI/UX Design Portfolio
               </p>
             </div>

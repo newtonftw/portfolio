@@ -21,16 +21,16 @@ type Palette = {
 const clamp = (n: number) => Math.min(n, 100);
 
 export const PALETTES = {
-  // Home page: violet / lavender, rose, peach and teal (the portfolio palette).
+  // Home page: deep obsidian with violet, rose, peach and teal ambient glows.
   portfolio: {
     hue: [262, 235, 305],
-    navBase: "rgb(249 248 252 / 0.9)",
-    navBorder: (h) => `hsla(${h}, 45%, 82%, 0.7)`,
+    navBase: "rgb(11 9 18 / 0.88)",
+    navBorder: (h) => `hsla(${h}, 35%, 28%, 0.7)`,
     layers: (p) => [
-      `radial-gradient(680px circle at ${p.x}% ${p.y}%, hsla(${p.h}, 78%, 76%, 0.42), hsla(${p.h}, 70%, 88%, 0.16) 45%, transparent 75%)`,
-      `radial-gradient(560px circle at ${clamp(p.x2 + 18)}% ${clamp(p.y2 + 14)}%, hsla(335, 85%, 82%, 0.34), hsla(335, 80%, 90%, 0.12) 50%, transparent 75%)`,
-      `radial-gradient(520px circle at ${100 - p.x3}% ${clamp(p.y3 + 22)}%, hsla(28, 95%, 80%, 0.30), hsla(28, 90%, 90%, 0.10) 50%, transparent 75%)`,
-      `radial-gradient(600px circle at ${100 - p.x2}% ${100 - p.y3}%, hsla(172, 65%, 74%, 0.24), hsla(172, 60%, 88%, 0.08) 50%, transparent 75%)`,
+      `radial-gradient(680px circle at ${p.x}% ${p.y}%, hsla(${p.h}, 78%, 56%, 0.24), hsla(${p.h}, 70%, 40%, 0.08) 45%, transparent 75%)`,
+      `radial-gradient(560px circle at ${clamp(p.x2 + 18)}% ${clamp(p.y2 + 14)}%, hsla(335, 85%, 60%, 0.18), hsla(335, 80%, 45%, 0.06) 50%, transparent 75%)`,
+      `radial-gradient(520px circle at ${100 - p.x3}% ${clamp(p.y3 + 22)}%, hsla(28, 95%, 60%, 0.14), hsla(28, 90%, 45%, 0.05) 50%, transparent 75%)`,
+      `radial-gradient(600px circle at ${100 - p.x2}% ${100 - p.y3}%, hsla(172, 65%, 52%, 0.14), hsla(172, 60%, 40%, 0.05) 50%, transparent 75%)`,
     ],
   },
   // Flex page: the product's blues with cool slate and cyan accents.
