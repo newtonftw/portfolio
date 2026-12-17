@@ -76,7 +76,7 @@ export default function App() {
         <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-12 sm:py-20 lg:py-[96px] flex flex-col gap-24 sm:gap-32 lg:gap-[160px]">
           {/* Introduction Hero */}
           <section
-            className="relative bg-[#eee7fb] rounded-[22px] sm:rounded-[30px] p-5 sm:p-10 lg:p-[48px]"
+            className="relative bg-[#161224] border border-[#2a223d] rounded-[22px] sm:rounded-[30px] p-5 sm:p-10 lg:p-[48px]"
             data-node-id="11:200"
             data-name="Introduction"
           >
@@ -356,7 +356,7 @@ export default function App() {
               <div className="relative rounded-[22px] overflow-hidden md:col-span-2 shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
                 <article
                   id="toki-moki"
-                  className="relative z-10 h-full bg-[#f3eefc] flex flex-col overflow-hidden rounded-[22px]"
+                  className="relative z-10 h-full bg-[#161224] flex flex-col overflow-hidden rounded-[22px]"
                 >
                 <a href="/tokimoki/" className="flex flex-col h-full lg:h-[480px] lg:flex-row">
                 <div className="relative h-[240px] sm:h-[316px] w-full lg:h-full lg:w-1/2 shrink-0 overflow-hidden bg-[linear-gradient(145deg,#20182d_0%,#5c32a6_100%)] flex items-center justify-center">
@@ -418,7 +418,7 @@ export default function App() {
                 y: { duration: 0.6, ease: "easeOut" },
               }}
             >
-              <div className="bg-[#f0ebf8] border border-[#e2dbee] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
+              <div className="bg-[#161224] border border-[#2a223d] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
                 <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
                   01 / STEP
                 </p>
@@ -430,7 +430,7 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="bg-[#f0ebf8] border border-[#e2dbee] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
+              <div className="bg-[#161224] border border-[#2a223d] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
                 <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
                   02 / STEP
                 </p>
@@ -442,7 +442,7 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="bg-[#f0ebf8] border border-[#e2dbee] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
+              <div className="bg-[#161224] border border-[#2a223d] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
                 <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
                   03 / STEP
                 </p>
