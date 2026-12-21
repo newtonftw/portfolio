@@ -10,7 +10,7 @@ import {
 
 const imgImage1 = "/assets/64e17918d0e4fd6c.png";
 
-type NavKey = "home" | "flex" | "local-grocer" | "first-show" | "healthease" | "toki-moki";
+type NavKey = "home" | "flex" | "local-grocer" | "first-show" | "healthease" | "toki-moki" | "format";
 
 type NavItem = {
   key: NavKey;
@@ -30,6 +30,7 @@ const NAV_ITEMS: ReadonlyArray<NavItem> = [
 const MORE_PROJECTS: ReadonlyArray<NavItem> = [
   { key: "healthease", label: "HealthEase", hash: "#healthease", href: "/healthease/", nodeId: "7:100" },
   { key: "toki-moki", label: "Toki Moki", hash: "#toki-moki", href: "/tokimoki/", nodeId: "7:102" },
+  { key: "format", label: "Format", href: "/format/", nodeId: "7:104" },
 ];
 
 const BRAND_THEMES = {
@@ -95,6 +96,23 @@ const BRAND_THEMES = {
       h: 48,
     },
   },
+  format: {
+    header: "bg-[#0a0a0b]/90 border-white/10",
+    selected: "font-bold text-[#0a0a0b]",
+    idle: "font-medium text-[#a1a1aa] hover:bg-white/10 hover:text-white",
+    pill: "bg-white",
+    contact: "bg-white !text-[#0a0a0b]",
+    menuBtn: "border-white/15 bg-[#121215] text-white hover:bg-white/10",
+    drawer: "border-white/10 bg-[#0a0a0b]",
+    drawerSelected: "bg-white font-bold text-[#0a0a0b]",
+    logo: {
+      href: "/format/",
+      src: "/assets/format-logo.png",
+      alt: "Format",
+      w: 85,
+      h: 12,
+    },
+  },
 } as const;
 
 type Props = {
@@ -102,8 +120,8 @@ type Props = {
   active?: NavKey;
   /** "" when rendered on the home page (in-page anchors); "/" on other pages. */
   base?: "" | "/";
-  /** "flex" / "localgrocer" / "firstshow" / "healthease" restyle the bar in that project's palette and swap in its logo. */
-  theme?: "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease";
+  /** "flex" / "localgrocer" / "firstshow" / "healthease" / "format" restyle the bar in that project's palette and swap in its logo. */
+  theme?: "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease" | "format";
 };
 
 function keyFromHash(hash: string, fallback: NavKey): NavKey {

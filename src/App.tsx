@@ -1,6 +1,7 @@
 import { motion, MotionConfig } from "motion/react";
 import FigmaOrbit from "./components/FigmaOrbit";
 import ContactSection from "./components/ContactSection";
+import DesignProcess from "./components/DesignProcess";
 import HeroPlayground from "./components/HeroPlayground";
 import SiteFooter from "./components/SiteFooter";
 import { EducationSection, ExperienceSection } from "./components/CvSections";
@@ -235,7 +236,7 @@ export default function App() {
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
                   <div className="flex font-bold items-center justify-between text-[#145aaf] text-[13px] tracking-[1.65px]">
                     <span className="uppercase">SaaS Dashboard</span>
-                    <span>01 / 05</span>
+                    <span>01 / 06</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#282828] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     <a href="/flex/" className="hover:text-[#145aaf] transition-colors">
@@ -267,7 +268,7 @@ export default function App() {
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
                   <div className="flex font-bold items-center justify-between text-[#217a4b] text-[13px] tracking-[1.65px]">
                     <span>GROCERY</span>
-                    <span>02 / 05</span>
+                    <span>02 / 06</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#134030] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     <a href="/localgrocer/" className="hover:text-[#217a4b] transition-colors">
@@ -314,7 +315,7 @@ export default function App() {
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
                   <div className="flex font-bold items-center justify-between text-[#4ade5a] text-[13px] tracking-[1.65px]">
                     <span>ENTERTAINMENT</span>
-                    <span>03 / 05</span>
+                    <span>03 / 06</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-white text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     First Show
@@ -345,7 +346,7 @@ export default function App() {
                 <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
                   <div className="flex font-bold items-center justify-between text-[#3f6ac2] text-[13px] tracking-[1.65px]">
                     <span>HEALTHCARE</span>
-                    <span>04 / 05</span>
+                    <span>04 / 06</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#1c2745] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     HealthEase
@@ -359,29 +360,79 @@ export default function App() {
               </div>
 
               {/* Toki Moki */}
-              <div className="relative rounded-[22px] overflow-hidden md:col-span-2 shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
+              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(32,24,45,0.22)]">
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-[60%] rounded-full"
+                  style={{
+                    background:
+                      "conic-gradient(from 45deg, #c084fc, #7c3aed, #e879f9, #818cf8, #c084fc)",
+                  }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 5, ease: "linear", repeat: Infinity }}
+                />
                 <article
                   id="toki-moki"
                   className="relative z-10 h-full bg-[#161224] flex flex-col overflow-hidden rounded-[22px]"
                 >
-                <a href="/tokimoki/" className="flex flex-col h-full lg:h-[480px] lg:flex-row">
-                <div className="relative h-[240px] sm:h-[316px] w-full lg:h-full lg:w-1/2 shrink-0 overflow-hidden bg-[linear-gradient(145deg,#20182d_0%,#5c32a6_100%)] flex items-center justify-center">
+                <a href="/tokimoki/" className="flex flex-col h-full">
+                <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden bg-[linear-gradient(145deg,#20182d_0%,#5c32a6_100%)] flex items-center justify-center">
                   <div aria-hidden="true" className="relative flex h-[120px] w-[120px] items-center justify-center rounded-full bg-[#7c3aed] shadow-[0_0_60px_rgba(192,132,252,0.55)]">
                     <span className="mr-[14px] h-[26px] w-[14px] rounded-full bg-white" />
                     <span className="h-[26px] w-[14px] rounded-full bg-white" />
                     <span className="absolute bottom-[30px] h-[6px] w-[26px] rounded-full bg-white" />
                   </div>
                 </div>
-                <div className="flex flex-col justify-center gap-[6px] px-[25px] py-[22px] lg:flex-1 lg:px-[40px]">
+                <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
                   <div className="flex font-bold items-center justify-between text-[#c084fc] text-[13px] tracking-[1.65px]">
                     <span>AI</span>
-                    <span>05 / 05</span>
+                    <span>05 / 06</span>
                   </div>
                   <h3 className="font-bold leading-[40px] text-[#f5f3ff] text-[28px] sm:text-[34px] tracking-[-1.25px]">
                     Toki Moki
                   </h3>
-                  <p className="font-normal leading-[24px] text-[#5d5470] text-[16px] sm:text-[18px]">
+                  <p className="font-normal leading-[24px] text-[#b8b0cc] text-[16px] sm:text-[18px]">
                     Project Chat, a project-first AI workspace, plus the guide on this site.
+                  </p>
+                </div>
+                </a>
+                </article>
+              </div>
+
+              {/* Format */}
+              <div className="relative rounded-[23.5px] p-[1.5px] overflow-hidden shadow-[0_14px_30px_-14px_rgba(0,0,0,0.45)]">
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-[60%] rounded-full"
+                  style={{
+                    background:
+                      "conic-gradient(from 90deg, #ffffff, #52525b, #d4d4d8, #18181b, #ffffff)",
+                  }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 5, ease: "linear", repeat: Infinity }}
+                />
+                <article
+                  id="format"
+                  className="relative z-10 h-full bg-[#0a0a0b] flex flex-col overflow-hidden rounded-[22px]"
+                >
+                <a href="/format/" className="flex flex-col h-full">
+                <div className="relative h-[240px] sm:h-[316px] w-full overflow-hidden bg-black flex items-center justify-center px-10">
+                  <img
+                    alt="Format"
+                    className="h-auto w-full max-w-[340px] select-none mix-blend-screen"
+                    src="/assets/format-logo.png"
+                  />
+                </div>
+                <div className="flex flex-col gap-[6px] px-[25px] py-[22px]">
+                  <div className="flex font-bold items-center justify-between text-[#d4d4d8] text-[13px] tracking-[1.65px]">
+                    <span>CLOTHING BRAND</span>
+                    <span>06 / 06</span>
+                  </div>
+                  <h3 className="font-bold leading-[40px] text-white text-[28px] sm:text-[34px] tracking-[-1.25px]">
+                    Format
+                  </h3>
+                  <p className="font-normal leading-[24px] text-[#a1a1aa] text-[16px] sm:text-[18px]">
+                    An independent streetwear label validated offline with ~45 units sold and a cash-positive exit.
                   </p>
                 </div>
                 </a>
@@ -411,55 +462,7 @@ export default function App() {
               </h2>
             </motion.div>
 
-            <motion.div
-              className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-10"
-              data-node-id="14:55"
-              data-name="Design steps"
-              style={{ transformOrigin: "50% 50%" }}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{
-                opacity: { duration: 0.55, ease: SECTION_EASE },
-                y: { duration: 0.6, ease: "easeOut" },
-              }}
-            >
-              <div className="bg-[#161224] border border-[#2a223d] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
-                <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
-                  01 / STEP
-                </p>
-                <h3 className="font-bold leading-[37px] text-[#f5f3ff] text-[28px] sm:text-[31px] tracking-[-0.9px]">
-                  Understand
-                </h3>
-                <p className="font-normal leading-[25px] text-[#b8b0cc] text-[16px] sm:text-[18px]">
-                  Start with the people, the problem, and what makes the task harder than it needs to be.
-                </p>
-              </div>
-
-              <div className="bg-[#161224] border border-[#2a223d] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
-                <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
-                  02 / STEP
-                </p>
-                <h3 className="font-bold leading-[37px] text-[#f5f3ff] text-[28px] sm:text-[31px] tracking-[-0.9px]">
-                  Explore
-                </h3>
-                <p className="font-normal leading-[25px] text-[#b8b0cc] text-[16px] sm:text-[18px]">
-                  Sketch and prototype different flows before committing to a visual direction.
-                </p>
-              </div>
-
-              <div className="bg-[#161224] border border-[#2a223d] flex flex-col gap-[10px] rounded-[20px] p-[26px]">
-                <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
-                  03 / STEP
-                </p>
-                <h3 className="font-bold leading-[37px] text-[#f5f3ff] text-[28px] sm:text-[31px] tracking-[-0.9px]">
-                  Refine
-                </h3>
-                <p className="font-normal leading-[25px] text-[#b8b0cc] text-[16px] sm:text-[18px]">
-                  Use feedback to simplify interaction, clarify hierarchy, and polish the details.
-                </p>
-              </div>
-            </motion.div>
+            <DesignProcess />
           </section>
 
           {/* Work experience & education (from CV) */}

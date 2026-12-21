@@ -38,7 +38,8 @@ export type FooterTheme =
   | "localgrocer"
   | "firstshow"
   | "healthease"
-  | "tokimoki";
+  | "tokimoki"
+  | "format";
 
 const FOOTER_THEMES: Record<
   FooterTheme,
@@ -98,6 +99,14 @@ const FOOTER_THEMES: Record<
     text: "text-[#f5f3ff]",
     accent: "text-[#c084fc]",
     wordmark: "text-[#f5f3ff]/90",
+  },
+  format: {
+    bg: "bg-[#0a0a0b]",
+    border: "border-white/10",
+    muted: "text-[#a1a1aa]",
+    text: "text-white",
+    accent: "text-white",
+    wordmark: "text-white/90",
   },
 };
 
@@ -166,6 +175,7 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
               <li><a href="/firstshow/" className="hover:opacity-75 transition-opacity">First Show</a></li>
               <li><a href="/healthease/" className="hover:opacity-75 transition-opacity">HealthEase</a></li>
               <li><a href="/tokimoki/" className="hover:opacity-75 transition-opacity">Toki Moki</a></li>
+              <li><a href="/format/" className="hover:opacity-75 transition-opacity">Format</a></li>
             </ul>
           </div>
 
@@ -211,6 +221,16 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
                   className="hover:opacity-75 transition-opacity"
                 >
                   Behance ↗
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/theformattt/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:opacity-75 transition-opacity"
+                >
+                  Instagram ↗
                 </a>
               </li>
               <li>

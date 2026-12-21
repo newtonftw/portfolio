@@ -15,6 +15,7 @@ export default defineConfig({
         firstshow: resolve(__dirname, 'firstshow/index.html'),
         healthease: resolve(__dirname, 'healthease/index.html'),
         tokimoki: resolve(__dirname, 'tokimoki/index.html'),
+        format: resolve(__dirname, 'format/index.html'),
       },
     },
   },

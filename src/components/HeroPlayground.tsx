@@ -1,268 +1,397 @@
-import { useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useTransform,
-  type PanInfo,
-} from "motion/react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
 
-type DeckCard = {
+type SnippetCard = {
   id: string;
   index: string;
-  category: string;
+  tag: string;
   title: string;
-  summary: string;
   accent: string;
   bg: string;
-  image?: string;
   href: string;
-  meta: string;
+  body: ReactNode;
 };
 
-const DECK_CARDS: DeckCard[] = [
+const SNIPPET_CARDS: SnippetCard[] = [
   {
-    id: "flex",
-    index: "01 / 05",
-    category: "B2B SaaS · LLMOps",
-    title: "Flex",
-    summary:
-      "Unifies no-code AI workflow automation, real-time execution monitoring, and granular token spend analytics.",
+    id: "flex-metrics",
+    index: "01 / 06",
+    tag: "FLEX · DASHBOARD SNAPSHOT",
+    title: "AI Spend & Run Visibility",
     accent: "#60a5fa",
-    bg: "linear-gradient(145deg, #18181b 0%, #1e293b 100%)",
-    image: "/assets/f4cc309d460c7531.png",
+    bg: "linear-gradient(145deg, #111114 0%, #172132 100%)",
     href: "/flex/",
-    meta: "Dashboard · Design System",
+    body: (
+      <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-2 gap-2.5">
+          {[
+            ["Total Runs", "12.4K"],
+            ["Success Rate", "98.7%"],
+            ["Tokens Tracked", "73.4M"],
+            ["Total AI Cost", "$42.80"],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5">
+              <p className="text-[10px] font-semibold uppercase tracking-[1.2px] text-white/45">{k}</p>
+              <p className="mt-0.5 text-[20px] font-bold tracking-[-0.02em] text-white">{v}</p>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <div className="flex justify-between text-[11px] text-white/65">
+            <span>GPT-4o (50.2%)</span>
+            <span>Claude 3.5 Sonnet (21.8%)</span>
+          </div>
+          <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/10">
+            <div className="h-full w-[50.2%] bg-[#60a5fa]" />
+            <div className="h-full w-[21.8%] bg-[#c084fc]" />
+            <div className="h-full flex-1 bg-white/25" />
+          </div>
+        </div>
+      </div>
+    ),
   },
   {
-    id: "local-grocer",
-    index: "02 / 05",
-    category: "Grocery · Mobile",
-    title: "Local Grocer",
-    summary:
-      "A neighborhood grocery delivery app designed around fast browsing, local shops, and everyday staples.",
+    id: "flex-ia",
+    index: "02 / 06",
+    tag: "FLEX · UX DECISION",
+    title: "Persona: Alex, Founder",
+    accent: "#93c5fd",
+    bg: "linear-gradient(145deg, #141418 0%, #1e2430 100%)",
+    href: "/flex/",
+    body: (
+      <div className="flex flex-col gap-3">
+        <blockquote className="rounded-xl border-l-2 border-[#60a5fa] bg-white/[0.05] px-4 py-3 text-[15px] italic leading-[22px] text-white/90">
+          “I just want it to work and tell me what it costs.”
+        </blockquote>
+        <div className="grid grid-cols-3 gap-2 text-center">
+          {[
+            ["Dashboard", "Monitor"],
+            ["Automation", "Build & Fix"],
+            ["Resources", "Configure"],
+          ].map(([top, sub]) => (
+            <div key={top} className="rounded-xl border border-white/10 bg-black/30 px-2 py-2.5">
+              <p className="text-[12px] font-bold text-white">{top}</p>
+              <p className="mt-0.5 text-[10px] text-white/50">{sub}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-[12px] leading-[18px] text-white/60">
+          Monitoring is separated from building so founders check health first, act second, and configure last.
+        </p>
+      </div>
+    ),
+  },
+  {
+    id: "local-grocer-flow",
+    index: "03 / 06",
+    tag: "LOCAL GROCER · CORE FLOW",
+    title: "Built Around Staples",
     accent: "#4ade80",
-    bg: "linear-gradient(145deg, #0d2b1f 0%, #1b4d38 100%)",
-    image: "/assets/391bbf2d4dd807e4.png",
+    bg: "linear-gradient(145deg, #0b241a 0%, #163d2d 100%)",
     href: "/localgrocer/",
-    meta: "Case Study · Prototype",
+    body: (
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {["Explore Local Shops", "→", "Everyday Staples", "→", "Your Cart", "→", "Checkout"].map(
+            (step, i) =>
+              step === "→" ? (
+                <span key={i} className="text-[12px] text-[#4ade80]">
+                  →
+                </span>
+              ) : (
+                <span
+                  key={step}
+                  className="rounded-full border border-[#4ade80]/30 bg-[#4ade80]/10 px-3 py-1.5 text-[12px] font-semibold text-[#dcfce7]"
+                >
+                  {step}
+                </span>
+              )
+          )}
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/25 p-3.5 text-[13px] leading-[20px] text-white/75">
+          13 edge-to-edge case study slides paired with a live interactive shopping prototype at{" "}
+          <span className="font-semibold text-[#86efac]">local-grocer</span>.
+        </div>
+      </div>
+    ),
   },
   {
-    id: "first-show",
-    index: "03 / 05",
-    category: "Entertainment · Cinema",
-    title: "First Show",
-    summary:
-      "A moviegoing experience for discovering films, comparing showtimes, and booking seats effortlessly.",
+    id: "first-show-system",
+    index: "04 / 06",
+    tag: "FIRST SHOW · VISUAL SYSTEM",
+    title: "Dark Cinema Aesthetic",
     accent: "#4ade5a",
-    bg: "linear-gradient(145deg, #141311 0%, #232820 100%)",
-    image: "/assets/f8a90ab42655f1f9.png",
+    bg: "linear-gradient(145deg, #141311 0%, #1e241d 100%)",
     href: "/firstshow/",
-    meta: "22-Slide Case Study",
+    body: (
+      <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-3 gap-2.5">
+          {[
+            { name: "Canvas", hex: "#191816" },
+            { name: "Action", hex: "#4ade5a" },
+            { name: "Rim Glow", hex: "#5eead4" },
+          ].map((c) => (
+            <div key={c.hex} className="overflow-hidden rounded-xl border border-white/15 bg-black/30">
+              <div className="h-12 w-full" style={{ backgroundColor: c.hex }} />
+              <div className="px-2.5 py-2">
+                <p className="text-[11px] font-bold text-white">{c.name}</p>
+                <p className="text-[10px] font-mono text-white/50">{c.hex}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="text-[12.5px] leading-[19px] text-white/70">
+          22-slide cinema booking case study featuring a see-through liquid-glass cursor designed for dark-room contrast.
+        </p>
+      </div>
+    ),
   },
   {
-    id: "healthease",
-    index: "04 / 05",
-    category: "Healthcare · Product",
-    title: "HealthEase",
-    summary:
-      "A calm, accessible healthcare experience focused on finding care and managing appointments.",
+    id: "healthease-ux",
+    index: "05 / 06",
+    tag: "HEALTHEASE · PRODUCT FOCUS",
+    title: "Calm Patient Journeys",
     accent: "#38bdf8",
-    bg: "linear-gradient(145deg, #101f44 0%, #1e3a8a 100%)",
-    image: "/assets/814d31caf332c4e3.png",
+    bg: "linear-gradient(145deg, #0f1d3d 0%, #1e3a8a 100%)",
     href: "/healthease/",
-    meta: "Product Design",
+    body: (
+      <div className="flex flex-col gap-2.5">
+        {[
+          ["Find Care Quickly", "Clear filtering without medical jargon"],
+          ["Manage Appointments", "Calm visual hierarchy that lowers stress"],
+          ["Accessible Palette", "Soft cool blues anchored by high contrast"],
+        ].map(([t, d]) => (
+          <div key={t} className="rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-2.5">
+            <p className="text-[13px] font-bold text-white">{t}</p>
+            <p className="mt-0.5 text-[12px] text-[#dbeafe]/75">{d}</p>
+          </div>
+        ))}
+      </div>
+    ),
   },
   {
-    id: "toki-moki",
-    index: "05 / 05",
-    category: "AI Workspace · Guide",
-    title: "Toki Moki",
-    summary:
-      "A project-first AI workspace concept paired with the live portfolio assistant powering this site.",
-    accent: "#c084fc",
-    bg: "linear-gradient(145deg, #1d1135 0%, #4c1d95 100%)",
-    href: "/tokimoki/",
-    meta: "AI · Interactive",
+    id: "format-economics",
+    index: "06 / 06",
+    tag: "FORMAT · UNIT ECONOMICS",
+    title: "Zero-to-One Validation",
+    accent: "#e4e4e7",
+    bg: "linear-gradient(145deg, #09090b 0%, #1f1f24 100%)",
+    href: "/format/",
+    body: (
+      <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-2 gap-2.5">
+          {[
+            ["Units Sold", "~45 offline"],
+            ["Gross Margin", "~33% / tee"],
+            ["Cost → Price", "₹500 → ₹900"],
+            ["Revenue", "₹20K – ₹40K"],
+          ].map(([k, v]) => (
+            <div key={k} className="rounded-xl border border-white/10 bg-white/[0.05] px-3.5 py-2.5">
+              <p className="text-[10px] font-semibold uppercase tracking-[1.2px] text-white/45">{k}</p>
+              <p className="mt-0.5 text-[17px] font-bold tracking-[-0.02em] text-white">{v}</p>
+            </div>
+          ))}
+        </div>
+        <p className="rounded-xl border-l-2 border-white bg-white/[0.05] px-3.5 py-2 text-[12px] leading-[18px] text-white/80">
+          Closed strategically while still cash-positive instead of risking capital on paid ads.
+        </p>
+      </div>
+    ),
   },
 ];
 
-function InteractiveTopCard({
-  card,
-  onSwipe,
-}: {
-  card: DeckCard;
-  onSwipe: (dir: 1 | -1) => void;
-}) {
-  const x = useMotionValue(0);
-  const rotate = useTransform(x, [-220, 0, 220], [-14, 0, 14]);
-  const opacity = useTransform(x, [-260, -140, 0, 140, 260], [0.4, 0.9, 1, 0.9, 0.4]);
+/** Hover-driven stacked card deck showing real snippets from each case study. No buttons. */
+export default function HeroPlayground() {
+  const [active, setActive] = useState(0);
+  const [boom, setBoom] = useState<{ key: number; x: number; y: number; color: string } | null>(null);
+  const deckRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const sparksRef = useRef<
+    Array<{
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      life: number;
+      maxLife: number;
+      size: number;
+      color: string;
+    }>
+  >([]);
+  const count = SNIPPET_CARDS.length;
 
-  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (info.offset.x > 85 || info.velocity.x > 450) {
-      onSwipe(1);
-    } else if (info.offset.x < -85 || info.velocity.x < -450) {
-      onSwipe(-1);
+  const fireBoom = useCallback((accent: string) => {
+    const el = deckRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const palette = [accent, "#ffffff", "#c084fc", "#38bdf8"];
+
+    for (let i = 0; i < 12; i++) {
+      const a = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.35;
+      const spd = 6 + Math.random() * 12;
+      sparksRef.current.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        life: 0,
+        maxLife: 38 + Math.random() * 20,
+        size: 2 + Math.random() * 2.5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+      });
+    }
+    setBoom((prev) => ({ key: (prev?.key ?? 0) + 1, x: cx, y: cy, color: accent }));
+  }, []);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let rafId = 0;
+    const tick = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      ctx.clearRect(0, 0, w, h);
+
+      const next: typeof sparksRef.current = [];
+      for (const s of sparksRef.current) {
+        s.life += 1;
+        if (s.life >= s.maxLife) continue;
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.975;
+        s.vy *= 0.975;
+        const alpha = 1 - s.life / s.maxLife;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * alpha, 0, Math.PI * 2);
+        ctx.fill();
+        next.push(s);
+      }
+      ctx.globalAlpha = 1;
+      sparksRef.current = next;
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = deckRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(0.9999, (e.clientX - rect.left) / rect.width));
+    const idx = Math.floor(ratio * count);
+    if (idx !== active) {
+      setActive(idx);
+      fireBoom(SNIPPET_CARDS[idx].accent);
     }
   };
 
-  return (
-    <motion.div
-      drag="x"
-      dragConstraints={{ left: 0, right: 0 }}
-      dragElastic={0.85}
-      onDragEnd={handleDragEnd}
-      style={{ x, rotate, opacity, backgroundImage: card.bg }}
-      initial={{ scale: 0.92, y: 18, opacity: 0 }}
-      animate={{ scale: 1, y: 0, opacity: 1 }}
-      exit={{ scale: 0.88, y: -14, opacity: 0, transition: { duration: 0.2 } }}
-      transition={{ type: "spring", stiffness: 280, damping: 24 }}
-      whileTap={{ cursor: "grabbing" }}
-      className="relative z-30 flex h-[340px] w-full max-w-[460px] cursor-grab flex-col justify-between overflow-hidden rounded-[26px] border border-white/15 p-5 text-white shadow-[0_28px_60px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.18)] sm:h-[360px] sm:p-6 select-none touch-none"
-    >
-      {/* Top artwork or Toki Moki emblem */}
-      <div className="relative h-[150px] w-full overflow-hidden rounded-[18px] border border-white/10 bg-black/25 sm:h-[168px]">
-        {card.image ? (
-          <img
-            src={card.image}
-            alt={card.title}
-            draggable={false}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(192,132,252,0.55),rgba(17,11,30,0.95)_72%)]">
-            <div className="relative flex h-20 w-20 items-center justify-center rounded-full border border-white/30 bg-[#7c3aed] shadow-[0_0_40px_rgba(192,132,252,0.55)]">
-              <div className="flex flex-col items-center gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="h-3.5 w-2 rounded-full bg-white" />
-                  <span className="h-3.5 w-2 rounded-full bg-white" />
-                </div>
-                <span className="h-1 w-4 rounded-full bg-white/90" />
-              </div>
-            </div>
-          </div>
-        )}
-        <span
-          className="absolute right-3 top-3 rounded-full border border-white/20 bg-black/50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[1.4px] text-white/90 backdrop-blur-sm"
-        >
-          {card.index}
-        </span>
-      </div>
-
-      {/* Card copy */}
-      <div className="flex flex-col gap-1.5 pt-3">
-        <div className="flex items-center justify-between gap-2">
-          <p
-            className="text-[11px] font-bold uppercase tracking-[1.5px]"
-            style={{ color: card.accent }}
-          >
-            {card.category}
-          </p>
-          <span className="text-[11px] font-medium text-white/55">{card.meta}</span>
-        </div>
-        <h3 className="text-[26px] font-bold leading-[1.1] tracking-[-0.03em] text-white sm:text-[30px]">
-          {card.title}
-        </h3>
-        <p className="line-clamp-2 text-[14px] leading-[20px] text-white/75">
-          {card.summary}
-        </p>
-      </div>
-
-      {/* Footer action */}
-      <div className="flex items-center justify-between pt-2">
-        <span className="text-[11px] font-medium uppercase tracking-[1.3px] text-white/40">
-          ← Drag card →
-        </span>
-        <a
-          href={card.href}
-          onPointerDown={(e) => e.stopPropagation()}
-          className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[12px] font-bold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#141021]"
-        >
-          View case study ↗
-        </a>
-      </div>
-    </motion.div>
-  );
-}
-
-/** Professional interactive stacked card deck for the Home screen. */
-export default function HeroPlayground() {
-  const [active, setActive] = useState(0);
-  const count = DECK_CARDS.length;
-
-  const step = (dir: 1 | -1) => {
-    setActive((prev) => (prev + dir + count) % count);
-  };
-
-  const current = DECK_CARDS[active];
-  const nextCard = DECK_CARDS[(active + 1) % count];
-  const thirdCard = DECK_CARDS[(active + 2) % count];
+  const current = SNIPPET_CARDS[active];
+  const nextCard = SNIPPET_CARDS[(active + 1) % count];
+  const thirdCard = SNIPPET_CARDS[(active + 2) % count];
 
   return (
     <section
-      aria-label="Interactive project cards"
-      className="relative flex flex-col items-center justify-center gap-6 py-2"
+      aria-label="Case study highlights interactive cards"
+      className="relative flex items-center justify-center py-4"
     >
-      {/* Draggable stacked deck */}
-      <div className="relative flex h-[380px] w-full max-w-[480px] items-center justify-center sm:h-[400px]">
-        {/* Back card 2 */}
+      {/* Full-viewport boom particles & shockwave ring */}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-50 h-screen w-screen"
+      />
+      {boom && (
         <motion.div
-          key={`back-2-${thirdCard.id}`}
+          key={`boom-${boom.key}`}
           aria-hidden="true"
-          animate={{ scale: 0.88, y: 24, rotate: 6, opacity: 0.45 }}
-          transition={{ type: "spring", stiffness: 240, damping: 26 }}
-          style={{ backgroundImage: thirdCard.bg }}
-          className="pointer-events-none absolute z-10 h-[340px] w-full max-w-[460px] rounded-[26px] border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5)] sm:h-[360px]"
+          initial={{ scale: 0.4, opacity: 0.75 }}
+          animate={{ scale: 5.5, opacity: 0 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            left: boom.x - 160,
+            top: boom.y - 160,
+            borderColor: boom.color,
+            boxShadow: `0 0 60px ${boom.color}`,
+          }}
+          className="pointer-events-none fixed z-50 h-[320px] w-[320px] rounded-full border-2"
         />
+      )}
 
-        {/* Back card 1 */}
-        <motion.div
-          key={`back-1-${nextCard.id}`}
-          aria-hidden="true"
-          animate={{ scale: 0.94, y: 12, rotate: -4, opacity: 0.72 }}
-          transition={{ type: "spring", stiffness: 240, damping: 26 }}
-          style={{ backgroundImage: nextCard.bg }}
-          className="pointer-events-none absolute z-20 h-[340px] w-full max-w-[460px] rounded-[26px] border border-white/15 shadow-[0_24px_48px_rgba(0,0,0,0.6)] sm:h-[360px]"
-        />
-
-        {/* Draggable top card */}
-        <AnimatePresence mode="popLayout" initial={false}>
-          <InteractiveTopCard key={current.id} card={current} onSwipe={step} />
-        </AnimatePresence>
-      </div>
-
-      {/* Minimal controls */}
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => step(-1)}
-          aria-label="Previous card"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[15px] text-white transition-colors hover:border-[#c084fc]/60 hover:bg-white/[0.12]"
+      <a
+        href={current.href}
+        aria-label={`Open ${current.title}`}
+        className="block w-full max-w-[520px] focus:outline-none"
+      >
+        <div
+          ref={deckRef}
+          onMouseMove={handleMouseMove}
+          className="relative flex h-[360px] w-full cursor-pointer items-center justify-center sm:h-[380px]"
         >
-          ←
-        </button>
-        <div className="flex items-center gap-1.5">
-          {DECK_CARDS.map((card, i) => (
-            <button
-              key={card.id}
-              type="button"
-              onClick={() => setActive(i)}
-              aria-label={`Show ${card.title}`}
-              className={`h-1.5 rounded-full transition-all ${
-                i === active ? "w-6 bg-[#c084fc]" : "w-1.5 bg-white/25 hover:bg-white/50"
-              }`}
-            />
-          ))}
+          {/* Back card 2 */}
+          <motion.div
+            key={`back-2-${thirdCard.id}`}
+            aria-hidden="true"
+            animate={{ scale: 0.88, y: 26, rotate: 6, opacity: 0.45 }}
+            transition={{ type: "spring", stiffness: 260, damping: 26 }}
+            style={{ backgroundImage: thirdCard.bg }}
+            className="pointer-events-none absolute z-10 h-[320px] w-full rounded-[26px] border border-white/10 shadow-[0_22px_45px_rgba(0,0,0,0.55)] sm:h-[340px]"
+          />
+
+          {/* Back card 1 */}
+          <motion.div
+            key={`back-1-${nextCard.id}`}
+            aria-hidden="true"
+            animate={{ scale: 0.94, y: 13, rotate: -4, opacity: 0.72 }}
+            transition={{ type: "spring", stiffness: 260, damping: 26 }}
+            style={{ backgroundImage: nextCard.bg }}
+            className="pointer-events-none absolute z-20 h-[320px] w-full rounded-[26px] border border-white/15 shadow-[0_26px_52px_rgba(0,0,0,0.65)] sm:h-[340px]"
+          />
+
+          {/* Active hover-switched case-study snippet card */}
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={current.id}
+              initial={{ opacity: 0, scale: 0.94, y: 16, rotate: -2 }}
+              animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: -14, rotate: 3, transition: { duration: 0.16 } }}
+              transition={{ type: "spring", stiffness: 300, damping: 26 }}
+              style={{ backgroundImage: current.bg }}
+              className="relative z-30 flex h-[320px] w-full flex-col justify-between overflow-hidden rounded-[26px] border border-white/20 p-6 text-white shadow-[0_32px_68px_-14px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.2)] select-none sm:h-[340px] sm:p-7"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="text-[11px] font-bold uppercase tracking-[1.7px]"
+                    style={{ color: current.accent }}
+                  >
+                    {current.tag}
+                  </span>
+                  <span className="text-[11px] font-bold uppercase tracking-[1.4px] text-white/45">
+                    {current.index}
+                  </span>
+                </div>
+                <h3 className="mt-1.5 text-[24px] font-bold leading-[1.15] tracking-[-0.03em] text-white sm:text-[26px]">
+                  {current.title}
+                </h3>
+              </div>
+
+              <div className="pt-3">{current.body}</div>
+            </motion.div>
+          </AnimatePresence>
         </div>
-        <button
-          type="button"
-          onClick={() => step(1)}
-          aria-label="Next card"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[15px] text-white transition-colors hover:border-[#c084fc]/60 hover:bg-white/[0.12]"
-        >
-          →
-        </button>
-      </div>
+      </a>
     </section>
   );
 }

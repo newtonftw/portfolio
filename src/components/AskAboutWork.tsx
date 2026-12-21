@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-export type OrbTheme = "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease";
+export type OrbTheme = "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease" | "format";
 
 const ORB_PALETTES: Record<
   OrbTheme,
@@ -47,6 +47,13 @@ const ORB_PALETTES: Record<
     swirlB: "conic-gradient(from 180deg, #60a5fa, #38bdf8, #6366f1, #1e3a8a, #60a5fa)",
     glow: "0 10px 28px rgba(63, 106, 194, 0.45), 0 0 18px rgba(56, 189, 248, 0.35)",
     accent: "#3f6ac2",
+  },
+  format: {
+    core: "radial-gradient(circle at 35% 30%, #f4f4f5 0%, #3f3f46 48%, #09090b 100%)",
+    swirlA: "conic-gradient(from 0deg, #ffffff, #a1a1aa, #27272a, #d4d4d8, #ffffff)",
+    swirlB: "conic-gradient(from 180deg, #e4e4e7, #52525b, #f4f4f5, #18181b, #e4e4e7)",
+    glow: "0 10px 28px rgba(255, 255, 255, 0.16), 0 0 18px rgba(161, 161, 170, 0.25)",
+    accent: "#e4e4e7",
   },
 };
 
