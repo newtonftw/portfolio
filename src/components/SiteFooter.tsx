@@ -1,3 +1,5 @@
+import { motion } from "motion/react";
+
 export type FooterTheme =
   | "portfolio"
   | "flex"
@@ -74,7 +76,13 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
     <footer className={`relative z-10 w-full border-t ${t.bg} ${t.border} ${t.text}`}>
       <div className="mx-auto max-w-[1440px] px-4 pt-14 pb-8 sm:px-8 sm:pt-20 lg:px-[80px]">
         {/* Top multi-column directory */}
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:gap-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:gap-12"
+        >
           <div className="col-span-2 sm:col-span-1 flex flex-col gap-3">
             <p className={`text-[12px] font-bold uppercase tracking-[1.65px] ${t.accent}`}>
               Format
@@ -153,15 +161,30 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
               </li>
             </ul>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Oversized Milkshake-style wordmark */}
+        {/* Oversized Milkshake-style wordmark with staggered letter reveal */}
         <div className="mt-14 overflow-hidden border-t border-b py-6 sm:mt-20 sm:py-10" style={{ borderColor: "inherit" }}>
           <p
-            className={`select-none text-center font-bold uppercase leading-[0.86] tracking-[-0.045em] ${t.wordmark}`}
+            className={`flex select-none justify-center font-bold uppercase leading-[0.86] tracking-[-0.045em] ${t.wordmark}`}
             style={{ fontSize: "clamp(3.6rem, 15.5vw, 13.5rem)" }}
           >
-            FORMAT
+            {"FORMAT".split("").map((char, i) => (
+              <motion.span
+                key={i}
+                initial={{ y: "100%", opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.6,
+                  delay: i * 0.055,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-block"
+              >
+                {char}
+              </motion.span>
+            ))}
           </p>
         </div>
 
