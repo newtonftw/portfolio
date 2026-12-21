@@ -110,14 +110,14 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
     offset: ["start end", "end end"],
   });
 
-  // Delay scroll-driven footer animation by 200ms while preserving 1:1 scroll order.
+  // Delay scroll-driven footer animation by 1s while preserving 1:1 scroll order.
   const delayedProgress = useMotionValue(scrollYProgress.get());
   useEffect(() => {
     const timers: number[] = [];
     const unsubscribe = scrollYProgress.on("change", (latest) => {
       const id = window.setTimeout(() => {
         delayedProgress.set(latest);
-      }, 200);
+      }, 1000);
       timers.push(id);
     });
     return () => {
