@@ -176,9 +176,6 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
       style={{ backgroundImage: t.bg }}
     >
       <div className="flex flex-col gap-[10px]">
-        <p className={`font-bold leading-[18px] text-[13px] tracking-[1.65px] ${t.eyebrow}`}>
-          03 / CONTACT
-        </p>
         <h2 className="font-bold leading-[1.1] lg:leading-[75px] text-[34px] sm:text-5xl lg:text-[68px] text-white tracking-[-1.5px] lg:tracking-[-3.6px]">
           Let’s work together.
         </h2>
