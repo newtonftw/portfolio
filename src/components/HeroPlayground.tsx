@@ -200,88 +200,68 @@ export default function HeroPlayground() {
 
   return (
     <section
-      aria-label="Interactive project card deck"
-      className="relative overflow-hidden rounded-[22px] sm:rounded-[30px] border border-[#2a223d] bg-[radial-gradient(circle_at_80%_20%,rgba(124,58,237,0.16),transparent_55%),#100d1b] px-5 py-8 sm:px-10 sm:py-12 lg:px-14"
+      aria-label="Interactive project cards"
+      className="relative flex flex-col items-center justify-center gap-6 py-2"
     >
-      <div className="flex flex-col items-center justify-between gap-10 lg:flex-row lg:gap-12">
-        {/* Left editorial column */}
-        <div className="flex w-full flex-col items-start gap-4 lg:max-w-[380px]">
-          <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[1.8px] text-[#c084fc]">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-[#c084fc] shadow-[0_0_10px_#c084fc]"
+      {/* Draggable stacked deck */}
+      <div className="relative flex h-[380px] w-full max-w-[480px] items-center justify-center sm:h-[400px]">
+        {/* Back card 2 */}
+        <motion.div
+          key={`back-2-${thirdCard.id}`}
+          aria-hidden="true"
+          animate={{ scale: 0.88, y: 24, rotate: 6, opacity: 0.45 }}
+          transition={{ type: "spring", stiffness: 240, damping: 26 }}
+          style={{ backgroundImage: thirdCard.bg }}
+          className="pointer-events-none absolute z-10 h-[340px] w-full max-w-[460px] rounded-[26px] border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5)] sm:h-[360px]"
+        />
+
+        {/* Back card 1 */}
+        <motion.div
+          key={`back-1-${nextCard.id}`}
+          aria-hidden="true"
+          animate={{ scale: 0.94, y: 12, rotate: -4, opacity: 0.72 }}
+          transition={{ type: "spring", stiffness: 240, damping: 26 }}
+          style={{ backgroundImage: nextCard.bg }}
+          className="pointer-events-none absolute z-20 h-[340px] w-full max-w-[460px] rounded-[26px] border border-white/15 shadow-[0_24px_48px_rgba(0,0,0,0.6)] sm:h-[360px]"
+        />
+
+        {/* Draggable top card */}
+        <AnimatePresence mode="popLayout" initial={false}>
+          <InteractiveTopCard key={current.id} card={current} onSwipe={step} />
+        </AnimatePresence>
+      </div>
+
+      {/* Minimal controls */}
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={() => step(-1)}
+          aria-label="Previous card"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[15px] text-white transition-colors hover:border-[#c084fc]/60 hover:bg-white/[0.12]"
+        >
+          ←
+        </button>
+        <div className="flex items-center gap-1.5">
+          {DECK_CARDS.map((card, i) => (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-label={`Show ${card.title}`}
+              className={`h-1.5 rounded-full transition-all ${
+                i === active ? "w-6 bg-[#c084fc]" : "w-1.5 bg-white/25 hover:bg-white/50"
+              }`}
             />
-            Interactive Deck
-          </p>
-          <h2 className="text-[30px] font-bold leading-[1.1] tracking-[-1.2px] text-[#f5f3ff] sm:text-[40px]">
-            Swipe through selected work.
-          </h2>
-          <p className="text-[15px] leading-[23px] text-[#b8b0cc] sm:text-[16px]">
-            Drag the top card left or right to shuffle the stack, or click any
-            card to jump straight into the full case study.
-          </p>
-
-          {/* Controls */}
-          <div className="mt-2 flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              aria-label="Previous card"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[16px] text-white transition-colors hover:border-[#c084fc]/60 hover:bg-white/[0.12]"
-            >
-              ←
-            </button>
-            <button
-              type="button"
-              onClick={() => step(1)}
-              aria-label="Next card"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[16px] text-white transition-colors hover:border-[#c084fc]/60 hover:bg-white/[0.12]"
-            >
-              →
-            </button>
-            <div className="ml-2 flex items-center gap-1.5">
-              {DECK_CARDS.map((card, i) => (
-                <button
-                  key={card.id}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  aria-label={`Show ${card.title}`}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === active ? "w-6 bg-[#c084fc]" : "w-1.5 bg-white/25 hover:bg-white/50"
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
-
-        {/* Right draggable stacked deck */}
-        <div className="relative flex h-[380px] w-full max-w-[480px] items-center justify-center sm:h-[400px]">
-          {/* Back card 2 */}
-          <motion.div
-            key={`back-2-${thirdCard.id}`}
-            aria-hidden="true"
-            animate={{ scale: 0.88, y: 24, rotate: 6, opacity: 0.45 }}
-            transition={{ type: "spring", stiffness: 240, damping: 26 }}
-            style={{ backgroundImage: thirdCard.bg }}
-            className="pointer-events-none absolute z-10 h-[340px] w-full max-w-[460px] rounded-[26px] border border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.5)] sm:h-[360px]"
-          />
-
-          {/* Back card 1 */}
-          <motion.div
-            key={`back-1-${nextCard.id}`}
-            aria-hidden="true"
-            animate={{ scale: 0.94, y: 12, rotate: -4, opacity: 0.72 }}
-            transition={{ type: "spring", stiffness: 240, damping: 26 }}
-            style={{ backgroundImage: nextCard.bg }}
-            className="pointer-events-none absolute z-20 h-[340px] w-full max-w-[460px] rounded-[26px] border border-white/15 shadow-[0_24px_48px_rgba(0,0,0,0.6)] sm:h-[360px]"
-          />
-
-          {/* Draggable top card */}
-          <AnimatePresence mode="popLayout" initial={false}>
-            <InteractiveTopCard key={current.id} card={current} onSwipe={step} />
-          </AnimatePresence>
-        </div>
+        <button
+          type="button"
+          onClick={() => step(1)}
+          aria-label="Next card"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-[15px] text-white transition-colors hover:border-[#c084fc]/60 hover:bg-white/[0.12]"
+        >
+          →
+        </button>
       </div>
     </section>
   );
