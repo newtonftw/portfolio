@@ -1,6 +1,7 @@
 import { motion, MotionConfig } from "motion/react";
 import FigmaOrbit from "./components/FigmaOrbit";
 import ContactSection from "./components/ContactSection";
+import HeroPlayground from "./components/HeroPlayground";
 import SiteFooter from "./components/SiteFooter";
 import { EducationSection, ExperienceSection } from "./components/CvSections";
 import HomeCursor from "./components/HomeCursor";
@@ -75,8 +76,11 @@ export default function App() {
 
         {/* Main Content */}
         <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-12 sm:py-20 lg:py-[96px] flex flex-col gap-24 sm:gap-32 lg:gap-[160px]">
-          {/* Introduction Hero */}
-          <section
+          <div className="flex flex-col gap-5 sm:gap-7">
+            <HeroPlayground />
+
+            {/* Introduction Hero */}
+            <section
             className="relative bg-[#161224] border border-[#2a223d] rounded-[22px] sm:rounded-[30px] p-5 sm:p-10 lg:p-[48px]"
             data-node-id="11:200"
             data-name="Introduction"
@@ -163,7 +167,8 @@ export default function App() {
                 />
               </motion.div>
             </div>
-          </section>
+            </section>
+          </div>
 
           {/* Selected Work */}
           <section className="flex flex-col gap-8 lg:gap-[56px]" data-node-id="14:2" data-name="Selected work">
