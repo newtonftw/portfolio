@@ -92,6 +92,36 @@ export default function LocalGrocerPage() {
         ))}
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-[80px] flex flex-col gap-12">
+          {/* Interactive Prototype */}
+          <motion.section {...fadeUp} className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-[12px] font-bold uppercase tracking-[1.65px] text-[#217a4b] sm:text-[13px]">
+                  Interactive Prototype
+                </p>
+                <h2 className="mt-1 text-2xl font-bold tracking-[-0.6px] text-[#134030] sm:text-3xl">
+                  Explore local shops · LocalGrocer
+                </h2>
+              </div>
+              <a
+                href="https://newtonftw.github.io/local-grocer/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-[100px] border border-[#217a4b]/30 bg-white px-5 py-2.5 text-[14px] font-bold text-[#134030] transition-colors hover:bg-[#e8f0e3]"
+              >
+                Open in new tab ↗
+              </a>
+            </div>
+            <div className="overflow-hidden rounded-[22px] border border-[#dde8d8] bg-white shadow-[0_14px_30px_-14px_rgba(19,64,48,0.18)]">
+              <iframe
+                src="https://newtonftw.github.io/local-grocer/"
+                title="LocalGrocer Interactive Prototype"
+                className="h-[640px] w-full sm:h-[760px]"
+                loading="lazy"
+              />
+            </div>
+          </motion.section>
+
           <div>
             <a
               href="/#local-grocer"
