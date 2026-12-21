@@ -10,6 +10,7 @@ import ProblemsSolutionSheet from "./ProblemsSolutionSheet";
 import ProjectWrapUpSheet from "./ProjectWrapUpSheet";
 import SiteNav from "../components/SiteNav";
 import ContactSection from "../components/ContactSection";
+import SiteFooter from "../components/SiteFooter";
 import UserFlowSheet from "./UserFlowSheet";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -245,6 +246,7 @@ export default function FlexPage() {
             <ContactSection theme="flex" />
           </div>
         </main>
+        <SiteFooter theme="flex" />
       </div>
     </MotionConfig>
   );

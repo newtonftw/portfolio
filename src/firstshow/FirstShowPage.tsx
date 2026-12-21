@@ -3,6 +3,7 @@ import { motion, MotionConfig } from "motion/react";
 import BackToTop from "../flex/BackToTop";
 import SiteNav from "../components/SiteNav";
 import ContactSection from "../components/ContactSection";
+import SiteFooter from "../components/SiteFooter";
 import FirstShowCursor from "./FirstShowCursor";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -91,6 +92,7 @@ export default function FirstShowPage() {
           </div>
           <ContactSection theme="firstshow" />
         </div>
+        <SiteFooter theme="firstshow" />
       </div>
     </MotionConfig>
   );

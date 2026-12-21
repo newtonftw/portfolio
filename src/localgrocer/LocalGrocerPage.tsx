@@ -4,6 +4,7 @@ import InteractiveBackground from "../components/InteractiveBackground";
 import BackToTop from "../flex/BackToTop";
 import SiteNav from "../components/SiteNav";
 import ContactSection from "../components/ContactSection";
+import SiteFooter from "../components/SiteFooter";
 import LocalGrocerCursor from "./LocalGrocerCursor";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -112,6 +113,7 @@ export default function LocalGrocerPage() {
           </div>
           <ContactSection theme="localgrocer" />
         </div>
+        <SiteFooter theme="localgrocer" />
       </div>
     </MotionConfig>
   );

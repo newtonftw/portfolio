@@ -3,6 +3,7 @@ import { motion, MotionConfig } from "motion/react";
 import BackToTop from "../flex/BackToTop";
 import SiteNav from "../components/SiteNav";
 import ContactSection from "../components/ContactSection";
+import SiteFooter from "../components/SiteFooter";
 import HealthEaseCursor from "./HealthEaseCursor";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -73,6 +74,7 @@ export default function HealthEasePage() {
           </div>
           <ContactSection theme="healthease" />
         </div>
+        <SiteFooter theme="healthease" />
       </div>
     </MotionConfig>
   );

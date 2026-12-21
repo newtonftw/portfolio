@@ -1,6 +1,7 @@
 import { motion, MotionConfig } from "motion/react";
 import FigmaOrbit from "./components/FigmaOrbit";
 import ContactSection from "./components/ContactSection";
+import SiteFooter from "./components/SiteFooter";
 import { EducationSection, ExperienceSection } from "./components/CvSections";
 import HomeCursor from "./components/HomeCursor";
 import InteractiveBackground from "./components/InteractiveBackground";
@@ -463,19 +464,8 @@ export default function App() {
           {/* Contact Invitation */}
           <ContactSection theme="portfolio" />
 
-          {/* Footer */}
-          <footer className="flex flex-col gap-[16px] pb-6" data-node-id="14:5">
-            <div className="bg-[#2a223d] h-px w-full" />
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-              <p className="font-bold leading-[24px] text-[#f5f3ff] text-[17px]">
-                Indrajeet Kumar
-              </p>
-              <p className="font-medium leading-[23px] text-[#b8b0cc] text-[16px]">
-                UI/UX Design Portfolio
-              </p>
-            </div>
-          </footer>
         </main>
+        <SiteFooter theme="portfolio" />
       </div>
       <LoadingScreen />
     </MotionConfig>
