@@ -1,4 +1,35 @@
-import { motion } from "motion/react";
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+
+const WORDMARK_LETTERS = "FORMAT".split("");
+
+function ScrollLetter({
+  char,
+  index,
+  progress,
+}: {
+  char: string;
+  index: number;
+  progress: MotionValue<number>;
+}) {
+  const start = 0.08 + index * 0.065;
+  const end = Math.min(start + 0.42, 0.96);
+  const y = useTransform(progress, [start, end], ["110%", "0%"]);
+  const opacity = useTransform(progress, [start, end], [0, 1]);
+
+  return (
+    <motion.span style={{ y, opacity }} className="inline-block will-change-transform">
+      {char}
+    </motion.span>
+  );
+}
 
 export type FooterTheme =
   | "portfolio"
@@ -71,17 +102,37 @@ const FOOTER_THEMES: Record<
 
 export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterTheme }) {
   const t = FOOTER_THEMES[theme];
+  const footerRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ["start end", "end end"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    mass: 0.3,
+  });
+
+  const directoryY = useTransform(smoothProgress, [0, 0.7], [48, 0]);
+  const directoryOpacity = useTransform(smoothProgress, [0, 0.55], [0.15, 1]);
+  const wordmarkScale = useTransform(smoothProgress, [0.05, 1], [0.88, 1]);
+  const wordmarkY = useTransform(smoothProgress, [0.05, 1], [36, 0]);
+  const bottomY = useTransform(smoothProgress, [0.45, 1], [20, 0]);
+  const bottomOpacity = useTransform(smoothProgress, [0.45, 0.95], [0.2, 1]);
 
   return (
-    <footer className={`relative z-10 w-full border-t ${t.bg} ${t.border} ${t.text}`}>
+    <footer
+      ref={footerRef}
+      className={`relative z-10 w-full overflow-x-clip border-t ${t.bg} ${t.border} ${t.text}`}
+    >
       <div className="mx-auto max-w-[1440px] px-4 pt-14 pb-8 sm:px-8 sm:pt-20 lg:px-[80px]">
         {/* Top multi-column directory */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:gap-12"
+          style={prefersReducedMotion ? undefined : { y: directoryY, opacity: directoryOpacity }}
+          className="grid grid-cols-2 gap-10 will-change-transform sm:grid-cols-4 lg:gap-12"
         >
           <div className="col-span-2 sm:col-span-1 flex flex-col gap-3">
             <p className={`text-[12px] font-bold uppercase tracking-[1.65px] ${t.accent}`}>
@@ -163,36 +214,43 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
           </div>
         </motion.div>
 
-        {/* Oversized Milkshake-style wordmark with staggered letter reveal */}
-        <div className="mt-14 overflow-hidden border-t border-b py-6 sm:mt-20 sm:py-10" style={{ borderColor: "inherit" }}>
-          <p
-            className={`flex select-none justify-center font-bold uppercase leading-[0.86] tracking-[-0.045em] ${t.wordmark}`}
-            style={{ fontSize: "clamp(3.6rem, 15.5vw, 13.5rem)" }}
+        {/* Oversized Milkshake-style wordmark with scroll-linked letter reveal */}
+        <div
+          className="mt-14 overflow-hidden border-t border-b py-6 sm:mt-20 sm:py-10"
+          style={{ borderColor: "inherit" }}
+        >
+          <motion.p
+            className={`flex select-none justify-center font-bold uppercase leading-[0.86] tracking-[-0.045em] will-change-transform ${t.wordmark}`}
+            style={
+              prefersReducedMotion
+                ? { fontSize: "clamp(3.6rem, 15.5vw, 13.5rem)" }
+                : {
+                    fontSize: "clamp(3.6rem, 15.5vw, 13.5rem)",
+                    scale: wordmarkScale,
+                    y: wordmarkY,
+                  }
+            }
           >
-            {"FORMAT".split("").map((char, i) => (
-              <motion.span
-                key={i}
-                initial={{ y: "100%", opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{
-                  duration: 0.6,
-                  delay: i * 0.055,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="inline-block"
-              >
-                {char}
-              </motion.span>
-            ))}
-          </p>
+            {WORDMARK_LETTERS.map((char, i) =>
+              prefersReducedMotion ? (
+                <span key={i} className="inline-block">
+                  {char}
+                </span>
+              ) : (
+                <ScrollLetter key={i} char={char} index={i} progress={smoothProgress} />
+              )
+            )}
+          </motion.p>
         </div>
 
         {/* Bottom bar */}
-        <div className={`mt-6 flex flex-col items-start justify-between gap-2 text-[14px] sm:flex-row sm:items-center ${t.muted}`}>
+        <motion.div
+          style={prefersReducedMotion ? undefined : { y: bottomY, opacity: bottomOpacity }}
+          className={`mt-6 flex flex-col items-start justify-between gap-2 text-[14px] will-change-transform sm:flex-row sm:items-center ${t.muted}`}
+        >
           <p>© {new Date().getFullYear()} Indrajeet Kumar. All rights reserved.</p>
           <p>UI/UX &amp; Product Design Portfolio</p>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );
