@@ -7,7 +7,7 @@ import {
   type MotionValue,
 } from "motion/react";
 
-const WORDMARK_LETTERS = "FORMAT".split("");
+const WORDMARK_LETTERS = "INDRAJEET".split("");
 
 function ScrollLetter({
   char,
@@ -18,8 +18,8 @@ function ScrollLetter({
   index: number;
   progress: MotionValue<number>;
 }) {
-  const start = 0.04 + index * 0.09;
-  const end = Math.min(start + 0.46, 0.99);
+  const start = 0.03 + index * 0.055;
+  const end = Math.min(start + 0.48, 0.99);
   const y = useTransform(progress, [start, end], ["125%", "0%"]);
   const opacity = useTransform(progress, [start, end], [0, 1]);
 
@@ -129,7 +129,7 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
         >
           <div className="col-span-2 sm:col-span-1 flex flex-col gap-3">
             <p className={`text-[12px] font-bold uppercase tracking-[1.65px] ${t.accent}`}>
-              Format
+              Indrajeet
             </p>
             <p className={`text-[15px] leading-[23px] ${t.muted}`}>
               Product &amp; UI/UX Design by Indrajeet Kumar. Crafting clear digital
@@ -216,9 +216,9 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
             className={`flex select-none justify-center font-bold uppercase leading-[0.86] tracking-[-0.045em] will-change-transform ${t.wordmark}`}
             style={
               prefersReducedMotion
-                ? { fontSize: "clamp(3.6rem, 15.5vw, 13.5rem)" }
+                ? { fontSize: "clamp(2.4rem, 11.2vw, 10rem)" }
                 : {
-                    fontSize: "clamp(3.6rem, 15.5vw, 13.5rem)",
+                    fontSize: "clamp(2.4rem, 11.2vw, 10rem)",
                     scale: wordmarkScale,
                     y: wordmarkY,
                   }
