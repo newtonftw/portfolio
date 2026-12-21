@@ -77,8 +77,6 @@ export default function App() {
         {/* Main Content */}
         <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-12 sm:py-20 lg:py-[96px] flex flex-col gap-24 sm:gap-32 lg:gap-[160px]">
           <div className="flex flex-col gap-5 sm:gap-7">
-            <HeroPlayground />
-
             {/* Introduction Hero */}
             <section
             className="relative bg-[#161224] border border-[#2a223d] rounded-[22px] sm:rounded-[30px] p-5 sm:p-10 lg:p-[48px]"
@@ -168,6 +166,8 @@ export default function App() {
               </motion.div>
             </div>
             </section>
+
+            <HeroPlayground />
           </div>
 
           {/* Selected Work */}
