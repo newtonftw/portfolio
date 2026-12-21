@@ -3,7 +3,6 @@ import {
   motion,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
   type MotionValue,
 } from "motion/react";
@@ -19,9 +18,9 @@ function ScrollLetter({
   index: number;
   progress: MotionValue<number>;
 }) {
-  const start = 0.08 + index * 0.065;
-  const end = Math.min(start + 0.42, 0.96);
-  const y = useTransform(progress, [start, end], ["110%", "0%"]);
+  const start = 0.04 + index * 0.09;
+  const end = Math.min(start + 0.46, 0.99);
+  const y = useTransform(progress, [start, end], ["125%", "0%"]);
   const opacity = useTransform(progress, [start, end], [0, 1]);
 
   return (
@@ -110,18 +109,12 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
     offset: ["start end", "end end"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    mass: 0.3,
-  });
-
-  const directoryY = useTransform(smoothProgress, [0, 0.7], [48, 0]);
-  const directoryOpacity = useTransform(smoothProgress, [0, 0.55], [0.15, 1]);
-  const wordmarkScale = useTransform(smoothProgress, [0.05, 1], [0.88, 1]);
-  const wordmarkY = useTransform(smoothProgress, [0.05, 1], [36, 0]);
-  const bottomY = useTransform(smoothProgress, [0.45, 1], [20, 0]);
-  const bottomOpacity = useTransform(smoothProgress, [0.45, 0.95], [0.2, 1]);
+  const directoryY = useTransform(scrollYProgress, [0, 0.85], [64, 0]);
+  const directoryOpacity = useTransform(scrollYProgress, [0, 0.65], [0.1, 1]);
+  const wordmarkScale = useTransform(scrollYProgress, [0, 1], [0.84, 1]);
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [56, 0]);
+  const bottomY = useTransform(scrollYProgress, [0.4, 1], [28, 0]);
+  const bottomOpacity = useTransform(scrollYProgress, [0.4, 1], [0.15, 1]);
 
   return (
     <footer
@@ -237,7 +230,7 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
                   {char}
                 </span>
               ) : (
-                <ScrollLetter key={i} char={char} index={i} progress={smoothProgress} />
+                <ScrollLetter key={i} char={char} index={i} progress={scrollYProgress} />
               )
             )}
           </motion.p>
