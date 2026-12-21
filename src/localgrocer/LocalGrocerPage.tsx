@@ -57,11 +57,7 @@ export default function LocalGrocerPage() {
             <h1 className="mt-3 text-5xl font-bold leading-[1.05] tracking-[-2px] text-[#134030] sm:text-7xl lg:text-[96px] lg:tracking-[-4px]">
               Local Grocer
             </h1>
-            <p className="mt-4 text-[16px] leading-[26px] text-[#4a6358] sm:mt-6 sm:text-[20px] sm:leading-[28px]">
-              A grocery delivery shopping app built around browsing and
-              finding everyday staples.
-            </p>
-            <div className="mt-6">
+            <div className="mt-5">
               <a
                 href="https://newtonftw.github.io/local-grocer/"
                 target="_blank"
@@ -71,6 +67,10 @@ export default function LocalGrocerPage() {
                 Try Prototype ↗
               </a>
             </div>
+            <p className="mt-4 text-[16px] leading-[26px] text-[#4a6358] sm:mt-6 sm:text-[20px] sm:leading-[28px]">
+              A grocery delivery shopping app built around browsing and
+              finding everyday staples.
+            </p>
           </motion.section>
         </main>
 
