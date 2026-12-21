@@ -61,6 +61,16 @@ export default function LocalGrocerPage() {
               A grocery delivery shopping app built around browsing and
               finding everyday staples.
             </p>
+            <div className="mt-6">
+              <a
+                href="https://newtonftw.github.io/local-grocer/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center rounded-[100px] bg-[#217a4b] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#134030]"
+              >
+                Try Prototype ↗
+              </a>
+            </div>
           </motion.section>
         </main>
 
@@ -92,18 +102,10 @@ export default function LocalGrocerPage() {
         ))}
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-[80px] flex flex-col gap-12">
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="https://newtonftw.github.io/local-grocer/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center rounded-[100px] bg-[#217a4b] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#134030]"
-            >
-              Try Prototype ↗
-            </a>
+          <div>
             <a
               href="/#local-grocer"
-              className="inline-flex items-center rounded-[100px] border border-[#217a4b]/30 bg-white px-[22px] py-[13px] text-[15px] font-bold text-[#134030] transition-colors hover:bg-[#e8f0e3]"
+              className="inline-flex items-center rounded-[100px] bg-[#217a4b] px-[22px] py-[13px] text-[15px] font-bold text-white transition-colors hover:bg-[#134030]"
             >
               ← See more projects
             </a>
