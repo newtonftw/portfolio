@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import {
+  animate,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -110,28 +111,29 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
     offset: ["start end", "end end"],
   });
 
-  // Delay scroll-driven footer animation by 1s while preserving 1:1 scroll order.
-  const delayedProgress = useMotionValue(scrollYProgress.get());
+  // Smoothly extend each scroll-driven step by 200ms so the animation settles longer.
+  const smoothProgress = useMotionValue(scrollYProgress.get());
   useEffect(() => {
-    const timers: number[] = [];
+    let controls: ReturnType<typeof animate> | null = null;
     const unsubscribe = scrollYProgress.on("change", (latest) => {
-      const id = window.setTimeout(() => {
-        delayedProgress.set(latest);
-      }, 1000);
-      timers.push(id);
+      controls?.stop();
+      controls = animate(smoothProgress, latest, {
+        duration: 0.2,
+        ease: [0.22, 1, 0.36, 1],
+      });
     });
     return () => {
       unsubscribe();
-      for (const id of timers) window.clearTimeout(id);
+      controls?.stop();
     };
-  }, [scrollYProgress, delayedProgress]);
+  }, [scrollYProgress, smoothProgress]);
 
-  const directoryY = useTransform(delayedProgress, [0, 0.85], [64, 0]);
-  const directoryOpacity = useTransform(delayedProgress, [0, 0.65], [0.1, 1]);
-  const wordmarkScale = useTransform(delayedProgress, [0, 1], [0.84, 1]);
-  const wordmarkY = useTransform(delayedProgress, [0, 1], [56, 0]);
-  const bottomY = useTransform(delayedProgress, [0.4, 1], [28, 0]);
-  const bottomOpacity = useTransform(delayedProgress, [0.4, 1], [0.15, 1]);
+  const directoryY = useTransform(smoothProgress, [0, 0.85], [64, 0]);
+  const directoryOpacity = useTransform(smoothProgress, [0, 0.65], [0.1, 1]);
+  const wordmarkScale = useTransform(smoothProgress, [0, 1], [0.84, 1]);
+  const wordmarkY = useTransform(smoothProgress, [0, 1], [56, 0]);
+  const bottomY = useTransform(smoothProgress, [0.4, 1], [28, 0]);
+  const bottomOpacity = useTransform(smoothProgress, [0.4, 1], [0.15, 1]);
 
   return (
     <footer
@@ -247,7 +249,7 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
                   {char}
                 </span>
               ) : (
-                <ScrollLetter key={i} char={char} index={i} progress={delayedProgress} />
+                <ScrollLetter key={i} char={char} index={i} progress={smoothProgress} />
               )
             )}
           </motion.p>
