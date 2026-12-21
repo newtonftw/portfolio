@@ -1,6 +1,7 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -109,12 +110,28 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
     offset: ["start end", "end end"],
   });
 
-  const directoryY = useTransform(scrollYProgress, [0, 0.85], [64, 0]);
-  const directoryOpacity = useTransform(scrollYProgress, [0, 0.65], [0.1, 1]);
-  const wordmarkScale = useTransform(scrollYProgress, [0, 1], [0.84, 1]);
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], [56, 0]);
-  const bottomY = useTransform(scrollYProgress, [0.4, 1], [28, 0]);
-  const bottomOpacity = useTransform(scrollYProgress, [0.4, 1], [0.15, 1]);
+  // Delay scroll-driven footer animation by 200ms while preserving 1:1 scroll order.
+  const delayedProgress = useMotionValue(scrollYProgress.get());
+  useEffect(() => {
+    const timers: number[] = [];
+    const unsubscribe = scrollYProgress.on("change", (latest) => {
+      const id = window.setTimeout(() => {
+        delayedProgress.set(latest);
+      }, 200);
+      timers.push(id);
+    });
+    return () => {
+      unsubscribe();
+      for (const id of timers) window.clearTimeout(id);
+    };
+  }, [scrollYProgress, delayedProgress]);
+
+  const directoryY = useTransform(delayedProgress, [0, 0.85], [64, 0]);
+  const directoryOpacity = useTransform(delayedProgress, [0, 0.65], [0.1, 1]);
+  const wordmarkScale = useTransform(delayedProgress, [0, 1], [0.84, 1]);
+  const wordmarkY = useTransform(delayedProgress, [0, 1], [56, 0]);
+  const bottomY = useTransform(delayedProgress, [0.4, 1], [28, 0]);
+  const bottomOpacity = useTransform(delayedProgress, [0.4, 1], [0.15, 1]);
 
   return (
     <footer
@@ -230,7 +247,7 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
                   {char}
                 </span>
               ) : (
-                <ScrollLetter key={i} char={char} index={i} progress={scrollYProgress} />
+                <ScrollLetter key={i} char={char} index={i} progress={delayedProgress} />
               )
             )}
           </motion.p>
