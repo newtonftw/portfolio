@@ -454,7 +454,7 @@ function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: s
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-6 top-[26%] bottom-[26%] flex items-center justify-center"
       >
-        <div className="relative h-full w-full overflow-hidden rounded-[20px] border border-white/15 bg-black/55 p-5 shadow-2xl">
+        <div className="relative h-full w-full overflow-hidden rounded-[20px] border border-white/15 bg-black/55 p-5 shadow-2xl md:bg-black/45 md:backdrop-blur-sm">
           <div
             className="absolute inset-0 opacity-25"
             style={{
@@ -490,7 +490,7 @@ function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: s
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-6 top-[28%] bottom-[26%] flex items-center justify-center"
       >
-        <div className="w-full rounded-[20px] border border-white/15 bg-[#090d16]/90 p-5 font-mono text-[12px] leading-[1.7] text-sky-100/80 shadow-2xl">
+        <div className="w-full rounded-[20px] border border-white/15 bg-[#090d16]/90 p-5 font-mono text-[12px] leading-[1.7] text-sky-100/80 shadow-2xl md:bg-[#090d16]/85 md:backdrop-blur-sm">
           <div className="mb-3 flex items-center justify-between text-[10px] uppercase tracking-[1.4px] text-white/40">
             <span>diploma.cse</span>
             <span style={{ color: accent }}>2020–2023</span>
@@ -511,7 +511,7 @@ function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: s
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-5 top-[25%] bottom-[25%] flex items-center justify-center"
       >
-        <div className="w-full -rotate-3 rounded-[22px] border border-white/25 bg-[#120d0a]/90 p-5 text-white shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+        <div className="w-full -rotate-3 rounded-[22px] border border-white/25 bg-[#120d0a]/90 p-5 text-white shadow-[0_20px_40px_rgba(0,0,0,0.4)] md:bg-[#120d0a]/85 md:shadow-[0_24px_50px_rgba(0,0,0,0.4)] md:backdrop-blur-sm">
           <div className="flex items-center justify-between border-b border-white/15 pb-3">
             <span className="text-[10px] font-bold uppercase tracking-[1.5px] text-orange-200">
               Verified Credentials
@@ -538,7 +538,7 @@ function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: s
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 flex items-center justify-center"
     >
-      <div className="relative flex size-[150px] items-center justify-center rounded-full border border-white/20 bg-white/12 shadow-[0_0_50px_rgba(192,132,252,0.4)]">
+      <div className="relative flex size-[150px] items-center justify-center rounded-full border border-white/20 bg-white/12 shadow-[0_0_50px_rgba(192,132,252,0.4)] md:bg-white/10 md:shadow-[0_0_80px_rgba(192,132,252,0.5)] md:backdrop-blur-md">
         <div className="flex size-[96px] items-center justify-center rounded-full bg-white text-[#140b24] shadow-[0_0_40px_rgba(255,255,255,0.45)]">
           <div className="flex flex-col items-center gap-2">
             <div className="flex items-center gap-2.5">
@@ -690,7 +690,7 @@ export function EducationSection() {
                 {card.chips.map((chip) => (
                   <span
                     key={chip}
-                    className="rounded-full border border-white/22 bg-black/45 px-3.5 py-1.5 text-[12px] font-medium text-white/95"
+                    className="rounded-full border border-white/22 bg-black/45 px-3.5 py-1.5 text-[12px] font-medium text-white/95 md:bg-black/35 md:backdrop-blur-md"
                   >
                     {chip}
                   </span>
