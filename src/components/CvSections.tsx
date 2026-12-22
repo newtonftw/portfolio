@@ -452,9 +452,9 @@ function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: s
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-6 top-[26%] bottom-[26%] flex items-center justify-center"
+        className="pointer-events-none absolute inset-x-5 top-[31%] bottom-[34%] sm:inset-x-6 sm:top-[26%] sm:bottom-[26%] flex items-center justify-center"
       >
-        <div className="relative h-full w-full overflow-hidden rounded-[20px] border border-white/15 bg-black/55 p-5 shadow-2xl md:bg-black/45 md:backdrop-blur-sm">
+        <div className="relative h-full w-full overflow-hidden rounded-[20px] border border-white/15 bg-black/55 p-3.5 sm:p-5 shadow-2xl md:bg-black/45 md:backdrop-blur-sm">
           <div
             className="absolute inset-0 opacity-25"
             style={{
@@ -465,18 +465,18 @@ function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: s
           />
           <div className="relative flex h-full flex-col justify-between">
             <div className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-white/30" />
-              <span className="size-2.5 rounded-full bg-white/20" />
-              <span className="size-2.5 rounded-full bg-white/15" />
+              <span className="size-2 sm:size-2.5 rounded-full bg-white/30" />
+              <span className="size-2 sm:size-2.5 rounded-full bg-white/20" />
+              <span className="size-2 sm:size-2.5 rounded-full bg-white/15" />
             </div>
-            <div className="grid grid-cols-3 gap-2.5">
-              <div className="col-span-2 h-16 rounded-xl border border-white/15 bg-white/10" />
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+              <div className="col-span-2 h-11 sm:h-16 rounded-xl border border-white/15 bg-white/10" />
               <div
-                className="h-16 rounded-xl opacity-80"
+                className="h-11 sm:h-16 rounded-xl opacity-80"
                 style={{ backgroundColor: accent }}
               />
-              <div className="h-10 rounded-xl border border-white/10 bg-white/5" />
-              <div className="col-span-2 h-10 rounded-xl border border-white/15 bg-white/10" />
+              <div className="h-8 sm:h-10 rounded-xl border border-white/10 bg-white/5" />
+              <div className="col-span-2 h-8 sm:h-10 rounded-xl border border-white/15 bg-white/10" />
             </div>
           </div>
         </div>
