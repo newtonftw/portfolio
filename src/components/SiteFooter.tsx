@@ -215,7 +215,7 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
               </li>
               <li>
                 <a
-                  href="https://www.behance.net/gallery/259624623/Flex-Ui-Ux-Case-study"
+                  href="https://www.behance.net/indrajeetkumar0"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:opacity-75 transition-opacity"

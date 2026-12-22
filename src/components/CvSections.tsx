@@ -608,7 +608,7 @@ export function EducationSection() {
       <Heading label="04 / EDUCATION" title="Education" />
 
       {/* Edge-to-edge infinite gliding FocoTik-style poster strip (pauses on hover) */}
-      <div className="education-marquee-wrap relative left-1/2 -translate-x-1/2 w-screen overflow-hidden pb-4">
+      <div className="education-marquee-wrap relative left-1/2 -translate-x-1/2 w-screen overflow-hidden pt-6 pb-10">
         <div className="education-marquee-track flex w-max gap-5 pr-5">
           {MARQUEE_EDUCATION_CARDS.map((card, i) => (
             <article

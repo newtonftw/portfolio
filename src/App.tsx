@@ -75,94 +75,145 @@ export default function App() {
         {/* Main Content */}
         <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-12 sm:py-20 lg:py-[96px] flex flex-col gap-24 sm:gap-32 lg:gap-[160px]">
           <div className="flex flex-col gap-10 sm:gap-14 lg:gap-16">
-            {/* Introduction Hero */}
+            {/* Introduction Hero — Editorial Bento Format */}
             <section
-            className="relative bg-[#161224] border border-[#2a223d] rounded-[22px] sm:rounded-[30px] p-5 sm:p-10 lg:p-[48px]"
-            data-node-id="11:200"
-            data-name="Introduction"
-          >
-            <FigmaOrbit />
-            <div
-              className="flex flex-col lg:flex-row items-center justify-between gap-7 lg:gap-12"
-              data-node-id="11:199"
+              className="relative flex flex-col gap-6 sm:gap-8 lg:gap-10"
+              data-node-id="11:200"
+              data-name="Introduction"
             >
-              <div
-                className="flex flex-col gap-[14px] sm:gap-[17px] items-start w-full lg:w-[573px]"
-                data-node-id="11:142"
-              >
-                <motion.p
-                  className="font-bold leading-[22px] bg-gradient-to-r from-[#5c32a6] via-[#8b5cf6] to-[#5c32a6] bg-clip-text text-transparent text-[13px] sm:text-[15px] tracking-[2.1px] drop-shadow-[0_0_12px_rgba(139,92,246,0.55)]"
-                  data-node-id="11:139"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.2, ease: TEXT_EASE }}
-                >
-                  UI/UX DESIGNER
-                </motion.p>
-
-                <motion.div
-                  className="font-bold bg-gradient-to-r from-white via-[#c084fc] to-[#8b5cf6] bg-clip-text text-transparent text-[40px] sm:text-7xl lg:text-[86px] tracking-[-1.8px] lg:tracking-[-5px] leading-[1.04] lg:leading-[85px] drop-shadow-[0_0_24px_rgba(139,92,246,0.45)]"
+              {/* Monumental display headline + role below */}
+              <div className="flex flex-col gap-3 sm:gap-4">
+                <motion.h1
+                  className="font-bold bg-gradient-to-r from-white via-[#e9d5ff] to-[#a78bfa] bg-clip-text text-transparent text-[46px] sm:text-7xl lg:text-[104px] tracking-[-2.4px] sm:tracking-[-4px] lg:tracking-[-5.5px] leading-[0.98] drop-shadow-[0_0_32px_rgba(139,92,246,0.38)]"
                   data-node-id="8:104"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.1, ease: TEXT_EASE }}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.75, delay: 0.1, ease: TEXT_EASE }}
                 >
-                  <p className="mb-0">I’m Indrajeet</p>
-                  <p>Kumar</p>
-                </motion.div>
+                  I’m Indrajeet Kumar
+                </motion.h1>
 
                 <motion.p
-                  className="font-medium leading-[1.38] lg:leading-[33px] text-[#f5f3ff] text-lg sm:text-[24px] tracking-[-0.42px] drop-shadow-[0_0_16px_rgba(139,92,246,0.24)]"
-                  data-node-id="11:439"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.35, ease: TEXT_EASE }}
+                  className="font-bold text-[18px] sm:text-[24px] lg:text-[28px] tracking-[2.8px] uppercase bg-gradient-to-r from-[#a78bfa] via-[#c084fc] to-[#38bdf8] bg-clip-text text-transparent"
+                  data-node-id="11:139"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.2, ease: TEXT_EASE }}
                 >
-                  “A creative problem-solver bridging the gap between imagination and functional design.”
-                </motion.p>
-
-                <motion.p
-                  className="font-normal leading-[1.55] lg:leading-[29px] text-[#b8b0cc] text-base sm:text-[19px] drop-shadow-[0_0_14px_rgba(139,92,246,0.18)]"
-                  data-node-id="11:195"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.45, ease: TEXT_EASE }}
-                >
-                  A designer and visual thinker dedicated to crafting impactful digital experiences and brand identities. Blending creativity with strategy, I help turn unique ideas into thoughtful, user-centered designs. Let’s build something remarkable together.
+                  UI/UX Designer
                 </motion.p>
               </div>
 
-              <motion.div
-                className="relative h-[260px] sm:h-[380px] lg:h-[432px] w-full lg:w-[500px] rounded-[32px] p-[10px] overflow-hidden shrink-0 shadow-[0_0_40px_-6px_rgba(139,92,246,0.5)]"
-                data-node-id="8:102"
-                data-name="Mountain portrait"
-                style={{ transformOrigin: "50% 50%" }}
-                initial={{ opacity: 0, x: 1.793, y: 120 }}
-                animate={{ opacity: 1, x: 0, y: 0 }}
-                transition={{
-                  opacity: { duration: 0.6, delay: 0.3, ease: SECTION_EASE },
-                  x: { duration: 0.9, delay: 0.15, ease: PORTRAIT_EASE },
-                  y: { duration: 0.9, delay: 0.15, ease: PORTRAIT_EASE },
-                }}
-              >
-                {/* One big moving AI-style multicolor gradient stroke */}
+              {/* Asymmetric Bento Grid */}
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                {/* Wide Portrait Showcase Card */}
                 <motion.div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-[60%] rounded-full"
-                  style={{
-                    background:
-                      "conic-gradient(from 0deg, #8b5cf6, #38bdf8, #34d399, #f472b6, #ffb020, #8b5cf6)",
+                  className="relative lg:col-span-7 h-[320px] sm:h-[420px] lg:h-[470px] rounded-[28px] shadow-[0_24px_70px_-20px_rgba(139,92,246,0.45)]"
+                  data-node-id="8:102"
+                  data-name="Mountain portrait"
+                  initial={{ opacity: 0, y: 36 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    opacity: { duration: 0.65, delay: 0.25, ease: SECTION_EASE },
+                    y: { duration: 0.85, delay: 0.18, ease: PORTRAIT_EASE },
                   }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 4.5, ease: "linear", repeat: Infinity }}
-                />
-                <img
-                  alt="Mountain portrait"
-                  className="relative z-10 size-full object-cover rounded-[22px] bg-[#eee7fb]"
-                  src={imgMountainPortrait}
-                />
-              </motion.div>
-            </div>
+                >
+                  <FigmaOrbit indices={[0, 5, 10, 11]} growEveryMs={2200} />
+                  <div className="relative size-full rounded-[28px] p-[6px] overflow-hidden">
+                    <motion.div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-[60%] rounded-full"
+                      style={{
+                        background:
+                          "conic-gradient(from 0deg, #8b5cf6, #38bdf8, #34d399, #f472b6, #ffb020, #8b5cf6)",
+                      }}
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 6, ease: "linear", repeat: Infinity }}
+                    />
+                    <div className="relative z-10 size-full overflow-hidden rounded-[22px] bg-[#161224]">
+                      <img
+                        alt="Mountain portrait"
+                        className="size-full object-cover"
+                        src={imgMountainPortrait}
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0b0912]/90 via-[#0b0912]/45 to-transparent"
+                      />
+                      <p
+                        className="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-6 max-w-[540px] font-medium leading-[1.35] text-[#f5f3ff] text-[15.5px] sm:text-[19px] tracking-[-0.2px]"
+                        data-node-id="11:439"
+                      >
+                        “A creative problem-solver bridging the gap between imagination and functional design.”
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Right stacked info & stats column */}
+                <div className="lg:col-span-5 flex flex-col gap-5">
+                  <motion.div
+                    className="relative flex flex-1 flex-col justify-between gap-6 rounded-[28px] border border-[#2a223d] bg-[#161224]/90 p-6 sm:p-8 backdrop-blur-md"
+                    initial={{ opacity: 0, y: 32 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.3, ease: SECTION_EASE }}
+                  >
+                    <FigmaOrbit indices={[1, 2, 3, 4]} growEveryMs={2500} />
+                    <p
+                      className="font-normal leading-[1.6] text-[#d4cde8] text-[16px] sm:text-[18px]"
+                      data-node-id="11:195"
+                    >
+                      A designer and visual thinker dedicated to crafting impactful digital experiences and brand identities. Blending creativity with strategy, I help turn unique ideas into thoughtful, user-centered designs.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href="#work"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#f5f3ff] px-5 py-2.5 text-[14px] font-bold text-[#110d1c] transition-transform hover:scale-[1.03]"
+                      >
+                        Explore work ↓
+                      </a>
+                      <a
+                        href="#contact"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-[14px] font-bold text-white transition-colors hover:bg-white/15"
+                      >
+                        Say hi →
+                      </a>
+                    </div>
+                  </motion.div>
+
+                  {/* Two compact stat cards */}
+                  <div className="relative grid grid-cols-2 gap-5">
+                    <FigmaOrbit indices={[6, 7, 8, 9]} growEveryMs={2800} />
+                    <motion.div
+                      className="flex flex-col justify-between rounded-[24px] border border-[#2a223d] bg-[#161224]/90 p-5 sm:p-6"
+                      initial={{ opacity: 0, y: 28 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.65, delay: 0.38, ease: SECTION_EASE }}
+                    >
+                      <span className="text-[36px] sm:text-[42px] font-bold leading-none tracking-[-0.04em] text-[#c084fc]">
+                        06
+                      </span>
+                      <span className="mt-2 text-[13px] font-medium text-[#b8b0cc]">
+                        Case studies shipped
+                      </span>
+                    </motion.div>
+
+                    <motion.div
+                      className="flex flex-col justify-between rounded-[24px] border border-[#2a223d] bg-[#161224]/90 p-5 sm:p-6"
+                      initial={{ opacity: 0, y: 28 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.65, delay: 0.44, ease: SECTION_EASE }}
+                    >
+                      <span className="text-[36px] sm:text-[42px] font-bold leading-none tracking-[-0.04em] text-[#38bdf8]">
+                        B.Des
+                      </span>
+                      <span className="mt-2 text-[13px] font-medium text-[#b8b0cc]">
+                        Product &amp; Industrial · LPU
+                      </span>
+                    </motion.div>
+                  </div>
+                </div>
+              </div>
             </section>
 
             <HeroPlayground />
