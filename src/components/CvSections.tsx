@@ -211,13 +211,6 @@ export function ExperienceSection() {
           From UI/UX design systems and accessible web products to building an
           independent clothing brand — drag the deck to explore each role.
         </p>
-        <a
-          href="/Indrajeet-Kumar-CV.pdf"
-          download="Indrajeet-Kumar-CV.pdf"
-          className="mt-1 inline-flex items-center gap-2 rounded-full bg-[#5c32a6] px-[22px] py-[12px] text-[14.5px] font-bold text-white transition-colors hover:bg-[#3f2275]"
-        >
-          Download CV (PDF) ↓
-        </a>
       </motion.div>
 
       {/* Curved draggable arc stage */}
