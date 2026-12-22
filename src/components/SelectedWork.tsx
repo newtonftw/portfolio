@@ -52,7 +52,7 @@ const WORK_CARDS: ReadonlyArray<WorkCard> = [
     surface: "dark",
     layout: "center-dark",
     accent: "#4ade5a",
-    image: "/assets/f8a90ab42655f1f9.png",
+    logo: "/assets/firstshow-logo.png",
   },
   {
     id: "healthease",
@@ -272,6 +272,12 @@ export default function SelectedWork() {
                             <span className="h-1.5 w-6 rounded-full bg-[#050505]" />
                           </div>
                         </div>
+                      ) : card.logo ? (
+                        <img
+                          src={card.logo}
+                          alt={card.title}
+                          className="h-auto w-full max-w-[160px] select-none transition-transform duration-500 group-hover:scale-105"
+                        />
                       ) : (
                         <img
                           src={card.image}
