@@ -557,11 +557,6 @@ const MARQUEE_EDUCATION_CARDS = [...EDUCATION_CARDS, ...EDUCATION_CARDS];
 
 export function EducationSection() {
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ startX: number; startScroll: number; active: boolean }>({
-    startX: 0,
-    startScroll: 0,
-    active: false,
-  });
 
   useEffect(() => {
     const el = scrollerRef.current;
@@ -576,12 +571,10 @@ export function EducationSection() {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      if (!dragRef.current.active) {
-        const half = el.scrollWidth / 2;
-        if (half > 0) {
-          el.scrollLeft += speedPxPerSec * dt;
-          if (el.scrollLeft >= half) el.scrollLeft -= half;
-        }
+      const half = el.scrollWidth / 2;
+      if (half > 0) {
+        el.scrollLeft += speedPxPerSec * dt;
+        if (el.scrollLeft >= half) el.scrollLeft -= half;
       }
       rafId = window.requestAnimationFrame(tick);
     };
@@ -599,24 +592,6 @@ export function EducationSection() {
     else if (el.scrollLeft <= 0) el.scrollLeft += half;
   };
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "touch") return; // Let native touch momentum scroll handle phones
-    const el = scrollerRef.current;
-    if (!el) return;
-    dragRef.current = { startX: e.clientX, startScroll: el.scrollLeft, active: true };
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
-    const el = scrollerRef.current;
-    if (!el) return;
-    el.scrollLeft = dragRef.current.startScroll - (e.clientX - dragRef.current.startX);
-  };
-
-  const handlePointerUp = () => {
-    dragRef.current.active = false;
-  };
-
   return (
     <section
       id="education"
@@ -626,18 +601,11 @@ export function EducationSection() {
       <div className="bg-[#e2dbee]/30 h-px w-full" />
       <Heading label="04 / EDUCATION" title="Education" />
 
-      {/* Edge-to-edge infinite gliding + manually scrollable/draggable poster strip */}
+      {/* Edge-to-edge infinite gliding + scrollable poster strip (no mouse drag) */}
       <div
         ref={scrollerRef}
         onScroll={handleScroll}
-        onMouseLeave={() => {
-          dragRef.current.active = false;
-        }}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        className="relative left-1/2 -translate-x-1/2 w-screen cursor-grab overflow-x-auto pt-6 pb-10 select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative left-1/2 -translate-x-1/2 w-screen overflow-x-auto pt-6 pb-10 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <div className="flex w-max gap-5 pr-5">
           {MARQUEE_EDUCATION_CARDS.map((card, i) => (
