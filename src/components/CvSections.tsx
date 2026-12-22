@@ -371,39 +371,6 @@ export function ExperienceSection() {
           <span className="size-2 rounded-full bg-[#f5f3ff]" />
         </motion.div>
       </div>
-
-      {/* Controls & dots */}
-      <div className="flex items-center justify-center gap-4 -mt-4">
-        <button
-          type="button"
-          onClick={() => step(-1)}
-          aria-label="Previous experience"
-          className="flex size-9 items-center justify-center rounded-full border border-[#3a2f56] text-[#f5f3ff] transition-colors hover:border-[#c084fc] hover:text-[#c084fc]"
-        >
-          ←
-        </button>
-        <div className="flex items-center gap-2">
-          {EXPERIENCE_CARDS.map((card, i) => (
-            <button
-              key={card.id}
-              type="button"
-              onClick={() => setActive(i)}
-              aria-label={`Show ${card.title}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                active === i ? "w-7 bg-[#c084fc]" : "w-2 bg-[#4a3e68] hover:bg-[#7e6da8]"
-              }`}
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => step(1)}
-          aria-label="Next experience"
-          className="flex size-9 items-center justify-center rounded-full border border-[#3a2f56] text-[#f5f3ff] transition-colors hover:border-[#c084fc] hover:text-[#c084fc]"
-        >
-          →
-        </button>
-      </div>
     </section>
   );
 }
