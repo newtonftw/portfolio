@@ -147,17 +147,28 @@ export default function SelectedWork() {
           const descClass = isDark ? "text-[#a1a1aa]" : "text-[#5f5f5f]";
 
           return (
-            <motion.article
+            <motion.div
               key={card.id}
-              id={card.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: SECTION_EASE }}
-              className={`group relative flex min-h-[470px] flex-col overflow-hidden rounded-[4px] border transition-colors duration-300 ${bgClass} ${
-                isDark ? "hover:border-white/30" : "hover:border-black/30"
-              }`}
+              className="group relative flex"
             >
+              {/* Respective accent glow behind the card on hover */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-2 z-0 rounded-[12px] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-60"
+                style={{
+                  background: `radial-gradient(circle at 50% 50%, ${card.accent}, transparent 72%)`,
+                }}
+              />
+              <article
+                id={card.id}
+                className={`relative z-10 flex min-h-[470px] w-full flex-col overflow-hidden rounded-[4px] border transition-all duration-300 group-hover:-translate-y-1 ${bgClass} ${
+                  isDark ? "group-hover:border-white/30" : "group-hover:border-black/30"
+                }`}
+              >
               {/* Subtle halftone dot-matrix texture like maayasthra.com */}
               <div
                 aria-hidden="true"
@@ -304,7 +315,8 @@ export default function SelectedWork() {
                   </>
                 )}
               </a>
-            </motion.article>
+              </article>
+            </motion.div>
           );
         })}
       </div>
