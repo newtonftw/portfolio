@@ -123,9 +123,6 @@ export default function SelectedWork() {
         transition={{ duration: 0.55, ease: SECTION_EASE }}
       >
         <div className="flex flex-col font-bold gap-[8px]" data-node-id="14:8">
-          <p className="leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
-            01 / PORTFOLIO
-          </p>
           <h2 className="leading-[1.1] lg:leading-[70px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
             Selected work
           </h2>

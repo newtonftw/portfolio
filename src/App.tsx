@@ -184,9 +184,6 @@ export default function App() {
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.55, ease: SECTION_EASE }}
             >
-              <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
-                02 / PROCESS
-              </p>
               <h2 className="font-bold leading-[1.15] lg:leading-[77px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
                 How I design
               </h2>

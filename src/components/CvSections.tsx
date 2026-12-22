@@ -56,12 +56,9 @@ const OTHER_INTERESTS = [
   { title: "AI building", detail: "Toki Moki" },
 ];
 
-function Heading({ label, title }: { label: string; title: string }) {
+function Heading({ title }: { label?: string; title: string }) {
   return (
     <motion.div className="flex flex-col gap-[10px]" {...reveal}>
-      <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
-        {label}
-      </p>
       <h2 className="font-bold leading-[1.15] lg:leading-[77px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
         {title}
       </h2>
