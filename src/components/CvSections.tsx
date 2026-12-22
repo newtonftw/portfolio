@@ -556,58 +556,34 @@ function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: s
 const MARQUEE_EDUCATION_CARDS = [...EDUCATION_CARDS, ...EDUCATION_CARDS];
 
 export function EducationSection() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let rafId = 0;
-    let lastTime = performance.now();
-    const speedPxPerSec = 42;
-
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      const half = el.scrollWidth / 2;
-      if (half > 0) {
-        el.scrollLeft += speedPxPerSec * dt;
-        if (el.scrollLeft >= half) el.scrollLeft -= half;
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
-  }, []);
-
-  const handleScroll = () => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const half = el.scrollWidth / 2;
-    if (half <= 0) return;
-    if (el.scrollLeft >= half) el.scrollLeft -= half;
-    else if (el.scrollLeft <= 0) el.scrollLeft += half;
-  };
-
   return (
     <section
       id="education"
       className="flex flex-col gap-8 lg:gap-12"
       data-name="Education"
     >
+      <style>{`
+        @keyframes education-marquee {
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .education-marquee-track {
+          animation: education-marquee 32s linear infinite;
+          will-change: transform;
+          backface-visibility: hidden;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .education-marquee-track {
+            animation: none;
+          }
+        }
+      `}</style>
       <div className="bg-[#e2dbee]/30 h-px w-full" />
       <Heading label="04 / EDUCATION" title="Education" />
 
-      {/* Edge-to-edge infinite gliding + scrollable poster strip (no mouse drag) */}
-      <div
-        ref={scrollerRef}
-        onScroll={handleScroll}
-        className="relative left-1/2 -translate-x-1/2 w-screen overflow-x-auto pt-6 pb-10 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        <div className="flex w-max gap-5 pr-5">
+      {/* Edge-to-edge GPU-composited continuous gliding poster strip */}
+      <div className="relative left-1/2 -translate-x-1/2 w-screen overflow-hidden pt-6 pb-10 select-none">
+        <div className="education-marquee-track flex w-max gap-5 pr-5">
           {MARQUEE_EDUCATION_CARDS.map((card, i) => (
             <article
               key={`${card.id}-${i}`}
