@@ -12,7 +12,6 @@ import LoadingScreen from "./components/LoadingScreen";
 import SiteNav from "./components/SiteNav";
 
 const imgMountainPortrait = "/assets/7f5eb424f17deac5.png";
-const imgHome = "/assets/cdab26dee30cfb9d.svg";
 
 const TEXT_EASE: [number, number, number, number] = [0.279, 0, 0.231, 1];
 const SECTION_EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -22,52 +21,48 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className="flex-cursor bg-[#0b0912] text-[#f5f3ff] relative min-h-screen w-full overflow-x-hidden"
+        className="flex-cursor bg-[#0b0912] text-[#f5f3ff] relative min-h-[100dvh] w-full overflow-x-clip"
         data-node-id="2:2"
         data-name="home"
       >
         <InteractiveBackground />
         <HomeCursor />
-        {/* Radial background motion */}
+        {/* Soft dark-tuned ambient violet glow (scales cleanly on mobile & desktop) */}
         <div
-          className="pointer-events-none fixed inset-0 opacity-40 overflow-hidden"
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
           data-node-id="12:2"
           data-name="Radial background motion"
         >
           <motion.div
-            className="absolute inset-[-7.83%_-32.64%_33.17%_-32.64%]"
-            data-node-id="12:3"
+            className="absolute -left-[25%] -top-[15%] h-[70dvh] w-[90vw] rounded-full opacity-45 blur-3xl"
             style={{
-              transformOrigin: "50% 50%",
-              backgroundImage:
-                "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 2380 2158.6' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(69.12 0 0 81.43 729.2 1064.9)'><stop stop-color='rgba(118,80,175,0.83)' offset='0'/><stop stop-color='rgba(131,91,187,0.77)' offset='0.29'/><stop stop-color='rgba(146,107,199,0.51)' offset='0.55'/><stop stop-color='rgba(167,133,212,0.17)' offset='0.78'/><stop stop-color='rgba(167,133,212,0)' offset='1'/></radialGradient></defs></svg>\")",
+              background:
+                "radial-gradient(circle, rgba(118,80,175,0.65) 0%, rgba(92,50,166,0.22) 48%, transparent 74%)",
             }}
-            data-name="Drifting violet glow"
             initial={{ x: 0, y: 0 }}
-            animate={{ x: [0, 320, 415, 0], y: [0, -145, 30, 0] }}
+            animate={{ x: [0, 80, -20, 0], y: [0, 40, -25, 0] }}
             transition={{
-              duration: 10.5,
-              times: [0, 0.3143, 0.6476, 1],
+              duration: 12,
               ease: "easeInOut",
               repeat: Infinity,
             }}
           />
-          <div
-            className="absolute inset-0"
-            data-node-id="12:4"
+          <motion.div
+            className="absolute -right-[20%] bottom-[5%] h-[60dvh] w-[80vw] rounded-full opacity-35 blur-3xl"
             style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml;utf8,<svg viewBox='0 0 1440 2891' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(93.6 0 0 167.68 1281.6 1859.9)'><stop stop-color='rgba(244,233,253,0.75)' offset='0'/><stop stop-color='rgba(243,233,255,0.32)' offset='0.53'/><stop stop-color='rgba(243,233,255,0)' offset='1'/></radialGradient></defs></svg>\")",
+              background:
+                "radial-gradient(circle, rgba(139,92,246,0.45) 0%, rgba(56,189,248,0.16) 50%, transparent 74%)",
             }}
-            data-name="Soft lavender highlight"
+            initial={{ x: 0, y: 0 }}
+            animate={{ x: [0, -60, 25, 0], y: [0, -45, 20, 0] }}
+            transition={{
+              duration: 14,
+              ease: "easeInOut",
+              repeat: Infinity,
+            }}
           />
         </div>
-
-        <img
-          alt=""
-          className="pointer-events-none fixed inset-0 block size-full object-cover opacity-50"
-          src={imgHome}
-        />
 
         {/* Navigation */}
         <SiteNav active="home" />

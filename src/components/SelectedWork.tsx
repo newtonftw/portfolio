@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 const SECTION_EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -326,6 +326,15 @@ function CornerBracket({ color }: { color: string }) {
 /** Maayasthra-inspired sharp editorial poster grid for Selected Work. */
 export default function SelectedWork() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [alwaysPlay, setAlwaysPlay] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: none), (max-width: 1023px)");
+    const sync = () => setAlwaysPlay(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   return (
     <section
@@ -358,7 +367,7 @@ export default function SelectedWork() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {WORK_CARDS.map((card, i) => {
           const isDark = card.surface === "dark";
-          const isHovered = hoveredId === card.id;
+          const isHovered = alwaysPlay || hoveredId === card.id;
           const tokiHovered = card.isToki && isHovered;
           const activeImg = isHovered && card.hoverGif ? card.hoverGif : card.image;
           const bgClass =

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
 const EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -132,7 +132,16 @@ export function ExperienceSection() {
   const [active, setActive] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   const dragStartX = useRef<number | null>(null);
 
   const cursorX = useMotionValue(0);
@@ -206,7 +215,7 @@ export function ExperienceSection() {
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
-        className={`relative left-1/2 -translate-x-1/2 flex h-[620px] sm:h-[660px] w-screen select-none items-start pt-6 sm:pt-8 justify-center overflow-hidden touch-pan-y md:cursor-none ${
+        className={`relative left-1/2 -translate-x-1/2 flex h-[500px] sm:h-[660px] w-screen select-none items-start pt-5 sm:pt-8 justify-center overflow-hidden touch-pan-y md:cursor-none ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -245,12 +254,12 @@ export function ExperienceSection() {
         </svg>
 
         {/* Arc cards */}
-        <div className="relative h-[540px] sm:h-[560px] w-full max-w-[440px]">
+        <div className="relative h-[445px] sm:h-[560px] w-[82vw] max-w-[310px] sm:w-full sm:max-w-[440px]">
           {EXPERIENCE_CARDS.map((card, i) => {
             const offset = wrapOffset(i, active, total);
             const isActive = offset === 0;
-            const translateX = offset * 400;
-            const translateY = Math.abs(offset) * 76;
+            const translateX = offset * (isMobile ? 265 : 400);
+            const translateY = Math.abs(offset) * (isMobile ? 48 : 76);
             const rotate = offset * 12;
             const scale = isActive ? 1 : 0.9;
 
@@ -280,50 +289,50 @@ export function ExperienceSection() {
                     : "0 16px 40px -20px rgba(0,0,0,0.4)",
                   zIndex: isActive ? 20 : 10,
                 }}
-                className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[28px] p-6 sm:p-7 text-[#111111] ${
+                className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[22px] sm:rounded-[28px] p-4 sm:p-7 text-[#111111] ${
                   isActive ? "" : "cursor-pointer md:cursor-none hover:opacity-85"
                 }`}
               >
                 {/* Top pill badge pair like Orbix ("Live Now" style) */}
-                <div className="flex flex-col items-center gap-3 text-center">
+                <div className="flex flex-col items-center gap-2 sm:gap-3 text-center">
                   <div className="inline-flex items-center overflow-hidden rounded-full shadow-sm">
                     <span
-                      className="inline-flex h-8 items-center px-3 text-[11px] font-bold uppercase tracking-[0.8px] text-white"
+                      className="inline-flex h-6 sm:h-8 items-center px-2.5 sm:px-3 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.8px] text-white"
                       style={{ backgroundColor: card.badgeColor }}
                     >
                       {card.badge}
                     </span>
-                    <span className="inline-flex h-8 items-center bg-white/95 px-3.5 text-[12px] font-semibold text-[#111111]">
+                    <span className="inline-flex h-6 sm:h-8 items-center bg-white/95 px-2.5 sm:px-3.5 text-[10.5px] sm:text-[12px] font-semibold text-[#111111]">
                       {card.statusLabel}
                     </span>
                   </div>
 
                   {/* Title / Logo */}
-                  <div className="flex flex-col items-center gap-1">
+                  <div className="flex flex-col items-center gap-0.5 sm:gap-1">
                     {card.logo ? (
                       <img
                         src={card.logo}
                         alt={card.title}
-                        className="my-0.5 h-[26px] w-auto select-none invert mix-blend-multiply"
+                        className="my-0.5 h-[20px] sm:h-[26px] w-auto select-none invert mix-blend-multiply"
                       />
                     ) : (
-                      <h3 className="text-[30px] sm:text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0d0d12]">
+                      <h3 className="text-[24px] sm:text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0d0d12]">
                         {card.title}
                       </h3>
                     )}
-                    <p className="text-[13px] font-semibold text-[#111111]/70">
+                    <p className="text-[11.5px] sm:text-[13px] font-semibold text-[#111111]/70">
                       {card.subtitle}
                     </p>
                   </div>
 
-                  <p className="max-w-[360px] text-[13.5px] leading-[1.45] text-[#111111]/85">
+                  <p className="max-w-[360px] text-[12px] sm:text-[13.5px] leading-[1.4] sm:leading-[1.45] text-[#111111]/85">
                     {card.summary}
                   </p>
                 </div>
 
                 {/* Inner framed highlights sheet mimicking the phone/card preview */}
-                <div className="mt-4 flex flex-col gap-2.5 rounded-[20px] border border-black/10 bg-white/90 p-4 sm:p-5 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.22)] backdrop-blur-sm">
-                  <ul className="flex flex-col gap-2 text-[12.5px] sm:text-[13px] leading-[1.4] text-[#1f2937]">
+                <div className="mt-3 sm:mt-4 flex flex-col gap-2 sm:gap-2.5 rounded-[16px] sm:rounded-[20px] border border-black/10 bg-white/90 p-3 sm:p-5 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.22)] backdrop-blur-sm">
+                  <ul className="flex flex-col gap-1.5 sm:gap-2 text-[11px] sm:text-[13px] leading-[1.35] sm:leading-[1.4] text-[#1f2937]">
                     {card.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2">
                         <span
@@ -547,41 +556,108 @@ function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: s
 const MARQUEE_EDUCATION_CARDS = [...EDUCATION_CARDS, ...EDUCATION_CARDS];
 
 export function EducationSection() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
+  const dragRef = useRef<{ startX: number; startScroll: number; active: boolean }>({
+    startX: 0,
+    startScroll: 0,
+    active: false,
+  });
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    const speedPxPerSec = 42;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!pausedRef.current && !dragRef.current.active) {
+        const half = el.scrollWidth / 2;
+        if (half > 0) {
+          el.scrollLeft += speedPxPerSec * dt;
+          if (el.scrollLeft >= half) el.scrollLeft -= half;
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
+  const handleScroll = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const half = el.scrollWidth / 2;
+    if (half <= 0) return;
+    if (el.scrollLeft >= half) el.scrollLeft -= half;
+    else if (el.scrollLeft <= 0) el.scrollLeft += half;
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") return; // Let native touch momentum scroll handle phones
+    const el = scrollerRef.current;
+    if (!el) return;
+    dragRef.current = { startX: e.clientX, startScroll: el.scrollLeft, active: true };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    el.scrollLeft = dragRef.current.startScroll - (e.clientX - dragRef.current.startX);
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current.active = false;
+  };
+
   return (
     <section
       id="education"
       className="flex flex-col gap-8 lg:gap-12"
       data-name="Education"
     >
-      <style>{`
-        @keyframes education-marquee {
-          from { transform: translate3d(0, 0, 0); }
-          to { transform: translate3d(-50%, 0, 0); }
-        }
-        .education-marquee-track {
-          animation: education-marquee 30s linear infinite;
-          will-change: transform;
-        }
-        .education-marquee-wrap:hover .education-marquee-track {
-          animation-play-state: paused;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .education-marquee-track {
-            animation: none;
-          }
-        }
-      `}</style>
       <div className="bg-[#e2dbee]/30 h-px w-full" />
       <Heading label="04 / EDUCATION" title="Education" />
 
-      {/* Edge-to-edge infinite gliding FocoTik-style poster strip (pauses on hover) */}
-      <div className="education-marquee-wrap relative left-1/2 -translate-x-1/2 w-screen overflow-hidden pt-6 pb-10">
-        <div className="education-marquee-track flex w-max gap-5 pr-5">
+      {/* Edge-to-edge infinite gliding + manually scrollable/draggable poster strip */}
+      <div
+        ref={scrollerRef}
+        onScroll={handleScroll}
+        onMouseEnter={() => {
+          pausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          pausedRef.current = false;
+          dragRef.current.active = false;
+        }}
+        onTouchStart={() => {
+          pausedRef.current = true;
+        }}
+        onTouchEnd={() => {
+          window.setTimeout(() => {
+            pausedRef.current = false;
+          }, 900);
+        }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className="relative left-1/2 -translate-x-1/2 w-screen cursor-grab overflow-x-auto pt-6 pb-10 select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <div className="flex w-max gap-5 pr-5">
           {MARQUEE_EDUCATION_CARDS.map((card, i) => (
             <article
               key={`${card.id}-${i}`}
               style={{ background: card.background }}
-              className="group relative flex h-[480px] sm:h-[520px] w-[82vw] sm:w-[370px] lg:w-[400px] shrink-0 flex-col justify-between overflow-hidden rounded-[26px] border border-white/12 p-7 text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.015] hover:border-white/30"
+              className="group relative flex h-[460px] sm:h-[520px] w-[80vw] sm:w-[370px] lg:w-[400px] shrink-0 flex-col justify-between overflow-hidden rounded-[26px] border border-white/12 p-6 sm:p-7 text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.015] hover:border-white/30"
             >
               {/* Soft top & bottom dark scrim for crisp readability */}
               <div
@@ -597,7 +673,7 @@ export function EducationSection() {
 
               {/* Top heading */}
               <div className="relative z-10 flex flex-col gap-1.5">
-                <h3 className="text-[28px] sm:text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+                <h3 className="text-[26px] sm:text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
                   {card.title}
                 </h3>
                 <p className="text-[14px] font-medium text-white/78">

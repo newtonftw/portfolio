@@ -128,7 +128,19 @@ export default function InteractiveBackground({ palette = "portfolio" }: { palet
     };
   }, [enabled, prefersReducedMotion, x, y, x2, y2, x3, y3, hue, pal]);
 
-  if (!enabled || prefersReducedMotion) return null;
+  if (!enabled || prefersReducedMotion) {
+    // Provide a rich, GPU-friendly static ambient glow on mobile/touch & reduced motion.
+    const staticGlow = pal
+      .layers({ x: 25, y: 18, x2: 65, y2: 35, x3: 40, y3: 62, h: pal.hue[0] })
+      .join(", ");
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{ backgroundImage: staticGlow }}
+      />
+    );
+  }
 
   return (
     <motion.div

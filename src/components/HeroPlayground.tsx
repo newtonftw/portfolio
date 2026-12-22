@@ -220,6 +220,31 @@ export default function HeroPlayground() {
   >([]);
   const count = SNIPPET_CARDS.length;
 
+  // Auto-cycle snapshots on mobile / touch viewports where there's no hover.
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: none), (max-width: 1023px)");
+    const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+
+    const sync = () => {
+      if (timer) window.clearInterval(timer);
+      if (mq.matches && !reduceMq.matches) {
+        timer = window.setInterval(() => {
+          setActive((prev) => (prev + 1) % count);
+        }, 3000);
+      }
+    };
+
+    sync();
+    mq.addEventListener("change", sync);
+    reduceMq.addEventListener("change", sync);
+    return () => {
+      if (timer) window.clearInterval(timer);
+      mq.removeEventListener("change", sync);
+      reduceMq.removeEventListener("change", sync);
+    };
+  }, [count]);
+
   const fireBoom = useCallback((accent: string) => {
     const el = deckRef.current;
     if (!el) return;
