@@ -16,6 +16,7 @@ type WorkCard = {
   image?: string;
   hoverGif?: string;
   logo?: string;
+  titleLogo?: string;
   isToki?: boolean;
 };
 
@@ -32,6 +33,7 @@ const WORK_CARDS: ReadonlyArray<WorkCard> = [
     accent: "#145aaf",
     image: "/assets/f4cc309d460c7531.png",
     hoverGif: "/assets/flex-cover.gif",
+    titleLogo: "/assets/flex-logo.png",
   },
   {
     id: "local-grocer",
@@ -45,6 +47,7 @@ const WORK_CARDS: ReadonlyArray<WorkCard> = [
     accent: "#217a4b",
     image: "/assets/391bbf2d4dd807e4.png",
     hoverGif: "/assets/local-grocer-slide-2.gif",
+    titleLogo: "/assets/localgrocer/brand-badge.png",
   },
   {
     id: "first-show",
@@ -69,6 +72,7 @@ const WORK_CARDS: ReadonlyArray<WorkCard> = [
     layout: "top-copy",
     accent: "#3f6ac2",
     image: "/assets/814d31caf332c4e3.png",
+    titleLogo: "/assets/healthease-logo.png",
   },
   {
     id: "toki-moki",
@@ -426,9 +430,17 @@ export default function SelectedWork() {
                       >
                         {card.num} / {card.category}
                       </span>
-                      <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em]">
-                        {card.title}
-                      </h3>
+                      {card.titleLogo ? (
+                        <img
+                          src={card.titleLogo}
+                          alt={card.title}
+                          className="h-[38px] w-auto self-start object-contain object-left"
+                        />
+                      ) : (
+                        <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em]">
+                          {card.title}
+                        </h3>
+                      )}
                       <p className={`text-[14.5px] leading-[22px] ${descClass}`}>
                         {card.desc}
                       </p>
@@ -475,9 +487,18 @@ export default function SelectedWork() {
                       )}
                     </div>
                     <div className="flex flex-col gap-3">
-                      <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em]">
-                        {card.title}
-                      </h3>
+                      {!card.logo &&
+                        (card.titleLogo ? (
+                          <img
+                            src={card.titleLogo}
+                            alt={card.title}
+                            className="h-[38px] w-auto self-start object-contain object-left"
+                          />
+                        ) : (
+                          <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em]">
+                            {card.title}
+                          </h3>
+                        ))}
                       <p className={`text-[14.5px] leading-[22px] ${descClass}`}>
                         {card.desc}
                       </p>
@@ -564,9 +585,11 @@ export default function SelectedWork() {
                     </div>
 
                     <div className="flex flex-col gap-2.5">
-                      <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
-                        {card.title}
-                      </h3>
+                      {!card.logo && (
+                        <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+                          {card.title}
+                        </h3>
+                      )}
                       <p className={`text-[14.5px] leading-[22px] ${descClass}`}>
                         {card.desc}
                       </p>
