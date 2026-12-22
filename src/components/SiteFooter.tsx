@@ -225,7 +225,7 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
               </li>
               <li>
                 <a
-                  href="https://www.instagram.com/theformattt/"
+                  href="https://www.instagram.com/stillindrajeet/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:opacity-75 transition-opacity"
