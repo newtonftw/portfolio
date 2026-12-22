@@ -9,6 +9,13 @@ export default function LoadingScreen() {
   const [wordIndex, setWordIndex] = useState(0);
 
   useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 767px), (hover: none)").matches;
+    const minDurationMs = isMobile ? 3800 : 2600;
+    const fallbackMs = isMobile ? 5400 : 4200;
+    const progressStepMs = isMobile ? 74 : 52;
+    const wordStepMs = isMobile ? 600 : 420;
+    const holdAt100Ms = isMobile ? 450 : 320;
+
     let pageLoaded = document.readyState === "complete";
     let minimumDurationElapsed = false;
     let finished = false;
@@ -18,7 +25,7 @@ export default function LoadingScreen() {
         finished = true;
         setProgress(100);
         setWordIndex(WORDS.length - 1);
-        window.setTimeout(() => setVisible(false), 320);
+        window.setTimeout(() => setVisible(false), holdAt100Ms);
       }
     };
     const handleLoad = () => {
@@ -30,22 +37,22 @@ export default function LoadingScreen() {
 
     const progressTimer = window.setInterval(() => {
       setProgress((prev) => (prev >= 96 ? prev : Math.min(96, prev + 2)));
-    }, 52);
+    }, progressStepMs);
 
     const wordTimer = window.setInterval(() => {
       setWordIndex((prev) => (prev < WORDS.length - 1 ? prev + 1 : prev));
-    }, 420);
+    }, wordStepMs);
 
     const minimumDurationTimer = window.setTimeout(() => {
       minimumDurationElapsed = true;
       finish();
-    }, 2600);
+    }, minDurationMs);
 
     const fallbackTimer = window.setTimeout(() => {
       pageLoaded = true;
       minimumDurationElapsed = true;
       finish();
-    }, 4200);
+    }, fallbackMs);
 
     return () => {
       window.removeEventListener("load", handleLoad);
