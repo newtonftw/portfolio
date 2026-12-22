@@ -155,12 +155,12 @@ export default function SelectedWork() {
               transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: SECTION_EASE }}
               className="group relative flex"
             >
-              {/* Respective accent glow behind the card on hover */}
+              {/* Respective accent glow outside and behind the card on hover */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-2 z-0 rounded-[12px] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-60"
+                className="pointer-events-none absolute -inset-6 z-0 rounded-[24px] opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
                 style={{
-                  background: `radial-gradient(circle at 50% 50%, ${card.accent}, transparent 72%)`,
+                  background: `radial-gradient(circle at 50% 50%, ${card.accent} 0%, ${card.accent}66 40%, transparent 72%)`,
                 }}
               />
               <article
