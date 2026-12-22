@@ -114,14 +114,8 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
   const instanceIdRef = useRef<number>(nextOrbitInstanceId++);
   const anchorRef = useRef<HTMLDivElement>(null);
   const logoRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const progressListRef = useRef<number[]>([]);
-  const dirListRef = useRef<number[]>([]);
-  if (progressListRef.current.length !== logos.length) {
-    const baseProgress = instanceIdRef.current * 0.27;
-    const baseDir = instanceIdRef.current % 2 === 0 ? 1 : -1;
-    progressListRef.current = logos.map((_, i) => baseProgress + i / logos.length);
-    dirListRef.current = logos.map((_, i) => (i % 2 === 0 ? baseDir : -baseDir));
-  }
+  const progressRef = useRef<number>(instanceIdRef.current * 0.27);
+  const dirRef = useRef<number>(instanceIdRef.current % 2 === 0 ? 1 : -1);
   const targetsRef = useRef<RectBox[]>([]);
   const nextStarId = useRef(0);
 
@@ -166,7 +160,7 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     spawnStars(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
   }, [big, reduceMotion]);
 
-  // Smooth per-badge perimeter orbit — only colliding badges reverse direction!
+  // Smooth perimeter orbit loop — whole line reverses together from exact clash point!
   useEffect(() => {
     if (reduceMotion) return;
     let rafId = 0;
@@ -176,6 +170,7 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
+      progressRef.current += dirRef.current * dt * speed;
 
       const parent = anchorRef.current?.parentElement;
       if (parent) {
@@ -183,10 +178,9 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
         const h = parent.offsetHeight;
         const count = logos.length;
         for (let i = 0; i < count; i++) {
-          progressListRef.current[i] += dirListRef.current[i] * dt * speed;
           const el = logoRefs.current[i];
           if (!el) continue;
-          const pt = pointOnPerimeter(progressListRef.current[i], w, h, 28);
+          const pt = pointOnPerimeter(progressRef.current + i / count, w, h, 28);
           el.style.transform = `translate3d(${pt.x}px, ${pt.y}px, 0) translate(-50%, -50%)`;
         }
       }
@@ -196,21 +190,21 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     return () => window.cancelAnimationFrame(rafId);
   }, [reduceMotion, logos.length]);
 
-  // Register badges and detect collisions with badges from other intro orbits.
+  // Register badges and detect collisions only with badges from other intro orbits.
   useEffect(() => {
     if (reduceMotion) return;
     const id = instanceIdRef.current;
     const entries: OrbitEntry[] = [];
 
-    logoRefs.current.forEach((el, idx) => {
+    logoRefs.current.forEach((el) => {
       if (!el) return;
       const entry: OrbitEntry = {
         el,
         instanceId: id,
         lastHit: 0,
         onCollide: (cx, cy) => {
-          dirListRef.current[idx] *= -1;
-          progressListRef.current[idx] += dirListRef.current[idx] * 0.009;
+          dirRef.current *= -1;
+          progressRef.current += dirRef.current * 0.008;
           spawnStars(cx, cy, 18, 1.9);
         },
       };
@@ -221,14 +215,14 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     const interval = window.setInterval(() => {
       const now = performance.now();
       for (const a of entries) {
-        if (now - a.lastHit < 600) continue;
+        if (now - a.lastHit < 900) continue;
         const ra = a.el.getBoundingClientRect();
         if (ra.width === 0 || ra.height === 0) continue;
         const ax = ra.left + ra.width / 2;
         const ay = ra.top + ra.height / 2;
 
         for (const b of ORBIT_REGISTRY) {
-          if (b.el === a.el || now - b.lastHit < 600) continue;
+          if (b.instanceId === id || now - b.lastHit < 900) continue;
           const rb = b.el.getBoundingClientRect();
           if (rb.width === 0 || rb.height === 0) continue;
           const bx = rb.left + rb.width / 2;
