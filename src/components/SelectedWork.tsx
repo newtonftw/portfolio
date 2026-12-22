@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 
 const SECTION_EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
@@ -104,6 +105,8 @@ function CornerBracket({ color }: { color: string }) {
 
 /** Maayasthra-inspired sharp editorial poster grid for Selected Work. */
 export default function SelectedWork() {
+  const [tokiHovered, setTokiHovered] = useState(false);
+
   return (
     <section
       id="work"
@@ -146,6 +149,8 @@ export default function SelectedWork() {
           return (
             <motion.div
               key={card.id}
+              onMouseEnter={() => card.isToki && setTokiHovered(true)}
+              onMouseLeave={() => card.isToki && setTokiHovered(false)}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
@@ -279,11 +284,47 @@ export default function SelectedWork() {
                       {card.isToki ? (
                         <div className="relative flex h-[118px] w-[118px] items-center justify-center rounded-full bg-white text-[#050505] shadow-[0_0_55px_rgba(255,255,255,0.28)] transition-transform duration-500 group-hover:scale-105">
                           <div className="flex flex-col items-center gap-2.5">
-                            <div className="flex items-center gap-3">
-                              <span className="h-6 w-3 rounded-full bg-[#050505]" />
-                              <span className="h-6 w-3 rounded-full bg-[#050505]" />
-                            </div>
-                            <span className="h-1.5 w-6 rounded-full bg-[#050505]" />
+                            <motion.div
+                              className="flex items-center gap-3"
+                              animate={tokiHovered ? { x: [0, 3, -3, 0] } : { x: 0 }}
+                              transition={
+                                tokiHovered
+                                  ? { duration: 1.6, repeat: Infinity, ease: "easeInOut" }
+                                  : { duration: 0.2 }
+                              }
+                            >
+                              <motion.span
+                                className="h-6 w-3 rounded-full bg-[#050505]"
+                                animate={tokiHovered ? { scaleY: [1, 1, 0.12, 1, 1] } : { scaleY: 1 }}
+                                transition={
+                                  tokiHovered
+                                    ? { duration: 2.2, times: [0, 0.42, 0.5, 0.58, 1], repeat: Infinity }
+                                    : { duration: 0.2 }
+                                }
+                              />
+                              <motion.span
+                                className="h-6 w-3 rounded-full bg-[#050505]"
+                                animate={tokiHovered ? { scaleY: [1, 1, 0.12, 1, 1] } : { scaleY: 1 }}
+                                transition={
+                                  tokiHovered
+                                    ? { duration: 2.2, times: [0, 0.42, 0.5, 0.58, 1], repeat: Infinity }
+                                    : { duration: 0.2 }
+                                }
+                              />
+                            </motion.div>
+                            <motion.span
+                              className="w-6 rounded-full bg-[#050505]"
+                              animate={
+                                tokiHovered
+                                  ? { height: [6, 15, 6, 17, 6], width: [24, 18, 26, 18, 24] }
+                                  : { height: 6, width: 24 }
+                              }
+                              transition={
+                                tokiHovered
+                                  ? { duration: 0.55, repeat: Infinity, ease: "easeInOut" }
+                                  : { duration: 0.2 }
+                              }
+                            />
                           </div>
                         </div>
                       ) : card.logo ? (
