@@ -206,6 +206,9 @@ export default function HeroPlayground() {
   const [boom, setBoom] = useState<{ key: number; x: number; y: number; color: string } | null>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const touchStartX = useRef<number | null>(null);
+  const didSwipeRef = useRef(false);
+  const autoCycleRef = useRef<number | undefined>(undefined);
   const sparksRef = useRef<
     Array<{
       x: number;
@@ -220,30 +223,31 @@ export default function HeroPlayground() {
   >([]);
   const count = SNIPPET_CARDS.length;
 
+  const resetAutoCycle = useCallback(() => {
+    if (autoCycleRef.current) window.clearInterval(autoCycleRef.current);
+    const isMobileLike = window.matchMedia("(hover: none), (max-width: 1023px)").matches;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isMobileLike && !reduce) {
+      autoCycleRef.current = window.setInterval(() => {
+        setActive((prev) => (prev + 1) % count);
+      }, 3000);
+    }
+  }, [count]);
+
   // Auto-cycle snapshots on mobile / touch viewports where there's no hover.
   useEffect(() => {
     const mq = window.matchMedia("(hover: none), (max-width: 1023px)");
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: number | undefined;
 
-    const sync = () => {
-      if (timer) window.clearInterval(timer);
-      if (mq.matches && !reduceMq.matches) {
-        timer = window.setInterval(() => {
-          setActive((prev) => (prev + 1) % count);
-        }, 3000);
-      }
-    };
-
-    sync();
-    mq.addEventListener("change", sync);
-    reduceMq.addEventListener("change", sync);
+    resetAutoCycle();
+    mq.addEventListener("change", resetAutoCycle);
+    reduceMq.addEventListener("change", resetAutoCycle);
     return () => {
-      if (timer) window.clearInterval(timer);
-      mq.removeEventListener("change", sync);
-      reduceMq.removeEventListener("change", sync);
+      if (autoCycleRef.current) window.clearInterval(autoCycleRef.current);
+      mq.removeEventListener("change", resetAutoCycle);
+      reduceMq.removeEventListener("change", resetAutoCycle);
     };
-  }, [count]);
+  }, [resetAutoCycle]);
 
   const fireBoom = useCallback((accent: string) => {
     const el = deckRef.current;
@@ -310,10 +314,32 @@ export default function HeroPlayground() {
     return () => window.cancelAnimationFrame(rafId);
   }, []);
 
+  const selectCard = (idx: number) => {
+    setActive(idx);
+    fireBoom(SNIPPET_CARDS[idx].accent);
+    resetAutoCycle();
+  };
+
   const handleCardEnter = () => {
     const nextIdx = (active + 1) % count;
-    setActive(nextIdx);
-    fireBoom(SNIPPET_CARDS[nextIdx].accent);
+    selectCard(nextIdx);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+    didSwipeRef.current = false;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const dx = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) > 36) {
+      didSwipeRef.current = true;
+      const nextIdx = dx < 0 ? (active + 1) % count : (active - 1 + count) % count;
+      selectCard(nextIdx);
+    }
   };
 
   const current = SNIPPET_CARDS[active];
@@ -396,16 +422,24 @@ export default function HeroPlayground() {
         })}
       </div>
 
-      {/* Center: Hover-switched card stack */}
+      {/* Center: Hover-switched & mobile-swipeable card stack */}
       <a
         href={current.href}
         aria-label={`Open ${current.title}`}
+        onClick={(e) => {
+          if (didSwipeRef.current) {
+            e.preventDefault();
+            didSwipeRef.current = false;
+          }
+        }}
         className="mx-auto block w-full max-w-[520px] focus:outline-none"
       >
         <div
           ref={deckRef}
           onMouseEnter={handleCardEnter}
-          className="relative flex h-[360px] w-full cursor-pointer items-center justify-center sm:h-[380px]"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="relative flex h-[360px] w-full cursor-pointer items-center justify-center touch-pan-y sm:h-[380px]"
         >
           {/* Back card 2 */}
           <motion.div
@@ -460,6 +494,41 @@ export default function HeroPlayground() {
           </AnimatePresence>
         </div>
       </a>
+
+      {/* Mobile snapshot switcher strip with desktop boom animation */}
+      <div className="flex lg:hidden w-full items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {SNIPPET_CARDS.map((card, idx) => {
+          const isActive = idx === active;
+          return (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => selectCard(idx)}
+              style={
+                isActive
+                  ? {
+                      borderColor: card.accent,
+                      backgroundColor: `${card.accent}22`,
+                      boxShadow: `0 0 18px -6px ${card.accent}`,
+                    }
+                  : undefined
+              }
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-[12px] font-semibold transition-all ${
+                isActive
+                  ? "text-white"
+                  : "border-white/12 bg-white/[0.04] text-white/60"
+              }`}
+            >
+              <span
+                className="size-1.5 rounded-full"
+                style={{ backgroundColor: isActive ? card.accent : "rgba(255,255,255,0.3)" }}
+              />
+              <span className="font-mono text-[11px] opacity-75">0{idx + 1}</span>
+              <span className="whitespace-nowrap">{card.title}</span>
+            </button>
+          );
+        })}
+      </div>
 
       {/* Right flank: Live counter, progress bar & quick open CTA */}
       <div className="hidden lg:flex flex-col items-start gap-5 self-center justify-self-end w-full max-w-[260px] rounded-[26px] border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md">
