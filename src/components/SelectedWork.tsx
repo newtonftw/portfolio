@@ -223,6 +223,92 @@ function FirstShowBubbles({ active }: { active: boolean }) {
   );
 }
 
+const FORMAT_TSHIRTS: ReadonlyArray<{
+  id: number;
+  left: string;
+  top: string;
+  size: number;
+  duration: number;
+  delay: number;
+  direction: 1 | -1;
+  color: string;
+  bobY: number;
+}> = [
+  { id: 0, left: "8%", top: "14%", size: 30, duration: 4.6, delay: 0.0, direction: 1, color: "#ff6b1a", bobY: -10 },
+  { id: 1, left: "78%", top: "12%", size: 26, duration: 3.9, delay: 0.12, direction: -1, color: "#ffffff", bobY: 10 },
+  { id: 2, left: "16%", top: "52%", size: 36, duration: 5.2, delay: 0.08, direction: -1, color: "#ffffff", bobY: -12 },
+  { id: 3, left: "82%", top: "48%", size: 32, duration: 4.3, delay: 0.18, direction: 1, color: "#ff6b1a", bobY: -8 },
+  { id: 4, left: "50%", top: "10%", size: 22, duration: 3.6, delay: 0.22, direction: 1, color: "#ff6b1a", bobY: 8 },
+  { id: 5, left: "6%", top: "78%", size: 24, duration: 4.8, delay: 0.15, direction: 1, color: "#ff6b1a", bobY: -9 },
+  { id: 6, left: "74%", top: "76%", size: 28, duration: 4.1, delay: 0.25, direction: -1, color: "#ffffff", bobY: -10 },
+];
+
+const TSHIRT_PATH =
+  "M8 3.5L4 6L2 9.5L5.5 11.2L7 8.5V20.5H17V8.5L18.5 11.2L22 9.5L20 6L16 3.5C15.2 4.9 13.7 5.8 12 5.8C10.3 5.8 8.8 4.9 8 3.5Z";
+
+function FormatTshirts({ active }: { active: boolean }) {
+  return (
+    <AnimatePresence>
+      {active && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[5] overflow-hidden"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          {FORMAT_TSHIRTS.map((shirt) => (
+            <motion.div
+              key={shirt.id}
+              className="absolute"
+              style={{ left: shirt.left, top: shirt.top }}
+              initial={{ opacity: 0, scale: 0.4, y: 0 }}
+              animate={{
+                opacity: [0, 0.85, 0.85],
+                scale: [0.4, 1.05, 1],
+                y: [0, shirt.bobY, 0],
+              }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              transition={{
+                opacity: { duration: 0.35, delay: shirt.delay },
+                scale: { duration: 0.4, delay: shirt.delay, ease: "easeOut" },
+                y: {
+                  duration: shirt.duration * 0.7,
+                  delay: shirt.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                },
+              }}
+            >
+              <motion.svg
+                width={shirt.size}
+                height={shirt.size}
+                viewBox="0 0 24 24"
+                fill="none"
+                animate={{ rotate: shirt.direction * 360 }}
+                transition={{
+                  duration: shirt.duration,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                style={{
+                  filter:
+                    shirt.color === "#ff6b1a"
+                      ? "drop-shadow(0 0 10px rgba(255,107,26,0.55))"
+                      : "drop-shadow(0 0 8px rgba(255,255,255,0.35))",
+                }}
+              >
+                <path d={TSHIRT_PATH} fill={shirt.color} />
+              </motion.svg>
+            </motion.div>
+          ))}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 function CornerBracket({ color }: { color: string }) {
   return (
     <span
@@ -318,6 +404,7 @@ export default function SelectedWork() {
 
               <CornerBracket color={card.accent} />
               {card.id === "first-show" && <FirstShowBubbles active={isHovered} />}
+              {card.id === "format" && <FormatTshirts active={isHovered} />}
 
               <a
                 href={card.href}
