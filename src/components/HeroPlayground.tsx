@@ -257,17 +257,17 @@ export default function HeroPlayground() {
     const cy = rect.top + rect.height / 2;
     const palette = [accent, "#ffffff", "#c084fc", "#38bdf8"];
 
-    for (let i = 0; i < 12; i++) {
-      const a = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.35;
-      const spd = 6 + Math.random() * 12;
+    for (let i = 0; i < 18; i++) {
+      const a = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.3;
+      const spd = 2.2 + Math.random() * 5.2;
       sparksRef.current.push({
         x: cx,
         y: cy,
         vx: Math.cos(a) * spd,
         vy: Math.sin(a) * spd,
         life: 0,
-        maxLife: 38 + Math.random() * 20,
-        size: 2 + Math.random() * 2.5,
+        maxLife: 78 + Math.random() * 34,
+        size: 3 + Math.random() * 3.5,
         color: palette[Math.floor(Math.random() * palette.length)],
       });
     }
@@ -296,8 +296,8 @@ export default function HeroPlayground() {
         if (s.life >= s.maxLife) continue;
         s.x += s.vx;
         s.y += s.vy;
-        s.vx *= 0.975;
-        s.vy *= 0.975;
+        s.vx *= 0.965;
+        s.vy *= 0.965;
         const alpha = 1 - s.life / s.maxLife;
         ctx.globalAlpha = alpha;
         ctx.fillStyle = s.color;
@@ -361,16 +361,16 @@ export default function HeroPlayground() {
         <motion.div
           key={`boom-${boom.key}`}
           aria-hidden="true"
-          initial={{ scale: 0.4, opacity: 0.75 }}
-          animate={{ scale: 5.5, opacity: 0 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ scale: 0.35, opacity: 0.95 }}
+          animate={{ scale: 3.4, opacity: 0 }}
+          transition={{ duration: 1.45, ease: [0.16, 1, 0.3, 1] }}
           style={{
             left: boom.x - 160,
             top: boom.y - 160,
             borderColor: boom.color,
-            boxShadow: `0 0 60px ${boom.color}`,
+            boxShadow: `0 0 48px ${boom.color}, inset 0 0 32px ${boom.color}55`,
           }}
-          className="pointer-events-none fixed z-50 h-[320px] w-[320px] rounded-full border-2"
+          className="pointer-events-none fixed z-50 h-[320px] w-[320px] rounded-full border-[3px]"
         />
       )}
 
