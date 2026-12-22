@@ -557,7 +557,6 @@ const MARQUEE_EDUCATION_CARDS = [...EDUCATION_CARDS, ...EDUCATION_CARDS];
 
 export function EducationSection() {
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const pausedRef = useRef(false);
   const dragRef = useRef<{ startX: number; startScroll: number; active: boolean }>({
     startX: 0,
     startScroll: 0,
@@ -577,7 +576,7 @@ export function EducationSection() {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      if (!pausedRef.current && !dragRef.current.active) {
+      if (!dragRef.current.active) {
         const half = el.scrollWidth / 2;
         if (half > 0) {
           el.scrollLeft += speedPxPerSec * dt;
@@ -631,20 +630,8 @@ export function EducationSection() {
       <div
         ref={scrollerRef}
         onScroll={handleScroll}
-        onMouseEnter={() => {
-          pausedRef.current = true;
-        }}
         onMouseLeave={() => {
-          pausedRef.current = false;
           dragRef.current.active = false;
-        }}
-        onTouchStart={() => {
-          pausedRef.current = true;
-        }}
-        onTouchEnd={() => {
-          window.setTimeout(() => {
-            pausedRef.current = false;
-          }, 900);
         }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
