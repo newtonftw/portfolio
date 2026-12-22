@@ -232,7 +232,7 @@ export function ExperienceSection() {
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
-        className={`relative mx-auto flex h-[540px] sm:h-[580px] w-full max-w-[1280px] select-none items-center justify-center overflow-hidden rounded-[28px] touch-pan-y ${
+        className={`relative mx-auto flex h-[620px] sm:h-[660px] w-full max-w-[1280px] select-none items-start pt-6 sm:pt-8 justify-center overflow-hidden rounded-[28px] touch-pan-y ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -270,12 +270,12 @@ export function ExperienceSection() {
         </svg>
 
         {/* Arc cards */}
-        <div className="relative h-[470px] sm:h-[500px] w-full max-w-[460px]">
+        <div className="relative h-[540px] sm:h-[560px] w-full max-w-[440px]">
           {EXPERIENCE_CARDS.map((card, i) => {
             const offset = wrapOffset(i, active, total);
             const isActive = offset === 0;
-            const translateX = offset * 410;
-            const translateY = Math.abs(offset) * 86;
+            const translateX = offset * 400;
+            const translateY = Math.abs(offset) * 76;
             const rotate = offset * 12;
             const scale = isActive ? 1 : 0.9;
 
@@ -305,52 +305,52 @@ export function ExperienceSection() {
                     : "0 16px 40px -20px rgba(0,0,0,0.4)",
                   zIndex: isActive ? 20 : 10,
                 }}
-                className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[30px] p-7 sm:p-9 text-[#111111] ${
+                className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[28px] p-6 sm:p-7 text-[#111111] ${
                   isActive ? "" : "cursor-pointer hover:opacity-85"
                 }`}
               >
                 {/* Top pill badge pair like Orbix ("Live Now" style) */}
-                <div className="flex flex-col items-center gap-4 text-center">
+                <div className="flex flex-col items-center gap-3 text-center">
                   <div className="inline-flex items-center overflow-hidden rounded-full shadow-sm">
                     <span
-                      className="inline-flex h-9 items-center px-3.5 text-[12px] font-bold uppercase tracking-[0.8px] text-white"
+                      className="inline-flex h-8 items-center px-3 text-[11px] font-bold uppercase tracking-[0.8px] text-white"
                       style={{ backgroundColor: card.badgeColor }}
                     >
                       {card.badge}
                     </span>
-                    <span className="inline-flex h-9 items-center bg-white/95 px-4 text-[13px] font-semibold text-[#111111]">
+                    <span className="inline-flex h-8 items-center bg-white/95 px-3.5 text-[12px] font-semibold text-[#111111]">
                       {card.statusLabel}
                     </span>
                   </div>
 
                   {/* Title / Logo */}
-                  <div className="flex flex-col items-center gap-1.5">
+                  <div className="flex flex-col items-center gap-1">
                     {card.logo ? (
                       <img
                         src={card.logo}
                         alt={card.title}
-                        className="my-1 h-[30px] w-auto select-none invert mix-blend-multiply"
+                        className="my-0.5 h-[26px] w-auto select-none invert mix-blend-multiply"
                       />
                     ) : (
-                      <h3 className="text-[34px] sm:text-[40px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0d0d12]">
+                      <h3 className="text-[30px] sm:text-[34px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0d0d12]">
                         {card.title}
                       </h3>
                     )}
-                    <p className="text-[14px] font-semibold text-[#111111]/70">
+                    <p className="text-[13px] font-semibold text-[#111111]/70">
                       {card.subtitle}
                     </p>
                   </div>
 
-                  <p className="max-w-[360px] text-[14.5px] sm:text-[15.5px] leading-[1.5] text-[#111111]/85">
+                  <p className="max-w-[360px] text-[13.5px] leading-[1.45] text-[#111111]/85">
                     {card.summary}
                   </p>
                 </div>
 
                 {/* Inner framed highlights sheet mimicking the phone/card preview */}
-                <div className="mt-6 flex flex-col gap-3 rounded-[22px] border border-black/10 bg-white/88 p-5 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.22)] backdrop-blur-sm">
-                  <ul className="flex flex-col gap-2.5 text-[13.5px] leading-[1.45] text-[#1f2937]">
+                <div className="mt-4 flex flex-col gap-2.5 rounded-[20px] border border-black/10 bg-white/90 p-4 sm:p-5 shadow-[0_14px_30px_-14px_rgba(0,0,0,0.22)] backdrop-blur-sm">
+                  <ul className="flex flex-col gap-2 text-[12.5px] sm:text-[13px] leading-[1.4] text-[#1f2937]">
                     {card.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5">
+                      <li key={pt} className="flex items-start gap-2">
                         <span
                           aria-hidden="true"
                           className="mt-[6px] size-1.5 shrink-0 rounded-full"
@@ -367,7 +367,7 @@ export function ExperienceSection() {
                       download={card.cta.download}
                       onPointerDown={(e) => e.stopPropagation()}
                       onClick={(e) => e.stopPropagation()}
-                      className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-[12.5px] font-bold text-white transition-transform hover:scale-[1.03]"
+                      className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#111111] px-4 py-1.5 text-[12px] font-bold text-white transition-transform hover:scale-[1.03]"
                     >
                       {card.cta.label}
                     </a>
