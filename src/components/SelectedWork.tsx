@@ -1,0 +1,301 @@
+import { motion } from "motion/react";
+
+const SECTION_EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
+
+type WorkCard = {
+  id: string;
+  num: string;
+  category: string;
+  title: string;
+  desc: string;
+  href: string;
+  surface: "white" | "soft" | "dark";
+  layout: "top-copy" | "bottom-copy" | "center-dark";
+  accent: string;
+  image?: string;
+  logo?: string;
+  isToki?: boolean;
+};
+
+const WORK_CARDS: ReadonlyArray<WorkCard> = [
+  {
+    id: "flex",
+    num: "01",
+    category: "SAAS DASHBOARD",
+    title: "Flex",
+    desc: "A workflow automation dashboard designed to monitor runs, manage AI spend, and keep lean teams in control.",
+    href: "/flex/",
+    surface: "white",
+    layout: "bottom-copy",
+    accent: "#145aaf",
+    image: "/assets/f4cc309d460c7531.png",
+  },
+  {
+    id: "local-grocer",
+    num: "02",
+    category: "GROCERY APP",
+    title: "Local Grocer",
+    desc: "A neighborhood grocery delivery app built around fast browsing, local shops, and everyday staples.",
+    href: "/localgrocer/",
+    surface: "soft",
+    layout: "top-copy",
+    accent: "#217a4b",
+    image: "/assets/391bbf2d4dd807e4.png",
+  },
+  {
+    id: "first-show",
+    num: "03",
+    category: "ENTERTAINMENT",
+    title: "First Show",
+    desc: "A moviegoing app for discovering films, comparing showtimes, and booking seats with precision.",
+    href: "/firstshow/",
+    surface: "dark",
+    layout: "center-dark",
+    accent: "#4ade5a",
+    image: "/assets/f8a90ab42655f1f9.png",
+  },
+  {
+    id: "healthease",
+    num: "04",
+    category: "HEALTHCARE",
+    title: "HealthEase",
+    desc: "A calm healthcare experience focused on finding care quickly and managing appointments effortlessly.",
+    href: "/healthease/",
+    surface: "soft",
+    layout: "top-copy",
+    accent: "#3f6ac2",
+    image: "/assets/814d31caf332c4e3.png",
+  },
+  {
+    id: "toki-moki",
+    num: "05",
+    category: "AI WORKSPACE",
+    title: "Toki Moki",
+    desc: "Project Chat, a project-first AI workspace, paired with the live guide running across this site.",
+    href: "/tokimoki/",
+    surface: "dark",
+    layout: "center-dark",
+    accent: "#c084fc",
+    isToki: true,
+  },
+  {
+    id: "format",
+    num: "06",
+    category: "CLOTHING BRAND",
+    title: "Format",
+    desc: "An independent streetwear label validated offline with ~45 units sold and a cash-positive exit.",
+    href: "/format/",
+    surface: "dark",
+    layout: "bottom-copy",
+    accent: "#ff6b1a",
+    logo: "/assets/format-logo.png",
+  },
+];
+
+function CornerBracket({ color }: { color: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute right-5 top-5 h-2.5 w-2.5 border-r-[1.5px] border-t-[1.5px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      style={{ borderColor: color }}
+    />
+  );
+}
+
+/** Maayasthra-inspired sharp editorial poster grid for Selected Work. */
+export default function SelectedWork() {
+  return (
+    <section
+      id="work"
+      className="flex flex-col gap-8 lg:gap-[48px]"
+      data-node-id="14:2"
+      data-name="Selected work"
+    >
+      <div className="bg-[#2a223d] h-px w-full" data-node-id="14:6" />
+
+      <motion.div
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-4"
+        data-node-id="14:7"
+        data-name="Section heading"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.55, ease: SECTION_EASE }}
+      >
+        <div className="flex flex-col font-bold gap-[8px]" data-node-id="14:8">
+          <p className="leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
+            01 / PORTFOLIO
+          </p>
+          <h2 className="leading-[1.1] lg:leading-[70px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
+            Selected work
+          </h2>
+        </div>
+        <p className="font-medium leading-[25px] text-[#b8b0cc] text-[18px]">
+          Six case studies
+        </p>
+      </motion.div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {WORK_CARDS.map((card, i) => {
+          const isDark = card.surface === "dark";
+          const bgClass =
+            card.surface === "white"
+              ? "bg-white text-[#111111] border-black/10"
+              : card.surface === "soft"
+                ? "bg-[#f4f4f2] text-[#111111] border-black/10"
+                : "bg-[#050505] text-white border-white/10";
+          const descClass = isDark ? "text-[#a1a1aa]" : "text-[#5f5f5f]";
+
+          return (
+            <motion.article
+              key={card.id}
+              id={card.id}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: SECTION_EASE }}
+              className={`group relative flex min-h-[470px] flex-col overflow-hidden rounded-[4px] border transition-colors duration-300 ${bgClass} ${
+                isDark ? "hover:border-white/30" : "hover:border-black/30"
+              }`}
+            >
+              {/* Subtle halftone dot-matrix texture like maayasthra.com */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-[0.28]"
+                style={{
+                  backgroundImage: isDark
+                    ? "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)"
+                    : "radial-gradient(rgba(0,0,0,0.16) 1px, transparent 1px)",
+                  backgroundSize: "10px 10px",
+                }}
+              />
+
+              <CornerBracket color={card.accent} />
+
+              <a
+                href={card.href}
+                className={`relative z-10 flex h-full flex-col p-8 ${
+                  card.layout === "top-copy"
+                    ? "justify-between"
+                    : card.layout === "center-dark"
+                      ? "items-center justify-between text-center"
+                      : "justify-between"
+                }`}
+              >
+                {/* Top copy layout */}
+                {card.layout === "top-copy" && (
+                  <>
+                    <div className="flex flex-col gap-3 pr-4">
+                      <span
+                        className="text-[11px] font-bold uppercase tracking-[1.6px]"
+                        style={{ color: card.accent }}
+                      >
+                        {card.num} / {card.category}
+                      </span>
+                      <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em]">
+                        {card.title}
+                      </h3>
+                      <p className={`text-[14.5px] leading-[22px] ${descClass}`}>
+                        {card.desc}
+                      </p>
+                    </div>
+                    <div className="mt-8 flex flex-1 items-end justify-center overflow-hidden">
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        style={{
+                          maskImage:
+                            "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,1) 35%)",
+                          WebkitMaskImage:
+                            "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,1) 35%)",
+                        }}
+                      />
+                    </div>
+                  </>
+                )}
+
+                {/* Bottom copy layout */}
+                {card.layout === "bottom-copy" && (
+                  <>
+                    <div className="flex flex-1 items-center justify-center overflow-hidden py-8">
+                      {card.image && (
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className="h-[210px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        />
+                      )}
+                      {card.logo && (
+                        <img
+                          src={card.logo}
+                          alt={card.title}
+                          className="h-auto w-full max-w-[260px] select-none mix-blend-screen transition-transform duration-500 group-hover:scale-[1.05]"
+                        />
+                      )}
+                    </div>
+                    <div className="flex flex-col gap-3">
+                      <span
+                        className="text-[11px] font-bold uppercase tracking-[1.6px]"
+                        style={{ color: card.accent }}
+                      >
+                        {card.num} / {card.category}
+                      </span>
+                      <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em]">
+                        {card.title}
+                      </h3>
+                      <p className={`text-[14.5px] leading-[22px] ${descClass}`}>
+                        {card.desc}
+                      </p>
+                    </div>
+                  </>
+                )}
+
+                {/* Centered dark spotlight layout */}
+                {card.layout === "center-dark" && (
+                  <>
+                    <span
+                      className="self-start text-[11px] font-bold uppercase tracking-[1.6px]"
+                      style={{ color: card.accent }}
+                    >
+                      {card.num} / {card.category}
+                    </span>
+
+                    <div className="relative my-6 flex h-[210px] w-[210px] items-center justify-center rounded-full border border-white/10 bg-[#111111]">
+                      {card.isToki ? (
+                        <div className="relative flex h-[118px] w-[118px] items-center justify-center rounded-full bg-white text-[#050505] shadow-[0_0_55px_rgba(255,255,255,0.28)] transition-transform duration-500 group-hover:scale-105">
+                          <div className="flex flex-col items-center gap-2.5">
+                            <div className="flex items-center gap-3">
+                              <span className="h-6 w-3 rounded-full bg-[#050505]" />
+                              <span className="h-6 w-3 rounded-full bg-[#050505]" />
+                            </div>
+                            <span className="h-1.5 w-6 rounded-full bg-[#050505]" />
+                          </div>
+                        </div>
+                      ) : (
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className="h-[170px] w-[170px] rounded-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
+                    </div>
+
+                    <div className="flex flex-col gap-2.5">
+                      <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+                        {card.title}
+                      </h3>
+                      <p className={`text-[14.5px] leading-[22px] ${descClass}`}>
+                        {card.desc}
+                      </p>
+                    </div>
+                  </>
+                )}
+              </a>
+            </motion.article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
