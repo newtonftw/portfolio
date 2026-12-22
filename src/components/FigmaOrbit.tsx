@@ -204,7 +204,7 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
         lastHit: 0,
         onCollide: (cx, cy) => {
           dirRef.current *= -1;
-          progressRef.current += dirRef.current * 0.008;
+          progressRef.current += dirRef.current * 0.014;
           spawnStars(cx, cy, 18, 1.9);
         },
       };
@@ -215,21 +215,21 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     const interval = window.setInterval(() => {
       const now = performance.now();
       for (const a of entries) {
-        if (now - a.lastHit < 900) continue;
+        if (now - a.lastHit < 700) continue;
         const ra = a.el.getBoundingClientRect();
         if (ra.width === 0 || ra.height === 0) continue;
         const ax = ra.left + ra.width / 2;
         const ay = ra.top + ra.height / 2;
 
         for (const b of ORBIT_REGISTRY) {
-          if (b.instanceId === id || now - b.lastHit < 900) continue;
+          if (b.instanceId === id || now - b.lastHit < 700) continue;
           const rb = b.el.getBoundingClientRect();
           if (rb.width === 0 || rb.height === 0) continue;
           const bx = rb.left + rb.width / 2;
           const by = rb.top + rb.height / 2;
 
           const dist = Math.hypot(ax - bx, ay - by);
-          const minDist = (ra.width + rb.width) * 0.52;
+          const minDist = (ra.width + rb.width) * 0.88 + 14;
           if (dist < minDist) {
             a.lastHit = now;
             b.lastHit = now;
@@ -241,7 +241,7 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
           }
         }
       }
-    }, 60);
+    }, 40);
 
     return () => {
       window.clearInterval(interval);
