@@ -232,7 +232,7 @@ export function ExperienceSection() {
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
-        className={`relative mx-auto flex h-[620px] sm:h-[660px] w-full max-w-[1280px] select-none items-start pt-6 sm:pt-8 justify-center overflow-hidden rounded-[28px] touch-pan-y ${
+        className={`relative mx-auto flex h-[620px] sm:h-[660px] w-full max-w-[1280px] select-none items-start pt-6 sm:pt-8 justify-center overflow-hidden rounded-[28px] touch-pan-y md:cursor-none ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -306,7 +306,7 @@ export function ExperienceSection() {
                   zIndex: isActive ? 20 : 10,
                 }}
                 className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[28px] p-6 sm:p-7 text-[#111111] ${
-                  isActive ? "" : "cursor-pointer hover:opacity-85"
+                  isActive ? "" : "cursor-pointer md:cursor-none hover:opacity-85"
                 }`}
               >
                 {/* Top pill badge pair like Orbix ("Live Now" style) */}
@@ -378,7 +378,7 @@ export function ExperienceSection() {
           })}
         </div>
 
-        {/* Floating • DRAG • indicator following cursor on hover */}
+        {/* Floating • DRAG • cursor inside the work experience stage */}
         <motion.div
           aria-hidden="true"
           className="pointer-events-none hidden md:flex items-center gap-3 absolute left-0 top-0 z-30 -translate-x-1/2 -translate-y-1/2"
@@ -395,20 +395,6 @@ export function ExperienceSection() {
           </span>
           <span className="size-2 rounded-full bg-[#f5f3ff]" />
         </motion.div>
-
-        {/* Resting • DRAG • hint on the right side when cursor isn't inside */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none hidden md:flex items-center gap-3 absolute right-6 lg:right-12 top-[38%] z-30 transition-opacity duration-200 ${
-            isHovering ? "opacity-0" : "opacity-100"
-          }`}
-        >
-          <span className="size-2 rounded-full bg-[#f5f3ff]" />
-          <span className="flex size-[84px] items-center justify-center rounded-full bg-[#f5f3ff] text-[12px] font-bold uppercase tracking-[1.6px] text-[#0b0814] shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
-            Drag
-          </span>
-          <span className="size-2 rounded-full bg-[#f5f3ff]" />
-        </div>
       </div>
 
       {/* Controls & dots */}
