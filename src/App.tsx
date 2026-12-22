@@ -105,7 +105,7 @@ export default function App() {
               </div>
 
               {/* Asymmetric Bento Grid */}
-              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
                 {/* Wide Portrait Showcase Card */}
                 <motion.div
                   className="relative lg:col-span-7 h-[320px] sm:h-[420px] lg:h-[470px] rounded-[28px] shadow-[0_24px_70px_-20px_rgba(139,92,246,0.45)]"
@@ -151,7 +151,7 @@ export default function App() {
                 </motion.div>
 
                 {/* Right stacked info & stats column */}
-                <div className="lg:col-span-5 flex flex-col gap-8">
+                <div className="lg:col-span-5 flex flex-col gap-10 lg:gap-12">
                   <motion.div
                     className="relative flex flex-1 flex-col justify-between gap-6 rounded-[28px] border border-[#2a223d] bg-[#161224]/90 p-6 sm:p-8 backdrop-blur-md"
                     initial={{ opacity: 0, y: 32 }}

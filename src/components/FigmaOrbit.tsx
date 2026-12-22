@@ -49,16 +49,6 @@ type FigmaOrbitProps = {
   growEveryMs?: number;
 };
 
-type OrbitEntry = {
-  el: HTMLDivElement;
-  instanceId: number;
-  onCollide: (x: number, y: number) => void;
-  lastHit: number;
-};
-
-const ORBIT_REGISTRY = new Set<OrbitEntry>();
-let nextOrbitInstanceId = 0;
-
 function pointOnPerimeter(t: number, w: number, h: number, r: number) {
   const cr = Math.min(r, w / 2, h / 2);
   const straightW = Math.max(0, w - 2 * cr);
@@ -105,6 +95,8 @@ function pointOnPerimeter(t: number, w: number, h: number, r: number) {
   return { x: cr + Math.cos(a) * cr, y: cr + Math.sin(a) * cr };
 }
 
+let nextOrbitInstanceId = 0;
+
 export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: FigmaOrbitProps) {
   const logos = indices ? indices.map((idx) => LOGOS[idx]).filter(Boolean) : LOGOS;
   const reduceMotion = useReducedMotion();
@@ -115,23 +107,22 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
   const anchorRef = useRef<HTMLDivElement>(null);
   const logoRefs = useRef<(HTMLDivElement | null)[]>([]);
   const progressRef = useRef<number>(instanceIdRef.current * 0.27);
-  const dirRef = useRef<number>(instanceIdRef.current % 2 === 0 ? 1 : -1);
   const targetsRef = useRef<RectBox[]>([]);
   const nextStarId = useRef(0);
 
-  const spawnStars = (cx: number, cy: number, count: number, spread = 1) => {
+  const spawnStars = (cx: number, cy: number, count: number) => {
     const burst: FallingStar[] = Array.from({ length: count }, (_, i) => ({
       id: nextStarId.current++,
       x: cx + (Math.random() - 0.5) * 28,
       y: cy + (Math.random() - 0.5) * 20,
-      vx: (Math.random() - 0.5) * 1.4 * spread,
-      vy: (0.8 + Math.random() * 1.5) * (spread > 1 ? -0.9 : 1),
-      size: 6 + Math.floor(Math.random() * 6),
+      vx: (Math.random() - 0.5) * 1.1,
+      vy: 0.9 + Math.random() * 1.3,
+      size: 6 + Math.floor(Math.random() * 5),
       color: STAR_COLORS[i % STAR_COLORS.length],
       rotation: Math.random() * 360,
       cooldown: 0,
     }));
-    setStars((prev) => [...prev.slice(-80), ...burst]);
+    setStars((prev) => [...prev.slice(-60), ...burst]);
   };
 
   useEffect(() => {
@@ -160,7 +151,7 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     spawnStars(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
   }, [big, reduceMotion]);
 
-  // Smooth perimeter orbit loop — whole line reverses together from exact clash point!
+  // Smooth continuous perimeter orbit — no clashes, evenly spaced forever.
   useEffect(() => {
     if (reduceMotion) return;
     let rafId = 0;
@@ -170,7 +161,7 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
-      progressRef.current += dirRef.current * dt * speed;
+      progressRef.current += dt * speed;
 
       const parent = anchorRef.current?.parentElement;
       if (parent) {
@@ -188,65 +179,6 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     };
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [reduceMotion, logos.length]);
-
-  // Register badges and detect collisions only with badges from other intro orbits.
-  useEffect(() => {
-    if (reduceMotion) return;
-    const id = instanceIdRef.current;
-    const entries: OrbitEntry[] = [];
-
-    logoRefs.current.forEach((el) => {
-      if (!el) return;
-      const entry: OrbitEntry = {
-        el,
-        instanceId: id,
-        lastHit: 0,
-        onCollide: (cx, cy) => {
-          dirRef.current *= -1;
-          progressRef.current += dirRef.current * 0.014;
-          spawnStars(cx, cy, 18, 1.9);
-        },
-      };
-      ORBIT_REGISTRY.add(entry);
-      entries.push(entry);
-    });
-
-    const interval = window.setInterval(() => {
-      const now = performance.now();
-      for (const a of entries) {
-        if (now - a.lastHit < 700) continue;
-        const ra = a.el.getBoundingClientRect();
-        if (ra.width === 0 || ra.height === 0) continue;
-        const ax = ra.left + ra.width / 2;
-        const ay = ra.top + ra.height / 2;
-
-        for (const b of ORBIT_REGISTRY) {
-          if (b.instanceId === id || now - b.lastHit < 700) continue;
-          const rb = b.el.getBoundingClientRect();
-          if (rb.width === 0 || rb.height === 0) continue;
-          const bx = rb.left + rb.width / 2;
-          const by = rb.top + rb.height / 2;
-
-          const dist = Math.hypot(ax - bx, ay - by);
-          const minDist = (ra.width + rb.width) * 0.88 + 14;
-          if (dist < minDist) {
-            a.lastHit = now;
-            b.lastHit = now;
-            const mx = (ax + bx) / 2;
-            const my = (ay + by) / 2;
-            a.onCollide(mx, my);
-            b.onCollide(mx, my);
-            break;
-          }
-        }
-      }
-    }, 40);
-
-    return () => {
-      window.clearInterval(interval);
-      entries.forEach((e) => ORBIT_REGISTRY.delete(e));
-    };
   }, [reduceMotion, logos.length]);
 
   // Keep stars moving down the page, bouncing off words and images.
