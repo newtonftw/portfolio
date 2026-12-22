@@ -577,6 +577,8 @@ function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: s
   );
 }
 
+const MARQUEE_EDUCATION_CARDS = [...EDUCATION_CARDS, ...EDUCATION_CARDS];
+
 export function EducationSection() {
   return (
     <section
@@ -584,21 +586,35 @@ export function EducationSection() {
       className="flex flex-col gap-8 lg:gap-12"
       data-name="Education"
     >
+      <style>{`
+        @keyframes education-marquee {
+          from { transform: translate3d(0, 0, 0); }
+          to { transform: translate3d(-50%, 0, 0); }
+        }
+        .education-marquee-track {
+          animation: education-marquee 30s linear infinite;
+          will-change: transform;
+        }
+        .education-marquee-wrap:hover .education-marquee-track {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .education-marquee-track {
+            animation: none;
+          }
+        }
+      `}</style>
       <div className="bg-[#e2dbee]/30 h-px w-full" />
       <Heading label="04 / EDUCATION" title="Education" />
 
-      {/* Edge-to-edge horizontal FocoTik-style poster strip */}
-      <div className="relative left-1/2 -translate-x-1/2 w-screen overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <div className="flex snap-x snap-mandatory gap-5 px-6 sm:px-10 lg:px-16">
-          {EDUCATION_CARDS.map((card, i) => (
-            <motion.article
-              key={card.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.5, delay: i * 0.08, ease: EASE }}
+      {/* Edge-to-edge infinite gliding FocoTik-style poster strip (pauses on hover) */}
+      <div className="education-marquee-wrap relative left-1/2 -translate-x-1/2 w-screen overflow-hidden pb-4">
+        <div className="education-marquee-track flex w-max gap-5 pr-5">
+          {MARQUEE_EDUCATION_CARDS.map((card, i) => (
+            <article
+              key={`${card.id}-${i}`}
               style={{ background: card.background }}
-              className="group relative flex h-[480px] sm:h-[520px] w-[84vw] sm:w-[370px] lg:w-[400px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[26px] border border-white/12 p-7 text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:-translate-y-1.5"
+              className="group relative flex h-[480px] sm:h-[520px] w-[82vw] sm:w-[370px] lg:w-[400px] shrink-0 flex-col justify-between overflow-hidden rounded-[26px] border border-white/12 p-7 text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] transition-all duration-300 hover:-translate-y-2 hover:scale-[1.015] hover:border-white/30"
             >
               {/* Soft top & bottom dark scrim for crisp readability */}
               <div
@@ -634,7 +650,7 @@ export function EducationSection() {
                   </span>
                 ))}
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>
