@@ -29,7 +29,6 @@ const BIG_SCALE = 1.5;
 const STAR_COLORS = ["#5c32a6", "#8b5cf6", "#a78bfa", "#c4b5fd"] as const;
 
 type FallingStar = {
-  id: number;
   x: number;
   y: number;
   vx: number;
@@ -41,6 +40,161 @@ type FallingStar = {
 };
 
 type RectBox = { left: number; right: number; top: number; bottom: number };
+
+// Shared GPU-friendly single-canvas star engine (ZERO React re-renders per frame!)
+const starPool: FallingStar[] = [];
+let starCanvas: HTMLCanvasElement | null = null;
+let starRafId = 0;
+let starTargets: RectBox[] = [];
+let lastTargetRefresh = 0;
+
+function ensureStarCanvas() {
+  if (starCanvas && document.body.contains(starCanvas)) return starCanvas;
+  const c = document.createElement("canvas");
+  c.setAttribute("aria-hidden", "true");
+  c.style.cssText =
+    "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:15;";
+  document.body.appendChild(c);
+  starCanvas = c;
+  return c;
+}
+
+function drawFourPointStar(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  size: number,
+  rotation: number,
+  color: string,
+) {
+  const half = size * 0.5;
+  const inner = half * 0.25;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate((rotation * Math.PI) / 180);
+  ctx.fillStyle = color;
+  ctx.globalAlpha = 0.85;
+  ctx.beginPath();
+  ctx.moveTo(0, -half);
+  ctx.lineTo(inner, -inner);
+  ctx.lineTo(half, 0);
+  ctx.lineTo(inner, inner);
+  ctx.lineTo(0, half);
+  ctx.lineTo(-inner, inner);
+  ctx.lineTo(-half, 0);
+  ctx.lineTo(-inner, -inner);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function refreshStarTargets(now: number) {
+  if (now - lastTargetRefresh < 350) return;
+  lastTargetRefresh = now;
+  const els = document.querySelectorAll(
+    "main h1, main h2, main h3, main p, main img, main a, main button, main article, main section#contact, [data-star-target]",
+  );
+  const boxes: RectBox[] = [];
+  const vh = window.innerHeight;
+  for (let i = 0; i < els.length; i++) {
+    const r = els[i].getBoundingClientRect();
+    if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < vh) {
+      boxes.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+    }
+  }
+  starTargets = boxes;
+}
+
+function runStarLoop() {
+  if (starRafId) return;
+  const step = (now: number) => {
+    const canvas = starCanvas;
+    if (!canvas || starPool.length === 0) {
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        ctx?.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      starRafId = 0;
+      return;
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      starRafId = 0;
+      return;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    refreshStarTargets(now);
+    const limit = h + 24;
+    const boxes = starTargets;
+
+    let writeIdx = 0;
+    for (let i = 0; i < starPool.length; i++) {
+      const s = starPool[i];
+      s.vy = Math.min(s.vy + 0.035, 3.2);
+      s.x += s.vx;
+      s.y += s.vy;
+      if (s.cooldown > 0) s.cooldown--;
+
+      if (s.cooldown === 0 && s.vy > 0) {
+        for (let j = 0; j < boxes.length; j++) {
+          const b = boxes[j];
+          if (s.x >= b.left && s.x <= b.right && s.y >= b.top && s.y <= b.top + 18) {
+            s.vy = -Math.max(1.2, Math.abs(s.vy) * 0.65);
+            s.vx += (Math.random() - 0.5) * 1.4;
+            s.y = b.top - 2;
+            s.cooldown = 14;
+            break;
+          }
+        }
+      }
+
+      if (s.y < limit) {
+        s.rotation += 1.4 + Math.abs(s.vx) * 2;
+        drawFourPointStar(ctx, s.x, s.y, s.size, s.rotation, s.color);
+        starPool[writeIdx++] = s;
+      }
+    }
+    starPool.length = writeIdx;
+
+    starRafId = window.requestAnimationFrame(step);
+  };
+  starRafId = window.requestAnimationFrame(step);
+}
+
+function emitStars(cx: number, cy: number, count: number) {
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
+  const maxCap = isMobile ? 36 : 80;
+  const actualCount = isMobile ? Math.min(6, count) : count;
+
+  ensureStarCanvas();
+  for (let i = 0; i < actualCount; i++) {
+    starPool.push({
+      x: cx + (Math.random() - 0.5) * 28,
+      y: cy + (Math.random() - 0.5) * 20,
+      vx: (Math.random() - 0.5) * 1.1,
+      vy: 0.9 + Math.random() * 1.3,
+      size: 6 + Math.floor(Math.random() * 5),
+      color: STAR_COLORS[i % STAR_COLORS.length],
+      rotation: Math.random() * 360,
+      cooldown: 0,
+    });
+  }
+  if (starPool.length > maxCap) {
+    starPool.splice(0, starPool.length - maxCap);
+  }
+  runStarLoop();
+}
 
 type FigmaOrbitProps = {
   /** Optional subset of logo indices to orbit around this container. */
@@ -102,31 +256,10 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
   const reduceMotion = useReducedMotion();
   // Index of the logo that is currently enlarged; the previous one shrinks back.
   const [big, setBig] = useState<number | null>(null);
-  const [stars, setStars] = useState<FallingStar[]>([]);
   const instanceIdRef = useRef<number>(nextOrbitInstanceId++);
   const anchorRef = useRef<HTMLDivElement>(null);
   const logoRefs = useRef<(HTMLDivElement | null)[]>([]);
   const progressRef = useRef<number>(instanceIdRef.current * 0.27);
-  const targetsRef = useRef<RectBox[]>([]);
-  const nextStarId = useRef(0);
-
-  const spawnStars = (cx: number, cy: number, count: number) => {
-    const isMobile = window.matchMedia("(max-width: 767px)").matches;
-    const actualCount = isMobile ? Math.min(4, count) : count;
-    const maxCap = isMobile ? 20 : 60;
-    const burst: FallingStar[] = Array.from({ length: actualCount }, (_, i) => ({
-      id: nextStarId.current++,
-      x: cx + (Math.random() - 0.5) * 28,
-      y: cy + (Math.random() - 0.5) * 20,
-      vx: (Math.random() - 0.5) * 1.1,
-      vy: 0.9 + Math.random() * 1.3,
-      size: 6 + Math.floor(Math.random() * 5),
-      color: STAR_COLORS[i % STAR_COLORS.length],
-      rotation: Math.random() * 360,
-      cooldown: 0,
-    }));
-    setStars((prev) => [...prev.slice(-maxCap), ...burst]);
-  };
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -143,7 +276,7 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     return () => window.clearInterval(id);
   }, [reduceMotion, logos.length, growEveryMs]);
 
-  // Drop tiny stars from the expanding logo itself.
+  // Drop tiny stars onto the shared zero-re-render canvas from the expanding logo.
   useEffect(() => {
     if (reduceMotion || big === null) return;
     const el = logoRefs.current[big];
@@ -151,7 +284,7 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
-    spawnStars(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
+    emitStars(rect.left + rect.width / 2, rect.top + rect.height / 2, 8);
   }, [big, reduceMotion]);
 
   // Smooth continuous perimeter orbit — no clashes, evenly spaced forever.
@@ -184,103 +317,9 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     return () => window.cancelAnimationFrame(rafId);
   }, [reduceMotion, logos.length]);
 
-  // Keep stars moving down the page, bouncing off words and images.
-  useEffect(() => {
-    if (reduceMotion || stars.length === 0) return;
-
-    const refreshTargets = () => {
-      const els = document.querySelectorAll(
-        "main h1, main h2, main h3, main p, main img, main a, main button, main article, main section#contact, [data-star-target]",
-      );
-      const boxes: RectBox[] = [];
-      els.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight) {
-          boxes.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
-        }
-      });
-      targetsRef.current = boxes;
-    };
-
-    refreshTargets();
-    window.addEventListener("scroll", refreshTargets, { passive: true });
-    window.addEventListener("resize", refreshTargets, { passive: true });
-
-    let rafId = 0;
-    const step = () => {
-      const limit = window.innerHeight + 24;
-      const boxes = targetsRef.current;
-
-      setStars((prev) =>
-        prev
-          .map((s) => {
-            let vx = s.vx;
-            let vy = Math.min(s.vy + 0.035, 3.2);
-            const nx = s.x + vx;
-            let ny = s.y + vy;
-            let cooldown = Math.max(0, s.cooldown - 1);
-
-            if (cooldown === 0 && vy > 0) {
-              for (let i = 0; i < boxes.length; i++) {
-                const b = boxes[i];
-                if (nx >= b.left && nx <= b.right && ny >= b.top && ny <= b.top + 18) {
-                  vy = -Math.max(1.2, Math.abs(vy) * 0.65);
-                  vx += (Math.random() - 0.5) * 1.4;
-                  ny = b.top - 2;
-                  cooldown = 14;
-                  break;
-                }
-              }
-            }
-
-            return {
-              ...s,
-              x: nx,
-              y: ny,
-              vx,
-              vy,
-              cooldown,
-              rotation: s.rotation + 1.4 + Math.abs(vx) * 2,
-            };
-          })
-          .filter((s) => s.y < limit),
-      );
-      rafId = window.requestAnimationFrame(step);
-    };
-    rafId = window.requestAnimationFrame(step);
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", refreshTargets);
-      window.removeEventListener("resize", refreshTargets);
-    };
-  }, [reduceMotion, stars.length]);
-
   return (
     <>
       <div ref={anchorRef} aria-hidden="true" className="hidden" />
-      {stars.length > 0 && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[15] overflow-hidden"
-        >
-          {stars.map((s) => (
-            <svg
-              key={s.id}
-              width={s.size}
-              height={s.size}
-              viewBox="0 0 16 16"
-              fill={s.color}
-              className="absolute left-0 top-0 opacity-85"
-              style={{
-                transform: `translate3d(${s.x}px, ${s.y}px, 0) rotate(${s.rotation}deg)`,
-              }}
-            >
-              <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z" />
-            </svg>
-          ))}
-        </div>
-      )}
-
       {logos.map((logo, i) => (
         <div
           key={logo.name}
