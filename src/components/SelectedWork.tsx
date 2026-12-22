@@ -218,6 +218,12 @@ export default function SelectedWork() {
                 {/* Bottom copy layout */}
                 {card.layout === "bottom-copy" && (
                   <>
+                    <span
+                      className="text-[11px] font-bold uppercase tracking-[1.6px]"
+                      style={{ color: card.accent }}
+                    >
+                      {card.num} / {card.category}
+                    </span>
                     <div className="flex flex-1 items-center justify-center overflow-hidden py-8">
                       {card.image && (
                         <img
@@ -235,12 +241,6 @@ export default function SelectedWork() {
                       )}
                     </div>
                     <div className="flex flex-col gap-3">
-                      <span
-                        className="text-[11px] font-bold uppercase tracking-[1.6px]"
-                        style={{ color: card.accent }}
-                      >
-                        {card.num} / {card.category}
-                      </span>
                       <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em]">
                         {card.title}
                       </h3>
@@ -261,8 +261,8 @@ export default function SelectedWork() {
                       {card.num} / {card.category}
                     </span>
 
-                    <div className="relative my-6 flex h-[210px] w-[210px] items-center justify-center rounded-full border border-white/10 bg-[#111111]">
-                      {card.isToki ? (
+                    {card.isToki ? (
+                      <div className="relative my-6 flex h-[210px] w-[210px] items-center justify-center rounded-full border border-white/10 bg-[#111111]">
                         <div className="relative flex h-[118px] w-[118px] items-center justify-center rounded-full bg-white text-[#050505] shadow-[0_0_55px_rgba(255,255,255,0.28)] transition-transform duration-500 group-hover:scale-105">
                           <div className="flex flex-col items-center gap-2.5">
                             <div className="flex items-center gap-3">
@@ -272,20 +272,24 @@ export default function SelectedWork() {
                             <span className="h-1.5 w-6 rounded-full bg-[#050505]" />
                           </div>
                         </div>
-                      ) : card.logo ? (
+                      </div>
+                    ) : card.logo ? (
+                      <div className="my-6 flex flex-1 items-center justify-center">
                         <img
                           src={card.logo}
                           alt={card.title}
-                          className="h-auto w-full max-w-[160px] select-none transition-transform duration-500 group-hover:scale-105"
+                          className="h-auto w-full max-w-[230px] select-none mix-blend-screen transition-transform duration-500 group-hover:scale-105"
                         />
-                      ) : (
+                      </div>
+                    ) : (
+                      <div className="relative my-6 flex h-[210px] w-[210px] items-center justify-center rounded-full border border-white/10 bg-[#111111]">
                         <img
                           src={card.image}
                           alt={card.title}
                           className="h-[170px] w-[170px] rounded-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105"
                         />
-                      )}
-                    </div>
+                      </div>
+                    )}
 
                     <div className="flex flex-col gap-2.5">
                       <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
