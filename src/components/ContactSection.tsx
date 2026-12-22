@@ -286,18 +286,24 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
         }
       `}</style>
 
-      {/* Moving colorful aurora blobs behind the contact bento (blur on desktop only) */}
+      {/* Moving colorful aurora blobs behind the contact bento (full-bleed so no box edge shows) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
-          className="absolute -left-24 -top-28 size-[420px] rounded-full opacity-55 will-change-transform md:blur-3xl"
-          style={{ background: "radial-gradient(circle, rgba(192,132,252,0.65) 0%, rgba(192,132,252,0.18) 45%, transparent 72%)" }}
-          animate={{ x: [0, 90, 20, 0], y: [0, 45, -20, 0] }}
+          className="absolute -inset-16 opacity-65 will-change-transform md:blur-2xl"
+          style={{
+            background:
+              "radial-gradient(60% 60% at 15% 20%, rgba(192,132,252,0.52) 0%, rgba(192,132,252,0.14) 45%, transparent 72%)",
+          }}
+          animate={{ x: [0, 36, -12, 0], y: [0, 22, -14, 0] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute -right-24 -bottom-28 size-[440px] rounded-full opacity-50 will-change-transform md:blur-3xl"
-          style={{ background: "radial-gradient(circle, rgba(56,189,248,0.6) 0%, rgba(56,189,248,0.16) 45%, transparent 72%)" }}
-          animate={{ x: [0, -80, -15, 0], y: [0, -50, -10, 0] }}
+          className="absolute -inset-16 opacity-60 will-change-transform md:blur-2xl"
+          style={{
+            background:
+              "radial-gradient(60% 60% at 88% 85%, rgba(56,189,248,0.48) 0%, rgba(56,189,248,0.12) 45%, transparent 72%)",
+          }}
+          animate={{ x: [0, -32, 12, 0], y: [0, -24, 10, 0] }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>

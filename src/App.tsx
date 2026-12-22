@@ -35,13 +35,13 @@ export default function App() {
           data-name="Radial background motion"
         >
           <motion.div
-            className="absolute -left-[25%] -top-[15%] h-[70dvh] w-[90vw] rounded-full opacity-55 will-change-transform md:blur-3xl"
+            className="absolute -inset-16 opacity-65 will-change-transform md:blur-3xl"
             style={{
               background:
-                "radial-gradient(circle, rgba(118,80,175,0.62) 0%, rgba(92,50,166,0.22) 45%, transparent 74%)",
+                "radial-gradient(65% 50% at 20% 18%, rgba(118,80,175,0.48) 0%, rgba(92,50,166,0.16) 45%, transparent 72%)",
             }}
             initial={{ x: 0, y: 0 }}
-            animate={{ x: [0, 80, -20, 0], y: [0, 40, -25, 0] }}
+            animate={{ x: [0, 32, -16, 0], y: [0, 24, -18, 0] }}
             transition={{
               duration: 14,
               ease: "easeInOut",
@@ -49,13 +49,13 @@ export default function App() {
             }}
           />
           <motion.div
-            className="absolute -right-[20%] bottom-[5%] h-[60dvh] w-[80vw] rounded-full opacity-45 will-change-transform md:blur-3xl"
+            className="absolute -inset-16 opacity-55 will-change-transform md:blur-3xl"
             style={{
               background:
-                "radial-gradient(circle, rgba(139,92,246,0.48) 0%, rgba(56,189,248,0.18) 46%, transparent 74%)",
+                "radial-gradient(60% 48% at 82% 72%, rgba(139,92,246,0.38) 0%, rgba(56,189,248,0.14) 45%, transparent 72%)",
             }}
             initial={{ x: 0, y: 0 }}
-            animate={{ x: [0, -60, 25, 0], y: [0, -45, 20, 0] }}
+            animate={{ x: [0, -28, 18, 0], y: [0, -22, 16, 0] }}
             transition={{
               duration: 16,
               ease: "easeInOut",
