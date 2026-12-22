@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
 const SECTION_EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
 
@@ -96,6 +96,133 @@ const WORK_CARDS: ReadonlyArray<WorkCard> = [
   },
 ];
 
+const FIRST_SHOW_BUBBLES: ReadonlyArray<{
+  id: number;
+  left: string;
+  size: number;
+  duration: number;
+  delay: number;
+  driftX: number;
+  riseY: number;
+}> = [
+  { id: 0, left: "14%", size: 22, duration: 2.1, delay: 0.0, driftX: 12, riseY: -260 },
+  { id: 1, left: "30%", size: 34, duration: 2.5, delay: 0.35, driftX: -14, riseY: -330 },
+  { id: 2, left: "48%", size: 18, duration: 1.9, delay: 0.7, driftX: 10, riseY: -240 },
+  { id: 3, left: "66%", size: 28, duration: 2.3, delay: 0.2, driftX: -10, riseY: -310 },
+  { id: 4, left: "82%", size: 24, duration: 2.2, delay: 0.55, driftX: -16, riseY: -280 },
+  { id: 5, left: "22%", size: 16, duration: 2.0, delay: 1.05, driftX: 15, riseY: -220 },
+  { id: 6, left: "56%", size: 30, duration: 2.6, delay: 1.25, driftX: 8, riseY: -350 },
+  { id: 7, left: "74%", size: 20, duration: 2.1, delay: 0.9, driftX: 12, riseY: -270 },
+];
+
+const POP_ANGLES = [0, 60, 120, 180, 240, 300];
+
+function FirstShowBubbles({ active }: { active: boolean }) {
+  return (
+    <AnimatePresence>
+      {active && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[5] overflow-hidden"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          {FIRST_SHOW_BUBBLES.map((b) => (
+            <motion.div
+              key={b.id}
+              className="absolute bottom-[-28px]"
+              style={{ left: b.left, width: b.size, height: b.size }}
+              initial={{ y: 0, x: 0, opacity: 0 }}
+              animate={{
+                y: [0, b.riseY * 0.65, b.riseY, b.riseY - 10],
+                x: [0, b.driftX, b.driftX * 0.4, b.driftX * 0.6],
+                opacity: [0, 0.95, 0.95, 0],
+              }}
+              transition={{
+                duration: b.duration,
+                delay: b.delay,
+                repeat: Infinity,
+                repeatDelay: 0.15,
+                times: [0, 0.6, 0.86, 1],
+                ease: "easeOut",
+              }}
+            >
+              {/* Glowing green bubble body */}
+              <motion.span
+                className="block h-full w-full rounded-full"
+                style={{
+                  background:
+                    "radial-gradient(circle at 32% 30%, rgba(187,247,208,0.85) 0%, rgba(74,222,90,0.42) 38%, rgba(34,197,94,0.16) 72%, rgba(74,222,90,0.45) 100%)",
+                  border: "1px solid rgba(134,239,172,0.7)",
+                  boxShadow:
+                    "0 0 14px rgba(74,222,90,0.45), inset 0 0 8px rgba(187,247,208,0.35)",
+                }}
+                animate={{
+                  scale: [0.55, 0.95, 1.15, 1.55],
+                  opacity: [0.6, 1, 1, 0],
+                }}
+                transition={{
+                  duration: b.duration,
+                  delay: b.delay,
+                  repeat: Infinity,
+                  repeatDelay: 0.15,
+                  times: [0, 0.6, 0.85, 1],
+                  ease: "easeOut",
+                }}
+              />
+
+              {/* Pop burst ring */}
+              <motion.span
+                className="absolute inset-0 rounded-full border border-[#86efac]"
+                animate={{
+                  scale: [0.8, 0.8, 1.2, 2.0],
+                  opacity: [0, 0, 0.85, 0],
+                }}
+                transition={{
+                  duration: b.duration,
+                  delay: b.delay,
+                  repeat: Infinity,
+                  repeatDelay: 0.15,
+                  times: [0, 0.82, 0.88, 1],
+                  ease: "easeOut",
+                }}
+              />
+
+              {/* Tiny pop droplets */}
+              {POP_ANGLES.map((deg) => {
+                const rad = (deg * Math.PI) / 180;
+                const dist = b.size * 0.95;
+                return (
+                  <motion.span
+                    key={deg}
+                    className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#86efac]"
+                    animate={{
+                      x: [0, 0, Math.cos(rad) * dist * 0.7, Math.cos(rad) * dist],
+                      y: [0, 0, Math.sin(rad) * dist * 0.7, Math.sin(rad) * dist],
+                      scale: [0, 0, 1, 0],
+                      opacity: [0, 0, 0.9, 0],
+                    }}
+                    transition={{
+                      duration: b.duration,
+                      delay: b.delay,
+                      repeat: Infinity,
+                      repeatDelay: 0.15,
+                      times: [0, 0.84, 0.91, 1],
+                      ease: "easeOut",
+                    }}
+                  />
+                );
+              })}
+            </motion.div>
+          ))}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 function CornerBracket({ color }: { color: string }) {
   return (
     <span
@@ -190,6 +317,7 @@ export default function SelectedWork() {
               />
 
               <CornerBracket color={card.accent} />
+              {card.id === "first-show" && <FirstShowBubbles active={isHovered} />}
 
               <a
                 href={card.href}
