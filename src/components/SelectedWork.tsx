@@ -14,6 +14,7 @@ type WorkCard = {
   layout: "top-copy" | "bottom-copy" | "center-dark";
   accent: string;
   image?: string;
+  hoverGif?: string;
   logo?: string;
   isToki?: boolean;
 };
@@ -30,6 +31,7 @@ const WORK_CARDS: ReadonlyArray<WorkCard> = [
     layout: "bottom-copy",
     accent: "#145aaf",
     image: "/assets/f4cc309d460c7531.png",
+    hoverGif: "/assets/flex-cover.gif",
   },
   {
     id: "local-grocer",
@@ -42,6 +44,7 @@ const WORK_CARDS: ReadonlyArray<WorkCard> = [
     layout: "top-copy",
     accent: "#217a4b",
     image: "/assets/391bbf2d4dd807e4.png",
+    hoverGif: "/assets/local-grocer-slide-2.gif",
   },
   {
     id: "first-show",
@@ -105,7 +108,7 @@ function CornerBracket({ color }: { color: string }) {
 
 /** Maayasthra-inspired sharp editorial poster grid for Selected Work. */
 export default function SelectedWork() {
-  const [tokiHovered, setTokiHovered] = useState(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   return (
     <section
@@ -138,6 +141,9 @@ export default function SelectedWork() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {WORK_CARDS.map((card, i) => {
           const isDark = card.surface === "dark";
+          const isHovered = hoveredId === card.id;
+          const tokiHovered = card.isToki && isHovered;
+          const activeImg = isHovered && card.hoverGif ? card.hoverGif : card.image;
           const bgClass =
             card.surface === "white"
               ? "bg-white text-[#111111] border-black/10"
@@ -149,8 +155,8 @@ export default function SelectedWork() {
           return (
             <motion.div
               key={card.id}
-              onMouseEnter={() => card.isToki && setTokiHovered(true)}
-              onMouseLeave={() => card.isToki && setTokiHovered(false)}
+              onMouseEnter={() => setHoveredId(card.id)}
+              onMouseLeave={() => setHoveredId(null)}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
@@ -214,7 +220,7 @@ export default function SelectedWork() {
                     </div>
                     <div className="mt-8 flex flex-1 items-end justify-center overflow-hidden">
                       <img
-                        src={card.image}
+                        src={activeImg}
                         alt={card.title}
                         className="h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         style={{
@@ -240,7 +246,7 @@ export default function SelectedWork() {
                     <div className="flex flex-1 items-center justify-center overflow-hidden py-6">
                       {card.image && (
                         <img
-                          src={card.image}
+                          src={activeImg}
                           alt={card.title}
                           className="h-[210px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         />
