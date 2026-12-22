@@ -285,16 +285,10 @@ export default function HeroPlayground() {
     return () => window.cancelAnimationFrame(rafId);
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = deckRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(0.9999, (e.clientX - rect.left) / rect.width));
-    const idx = Math.floor(ratio * count);
-    if (idx !== active) {
-      setActive(idx);
-      fireBoom(SNIPPET_CARDS[idx].accent);
-    }
+  const handleCardEnter = () => {
+    const nextIdx = (active + 1) % count;
+    setActive(nextIdx);
+    fireBoom(SNIPPET_CARDS[nextIdx].accent);
   };
 
   const current = SNIPPET_CARDS[active];
@@ -304,7 +298,7 @@ export default function HeroPlayground() {
   return (
     <section
       aria-label="Case study highlights interactive cards"
-      className="relative flex items-center justify-center py-4"
+      className="relative grid w-full grid-cols-1 items-center gap-8 py-4 lg:grid-cols-[1fr_minmax(0,520px)_1fr] lg:gap-10"
     >
       {/* Full-viewport boom particles & shockwave ring */}
       <canvas
@@ -329,14 +323,63 @@ export default function HeroPlayground() {
         />
       )}
 
+      {/* Left flank: Interactive vertical snippet index */}
+      <div className="hidden lg:flex flex-col gap-2.5 self-center justify-self-start w-full max-w-[260px]">
+        <p className="mb-1 text-[11px] font-bold uppercase tracking-[1.8px] text-[#8d82a8]">
+          Case Study Snapshots
+        </p>
+        {SNIPPET_CARDS.map((card, idx) => {
+          const isActive = idx === active;
+          return (
+            <button
+              key={card.id}
+              type="button"
+              onMouseEnter={() => {
+                if (idx !== active) {
+                  setActive(idx);
+                  fireBoom(card.accent);
+                }
+              }}
+              onClick={() => {
+                setActive(idx);
+                fireBoom(card.accent);
+              }}
+              className={`group flex items-center justify-between rounded-2xl border px-4 py-2.5 text-left transition-all duration-200 ${
+                isActive
+                  ? "border-white/25 bg-white/[0.08] text-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]"
+                  : "border-white/5 bg-transparent text-white/50 hover:border-white/15 hover:bg-white/[0.04] hover:text-white/85"
+              }`}
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span
+                  className="size-2 shrink-0 rounded-full transition-transform duration-200"
+                  style={{
+                    backgroundColor: isActive ? card.accent : "rgba(255,255,255,0.22)",
+                    boxShadow: isActive ? `0 0 12px ${card.accent}` : "none",
+                    transform: isActive ? "scale(1.25)" : "scale(1)",
+                  }}
+                />
+                <span className="truncate text-[13px] font-semibold">
+                  {card.title}
+                </span>
+              </div>
+              <span className="ml-2 shrink-0 font-mono text-[11px] text-white/40">
+                0{idx + 1}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Center: Hover-switched card stack */}
       <a
         href={current.href}
         aria-label={`Open ${current.title}`}
-        className="block w-full max-w-[520px] focus:outline-none"
+        className="mx-auto block w-full max-w-[520px] focus:outline-none"
       >
         <div
           ref={deckRef}
-          onMouseMove={handleMouseMove}
+          onMouseEnter={handleCardEnter}
           className="relative flex h-[360px] w-full cursor-pointer items-center justify-center sm:h-[380px]"
         >
           {/* Back card 2 */}
@@ -392,6 +435,50 @@ export default function HeroPlayground() {
           </AnimatePresence>
         </div>
       </a>
+
+      {/* Right flank: Live counter, progress bar & quick open CTA */}
+      <div className="hidden lg:flex flex-col items-start gap-5 self-center justify-self-end w-full max-w-[260px] rounded-[26px] border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md">
+        <div className="flex w-full items-baseline justify-between">
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={current.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+              className="text-[52px] font-bold leading-none tracking-[-0.04em]"
+              style={{ color: current.accent }}
+            >
+              0{active + 1}
+            </motion.span>
+          </AnimatePresence>
+          <span className="font-mono text-[13px] font-semibold text-white/45">
+            / 0{count}
+          </span>
+        </div>
+
+        {/* Animated progress indicator */}
+        <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/10">
+          <motion.div
+            className="h-full rounded-full"
+            animate={{ width: `${((active + 1) / count) * 100}%` }}
+            transition={{ type: "spring", stiffness: 260, damping: 28 }}
+            style={{ backgroundColor: current.accent }}
+          />
+        </div>
+
+        <p className="text-[13px] leading-[1.55] text-[#b8b0cc]">
+          Hover onto the deck to cycle, or pick a snapshot on the left to jump straight to it.
+        </p>
+
+        <a
+          href={current.href}
+          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-bold text-[#0b0912] transition-transform hover:scale-[1.04]"
+          style={{ backgroundColor: current.accent }}
+        >
+          Open case study ↗
+        </a>
+      </div>
     </section>
   );
 }
