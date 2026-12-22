@@ -47,6 +47,11 @@ export default function HomeCursor() {
   useEffect(() => {
     if (!enabled) return;
     const move = (e: MouseEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (target?.closest("#experience")) {
+        setVisible(false);
+        return;
+      }
       x.set(e.clientX);
       y.set(e.clientY);
       setVisible(true);
