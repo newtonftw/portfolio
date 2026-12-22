@@ -556,34 +556,106 @@ function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: s
 const MARQUEE_EDUCATION_CARDS = [...EDUCATION_CARDS, ...EDUCATION_CARDS];
 
 export function EducationSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const gestureRef = useRef<{ active: boolean; lastX: number; axis: "none" | "x" | "y"; startX: number; startY: number }>({
+    active: false,
+    lastX: 0,
+    axis: "none",
+    startX: 0,
+    startY: 0,
+  });
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    const speedPxPerSec = 42;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const half = track.scrollWidth / 2;
+      if (half > 0) {
+        if (!gestureRef.current.active || gestureRef.current.axis !== "x") {
+          offsetRef.current -= speedPxPerSec * dt;
+        }
+        // Seamless wrap within (-half, 0]
+        offsetRef.current = ((offsetRef.current % half) - half) % half;
+        track.style.transform = `translate3d(${offsetRef.current}px, 0, 0)`;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const t = e.touches[0];
+    if (!t) return;
+    gestureRef.current = {
+      active: true,
+      lastX: t.clientX,
+      axis: "none",
+      startX: t.clientX,
+      startY: t.clientY,
+    };
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const g = gestureRef.current;
+    const t = e.touches[0];
+    if (!g.active || !t) return;
+    if (g.axis === "none") {
+      const dx = Math.abs(t.clientX - g.startX);
+      const dy = Math.abs(t.clientY - g.startY);
+      if (dx > 6 || dy > 6) g.axis = dx >= dy ? "x" : "y";
+    }
+    if (g.axis === "x") {
+      offsetRef.current += t.clientX - g.lastX;
+      g.lastX = t.clientX;
+    }
+  };
+
+  const handleTouchEnd = () => {
+    gestureRef.current.active = false;
+    gestureRef.current.axis = "none";
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      offsetRef.current -= e.deltaX;
+    }
+  };
+
   return (
     <section
       id="education"
       className="flex flex-col gap-8 lg:gap-12"
       data-name="Education"
     >
-      <style>{`
-        @keyframes education-marquee {
-          0% { transform: translate3d(0, 0, 0); }
-          100% { transform: translate3d(-50%, 0, 0); }
-        }
-        .education-marquee-track {
-          animation: education-marquee 32s linear infinite;
-          will-change: transform;
-          backface-visibility: hidden;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .education-marquee-track {
-            animation: none;
-          }
-        }
-      `}</style>
       <div className="bg-[#e2dbee]/30 h-px w-full" />
       <Heading label="04 / EDUCATION" title="Education" />
 
-      {/* Edge-to-edge GPU-composited continuous gliding poster strip */}
-      <div className="relative left-1/2 -translate-x-1/2 w-screen overflow-hidden pt-6 pb-10 select-none">
-        <div className="education-marquee-track flex w-max gap-5 pr-5">
+      {/* Edge-to-edge GPU-composited continuous gliding + touch-swipe / trackpad-scrollable strip */}
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+        onWheel={handleWheel}
+        className="relative left-1/2 -translate-x-1/2 w-screen overflow-hidden pt-6 pb-10 select-none touch-pan-y"
+      >
+        <div
+          ref={trackRef}
+          className="flex w-max gap-5 pr-5 will-change-transform [backface-visibility:hidden]"
+        >
           {MARQUEE_EDUCATION_CARDS.map((card, i) => (
             <article
               key={`${card.id}-${i}`}
