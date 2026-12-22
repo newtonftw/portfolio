@@ -232,24 +232,25 @@ export function ExperienceSection() {
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
-        className={`relative mx-auto flex h-[620px] sm:h-[660px] w-full max-w-[1280px] select-none items-start pt-6 sm:pt-8 justify-center overflow-hidden rounded-[28px] touch-pan-y md:cursor-none ${
+        className={`relative left-1/2 -translate-x-1/2 flex h-[620px] sm:h-[660px] w-screen select-none items-start pt-6 sm:pt-8 justify-center overflow-hidden touch-pan-y md:cursor-none ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
         {/* Subtle radial tick-mark arc matching orbix.studio */}
         <svg
           aria-hidden="true"
-          viewBox="0 0 1200 520"
+          viewBox="0 0 1600 520"
+          preserveAspectRatio="xMidYMax slice"
           className="pointer-events-none absolute inset-x-0 bottom-[-40px] h-[520px] w-full opacity-55"
         >
           {ARC_TICKS.map((idx) => {
             const t = idx / (ARC_TICKS.length - 1);
-            const angleDeg = -142 + t * 104;
+            const angleDeg = -146 + t * 112;
             const rad = (angleDeg * Math.PI) / 180;
-            const cx = 600;
-            const cy = 980;
-            const r1 = 685;
-            const r2 = 701;
+            const cx = 800;
+            const cy = 1040;
+            const r1 = 760;
+            const r2 = 776;
             const x1 = cx + Math.cos(rad) * r1;
             const y1 = cy + Math.sin(rad) * r1;
             const x2 = cx + Math.cos(rad) * r2;
