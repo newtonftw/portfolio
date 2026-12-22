@@ -33,28 +33,9 @@ const EXPERIENCE = [
   },
 ];
 
-const EDUCATION = [
-  {
-    title: "Bachelor of Design, Product & Industrial Design",
-    place: "Lovely Professional University",
-    dates: "Aug 2023 – May 2026",
-    note: "Lateral Entry",
-  },
-  {
-    title: "Diploma in Computer Science & Engineering",
-    place: "Maharaja Agrasen Himalayan Garhwal University",
-    dates: "2020 – 2023",
-  },
-];
-
 const CERTIFICATIONS = [
   { title: "Meta Front-End Developer Specialization", issuer: "Meta (Coursera)" },
   { title: "React JS: The Complete Course", issuer: "Easy Shiksha" },
-];
-
-const OTHER_INTERESTS = [
-  { title: "Web development", detail: "This portfolio" },
-  { title: "AI building", detail: "Toki Moki" },
 ];
 
 function Heading({ title }: { label?: string; title: string }) {
@@ -427,67 +408,236 @@ export function ExperienceSection() {
   );
 }
 
+type EducationCard = {
+  id: string;
+  title: string;
+  subtitle: string;
+  detail: string;
+  chips: ReadonlyArray<string>;
+  background: string;
+  accent: string;
+  motif: "design" | "code" | "cert" | "ai";
+};
+
+const EDUCATION_CARDS: ReadonlyArray<EducationCard> = [
+  {
+    id: "bdes",
+    title: "Bachelor of Design",
+    subtitle: "Product & Industrial Design",
+    detail: "Lovely Professional University",
+    chips: [
+      "Aug 2023 – May 2026",
+      "Lateral Entry",
+      "LPU",
+      "Product & Industrial",
+    ],
+    background:
+      "radial-gradient(circle at 75% 42%, rgba(99, 102, 241, 0.42) 0%, rgba(17, 17, 24, 0.96) 62%), linear-gradient(160deg, #16161d 0%, #09090d 100%)",
+    accent: "#a78bfa",
+    motif: "design",
+  },
+  {
+    id: "diploma",
+    title: "Diploma in CSE",
+    subtitle: "Computer Science & Engineering",
+    detail: "Maharaja Agrasen Himalayan Garhwal University",
+    chips: ["2020 – 2023", "Computer Science", "Engineering", "MAHGU"],
+    background:
+      "radial-gradient(circle at 28% 58%, rgba(56, 189, 248, 0.36) 0%, rgba(15, 23, 42, 0.94) 58%), linear-gradient(155deg, #1f1a24 0%, #0c1018 100%)",
+    accent: "#7dd3fc",
+    motif: "code",
+  },
+  {
+    id: "certs",
+    title: "Certifications",
+    subtitle: "Meta Front-End & React JS",
+    detail: "Meta (Coursera) · Easy Shiksha",
+    chips: ["Meta (Coursera)", "Front-End Dev", "React JS", "Easy Shiksha"],
+    background:
+      "radial-gradient(circle at 80% 35%, rgba(251, 146, 60, 0.65) 0%, rgba(234, 88, 12, 0.85) 38%, rgba(124, 45, 18, 0.96) 100%)",
+    accent: "#fed7aa",
+    motif: "cert",
+  },
+  {
+    id: "interests",
+    title: "Other interests",
+    subtitle: "Web development & AI building",
+    detail: "This portfolio · Toki Moki",
+    chips: ["Web development", "This portfolio", "AI building", "Toki Moki"],
+    background:
+      "radial-gradient(circle at 50% 48%, rgba(192, 132, 252, 0.5) 0%, rgba(88, 28, 135, 0.72) 45%, rgba(19, 12, 30, 0.98) 100%)",
+    accent: "#e9d5ff",
+    motif: "ai",
+  },
+];
+
+function CardMotif({ motif, accent }: { motif: EducationCard["motif"]; accent: string }) {
+  if (motif === "design") {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-6 top-[26%] bottom-[26%] flex items-center justify-center"
+      >
+        <div className="relative h-full w-full overflow-hidden rounded-[20px] border border-white/15 bg-black/45 p-5 shadow-2xl backdrop-blur-sm">
+          <div
+            className="absolute inset-0 opacity-25"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
+              backgroundSize: "28px 28px",
+            }}
+          />
+          <div className="relative flex h-full flex-col justify-between">
+            <div className="flex items-center gap-1.5">
+              <span className="size-2.5 rounded-full bg-white/30" />
+              <span className="size-2.5 rounded-full bg-white/20" />
+              <span className="size-2.5 rounded-full bg-white/15" />
+            </div>
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="col-span-2 h-16 rounded-xl border border-white/15 bg-white/10" />
+              <div
+                className="h-16 rounded-xl opacity-80"
+                style={{ backgroundColor: accent }}
+              />
+              <div className="h-10 rounded-xl border border-white/10 bg-white/5" />
+              <div className="col-span-2 h-10 rounded-xl border border-white/15 bg-white/10" />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (motif === "code") {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-6 top-[28%] bottom-[26%] flex items-center justify-center"
+      >
+        <div className="w-full rounded-[20px] border border-white/15 bg-[#090d16]/85 p-5 font-mono text-[12px] leading-[1.7] text-sky-100/80 shadow-2xl backdrop-blur-sm">
+          <div className="mb-3 flex items-center justify-between text-[10px] uppercase tracking-[1.4px] text-white/40">
+            <span>diploma.cse</span>
+            <span style={{ color: accent }}>2020–2023</span>
+          </div>
+          <p><span className="text-sky-400">const</span> focus = [</p>
+          <p className="pl-4 text-emerald-300">&quot;Algorithms&quot;,</p>
+          <p className="pl-4 text-emerald-300">&quot;Web Engineering&quot;,</p>
+          <p className="pl-4 text-emerald-300">&quot;Systems Design&quot;</p>
+          <p>];</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (motif === "cert") {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-5 top-[25%] bottom-[25%] flex items-center justify-center"
+      >
+        <div className="w-full -rotate-3 rounded-[22px] border border-white/25 bg-[#120d0a]/85 p-5 text-white shadow-[0_24px_50px_rgba(0,0,0,0.4)] backdrop-blur-sm">
+          <div className="flex items-center justify-between border-b border-white/15 pb-3">
+            <span className="text-[10px] font-bold uppercase tracking-[1.5px] text-orange-200">
+              Verified Credentials
+            </span>
+            <span className="size-2.5 rounded-full bg-orange-400" />
+          </div>
+          <div className="mt-4 flex flex-col gap-3">
+            {CERTIFICATIONS.map((c) => (
+              <div key={c.title} className="flex flex-col gap-0.5">
+                <span className="text-[13.5px] font-bold leading-snug text-white">
+                  {c.title}
+                </span>
+                <span className="text-[11.5px] text-orange-100/75">{c.issuer}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 flex items-center justify-center"
+    >
+      <div className="relative flex size-[150px] items-center justify-center rounded-full border border-white/20 bg-white/10 shadow-[0_0_80px_rgba(192,132,252,0.5)] backdrop-blur-md">
+        <div className="flex size-[96px] items-center justify-center rounded-full bg-white text-[#140b24] shadow-[0_0_40px_rgba(255,255,255,0.45)]">
+          <div className="flex flex-col items-center gap-2">
+            <div className="flex items-center gap-2.5">
+              <span className="h-5 w-2.5 rounded-full bg-[#140b24]" />
+              <span className="h-5 w-2.5 rounded-full bg-[#140b24]" />
+            </div>
+            <span className="h-1.5 w-5 rounded-full bg-[#140b24]" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function EducationSection() {
   return (
-    <section id="education" className="flex flex-col gap-8 lg:gap-[56px]" data-name="Education">
-      <div className="bg-[#e2dbee] h-px w-full" />
+    <section
+      id="education"
+      className="flex flex-col gap-8 lg:gap-12"
+      data-name="Education"
+    >
+      <div className="bg-[#e2dbee]/30 h-px w-full" />
       <Heading label="04 / EDUCATION" title="Education" />
-      <div className="flex flex-col">
-        {EDUCATION.map((ed, i) => (
-          <motion.article
-            key={ed.title}
-            {...reveal}
-            className={`grid grid-cols-1 gap-3 py-8 md:grid-cols-[260px_1fr] md:gap-10 lg:py-10 ${
-              i > 0 ? "border-t border-[#2a223d]" : ""
-            }`}
-          >
-            <p className="font-medium text-[#b8b0cc] text-[16px] leading-[24px] md:pt-1">
-              {ed.dates}
-            </p>
-            <div className="flex flex-col gap-1">
-              <h3 className="font-bold text-[#f5f3ff] text-[22px] sm:text-[26px] leading-[1.25] tracking-[-0.8px]">
-                {ed.title}
-              </h3>
-              <p className="text-[#b8b0cc] text-[16px] sm:text-[18px] leading-[26px]">{ed.place}</p>
-              {"note" in ed && ed.note && (
-                <p className="font-medium text-[#c084fc] text-[15px] leading-[22px]">{ed.note}</p>
-              )}
-            </div>
-          </motion.article>
-        ))}
+
+      {/* Edge-to-edge horizontal FocoTik-style poster strip */}
+      <div className="relative left-1/2 -translate-x-1/2 w-screen overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex snap-x snap-mandatory gap-5 px-6 sm:px-10 lg:px-16">
+          {EDUCATION_CARDS.map((card, i) => (
+            <motion.article
+              key={card.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.5, delay: i * 0.08, ease: EASE }}
+              style={{ background: card.background }}
+              className="group relative flex h-[480px] sm:h-[520px] w-[84vw] sm:w-[370px] lg:w-[400px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[26px] border border-white/12 p-7 text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:-translate-y-1.5"
+            >
+              {/* Soft top & bottom dark scrim for crisp readability */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/70 via-black/30 to-transparent"
+              />
+
+              <CardMotif motif={card.motif} accent={card.accent} />
+
+              {/* Top heading */}
+              <div className="relative z-10 flex flex-col gap-1.5">
+                <h3 className="text-[28px] sm:text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+                  {card.title}
+                </h3>
+                <p className="text-[14px] font-medium text-white/78">
+                  {card.subtitle}
+                </p>
+                <p className="text-[12.5px] text-white/55">{card.detail}</p>
+              </div>
+
+              {/* Bottom frosted pill chips matching FocoTik */}
+              <div className="relative z-10 flex flex-wrap gap-2">
+                {card.chips.map((chip) => (
+                  <span
+                    key={chip}
+                    className="rounded-full border border-white/22 bg-black/35 px-3.5 py-1.5 text-[12px] font-medium text-white/95 backdrop-blur-md"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
-
-      <motion.div {...reveal} className="flex flex-col gap-5">
-        <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
-          CERTIFICATIONS
-        </p>
-        <ul className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
-          {CERTIFICATIONS.map((c) => (
-            <li key={c.title} className="flex flex-col gap-0.5">
-              <span className="font-bold text-[#f5f3ff] text-[18px] leading-[26px] tracking-[-0.3px]">
-                {c.title}
-              </span>
-              <span className="text-[#b8b0cc] text-[16px] leading-[24px]">{c.issuer}</span>
-            </li>
-          ))}
-        </ul>
-      </motion.div>
-
-      <motion.div {...reveal} className="flex flex-col gap-5">
-        <p className="font-bold leading-[18px] text-[#c084fc] text-[13px] tracking-[1.65px]">
-          OTHER INTERESTS
-        </p>
-        <ul className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
-          {OTHER_INTERESTS.map((interest) => (
-            <li key={interest.title} className="flex flex-col gap-0.5">
-              <span className="font-bold text-[#f5f3ff] text-[18px] leading-[26px] tracking-[-0.3px]">
-                {interest.title}
-              </span>
-              <span className="text-[#b8b0cc] text-[16px] leading-[24px]">{interest.detail}</span>
-            </li>
-          ))}
-        </ul>
-      </motion.div>
     </section>
   );
 }
