@@ -111,7 +111,10 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
   const nextStarId = useRef(0);
 
   const spawnStars = (cx: number, cy: number, count: number) => {
-    const burst: FallingStar[] = Array.from({ length: count }, (_, i) => ({
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    const actualCount = isMobile ? Math.min(4, count) : count;
+    const maxCap = isMobile ? 20 : 60;
+    const burst: FallingStar[] = Array.from({ length: actualCount }, (_, i) => ({
       id: nextStarId.current++,
       x: cx + (Math.random() - 0.5) * 28,
       y: cy + (Math.random() - 0.5) * 20,
@@ -122,7 +125,7 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
       rotation: Math.random() * 360,
       cooldown: 0,
     }));
-    setStars((prev) => [...prev.slice(-60), ...burst]);
+    setStars((prev) => [...prev.slice(-maxCap), ...burst]);
   };
 
   useEffect(() => {

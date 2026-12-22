@@ -286,19 +286,19 @@ export default function ContactSection({ theme = "portfolio" }: { theme?: Contac
         }
       `}</style>
 
-      {/* Moving colorful aurora blobs behind the contact bento */}
+      {/* Moving colorful aurora blobs behind the contact bento (no heavy blur pass) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
-          className="absolute -left-20 -top-24 size-[340px] rounded-full opacity-40 blur-3xl"
-          style={{ background: "radial-gradient(circle, #c084fc 0%, transparent 70%)" }}
+          className="absolute -left-24 -top-28 size-[420px] rounded-full opacity-55 will-change-transform"
+          style={{ background: "radial-gradient(circle, rgba(192,132,252,0.55) 0%, rgba(192,132,252,0.14) 45%, transparent 72%)" }}
           animate={{ x: [0, 90, 20, 0], y: [0, 45, -20, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
-          className="absolute -right-16 -bottom-24 size-[360px] rounded-full opacity-35 blur-3xl"
-          style={{ background: "radial-gradient(circle, #38bdf8 0%, transparent 70%)" }}
+          className="absolute -right-24 -bottom-28 size-[440px] rounded-full opacity-50 will-change-transform"
+          style={{ background: "radial-gradient(circle, rgba(56,189,248,0.5) 0%, rgba(56,189,248,0.12) 45%, transparent 72%)" }}
           animate={{ x: [0, -80, -15, 0], y: [0, -50, -10, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>
 
