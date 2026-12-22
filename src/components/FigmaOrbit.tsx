@@ -186,7 +186,9 @@ export default function FigmaOrbit({ indices, growEveryMs = GROW_EVERY_MS }: Fig
     if (reduceMotion || stars.length === 0) return;
 
     const refreshTargets = () => {
-      const els = document.querySelectorAll("main h1, main h2, main h3, main p, main img");
+      const els = document.querySelectorAll(
+        "main h1, main h2, main h3, main p, main img, main a, main button, main article, main section#contact, [data-star-target]",
+      );
       const boxes: RectBox[] = [];
       els.forEach((el) => {
         const r = el.getBoundingClientRect();

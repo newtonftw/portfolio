@@ -108,6 +108,7 @@ export default function App() {
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
                 {/* Wide Portrait Showcase Card */}
                 <motion.div
+                  data-star-target
                   className="relative lg:col-span-7 h-[320px] sm:h-[420px] lg:h-[470px] rounded-[28px] shadow-[0_24px_70px_-20px_rgba(139,92,246,0.45)]"
                   data-node-id="8:102"
                   data-name="Mountain portrait"
@@ -153,6 +154,7 @@ export default function App() {
                 {/* Right stacked info & stats column */}
                 <div className="lg:col-span-5 flex flex-col gap-10 lg:gap-12">
                   <motion.div
+                    data-star-target
                     className="relative flex flex-1 flex-col justify-between gap-6 rounded-[28px] border border-[#2a223d] bg-[#161224]/90 p-6 sm:p-8 backdrop-blur-md"
                     initial={{ opacity: 0, y: 32 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -185,6 +187,7 @@ export default function App() {
                   <div className="relative grid grid-cols-2 gap-5">
                     <FigmaOrbit indices={[6, 7, 8, 9]} growEveryMs={2800} />
                     <motion.div
+                      data-star-target
                       className="flex flex-col justify-between rounded-[24px] border border-[#2a223d] bg-[#161224]/90 p-5 sm:p-6"
                       initial={{ opacity: 0, y: 28 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -199,6 +202,7 @@ export default function App() {
                     </motion.div>
 
                     <motion.div
+                      data-star-target
                       className="flex flex-col justify-between rounded-[24px] border border-[#2a223d] bg-[#161224]/90 p-5 sm:p-6"
                       initial={{ opacity: 0, y: 28 }}
                       animate={{ opacity: 1, y: 0 }}
