@@ -313,6 +313,55 @@ function FormatTshirts({ active }: { active: boolean }) {
   );
 }
 
+function HealthEaseCoverFaces({ active }: { active: boolean }) {
+  const faces = [
+    { src: "/assets/healthease-cursor-1.png", size: 78, rotate: -10, delay: 0, yOffset: 10 },
+    { src: "/assets/healthease-cursor-2.png", size: 104, rotate: 0, delay: 0.15, yOffset: -8 },
+    { src: "/assets/healthease-cursor-3.png", size: 78, rotate: 10, delay: 0.3, yOffset: 10 },
+  ];
+
+  return (
+    <div className="flex h-[220px] w-full flex-col items-center justify-center gap-5 rounded-[16px] bg-gradient-to-b from-[#e8f0fc] to-[#d6e4fa] px-6">
+      <div className="flex items-center justify-center gap-3 sm:gap-4">
+        {faces.map((face, i) => (
+          <motion.img
+            key={face.src}
+            src={face.src}
+            alt=""
+            draggable={false}
+            style={{ width: face.size, height: face.size }}
+            className="select-none object-contain drop-shadow-[0_14px_24px_rgba(63,106,194,0.3)]"
+            initial={{ y: face.yOffset, rotate: face.rotate }}
+            animate={
+              active
+                ? { y: [face.yOffset, face.yOffset - 12, face.yOffset], rotate: [face.rotate, face.rotate + (i === 1 ? 6 : -6), face.rotate] }
+                : { y: face.yOffset, rotate: face.rotate }
+            }
+            transition={
+              active
+                ? { duration: 1.8, delay: face.delay, repeat: Infinity, ease: "easeInOut" }
+                : { duration: 0.3 }
+            }
+          />
+        ))}
+      </div>
+
+      {/* Calm wellness bar below the faces */}
+      <div className="h-4 w-full max-w-[260px] overflow-hidden rounded-full bg-white/80 p-1 shadow-[inset_0_1px_4px_rgba(63,106,194,0.22)]">
+        <motion.div
+          className="h-full rounded-full bg-gradient-to-r from-[#60a5fa] via-[#3f6ac2] to-[#38bdf8]"
+          animate={active ? { width: ["35%", "95%", "60%", "100%", "35%"] } : { width: "62%" }}
+          transition={
+            active
+              ? { duration: 3.2, repeat: Infinity, ease: "easeInOut" }
+              : { duration: 0.4, ease: "easeOut" }
+          }
+        />
+      </div>
+    </div>
+  );
+}
+
 function CornerBracket({ color }: { color: string }) {
   return (
     <span
@@ -455,17 +504,21 @@ export default function SelectedWork() {
                       </p>
                     </div>
                     <div className="mt-8 flex flex-1 items-end justify-center overflow-hidden">
-                      <img
-                        src={activeImg}
-                        alt={card.title}
-                        className="h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                        style={{
-                          maskImage:
-                            "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,1) 35%)",
-                          WebkitMaskImage:
-                            "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,1) 35%)",
-                        }}
-                      />
+                      {card.id === "healthease" ? (
+                        <HealthEaseCoverFaces active={isHovered} />
+                      ) : (
+                        <img
+                          src={activeImg}
+                          alt={card.title}
+                          className="h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                          style={{
+                            maskImage:
+                              "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,1) 35%)",
+                            WebkitMaskImage:
+                              "linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,1) 35%)",
+                          }}
+                        />
+                      )}
                     </div>
                   </>
                 )}

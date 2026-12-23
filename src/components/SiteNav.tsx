@@ -8,8 +8,6 @@ import {
   manifest as manifestCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
 } from "../lib/custom-effects/CodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355";
 
-const imgImage1 = "/assets/64e17918d0e4fd6c.png";
-
 type NavKey = "home" | "flex" | "local-grocer" | "first-show" | "healthease" | "toki-moki" | "format";
 
 type NavItem = {
@@ -245,17 +243,37 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
               setMenuOpen(false);
               setMoreOpen(false);
             }}
-            className="flex items-center gap-[10px] sm:gap-[14px] shrink-0"
+            className="group flex items-center gap-[10px] sm:gap-[12px] shrink-0"
             data-node-id="7:93"
             data-name="Personal brand"
           >
-            <div className="relative h-[32px] w-[26px] sm:h-[35px] sm:w-[29px] shrink-0" data-node-id="7:90">
-              <img
-                alt="Indrajeet Kumar"
-                className="size-full object-cover pointer-events-none"
-                src={imgImage1}
-              />
-            </div>
+            <span
+              aria-hidden="true"
+              className="flex size-[28px] sm:size-[30px] shrink-0 items-center justify-center rounded-[7px] border border-white/20 bg-white/[0.04] transition-colors duration-200 group-hover:border-white/40 group-hover:bg-white/[0.08]"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M6.5 5.5V18.5"
+                  stroke="#f8f7fc"
+                  strokeWidth="2.2"
+                  strokeLinecap="square"
+                />
+                <path
+                  d="M11.5 5.5V18.5"
+                  stroke="#f8f7fc"
+                  strokeWidth="2.2"
+                  strokeLinecap="square"
+                />
+                <path
+                  d="M18.2 5.5L12 12L18.2 18.5"
+                  stroke="#f8f7fc"
+                  strokeWidth="2.2"
+                  strokeLinecap="square"
+                  strokeLinejoin="miter"
+                />
+                <circle cx="19.5" cy="18.2" r="1.4" fill="#a78bfa" />
+              </svg>
+            </span>
             <p
               className="font-bold leading-[22px] sm:leading-[24px] text-[#f5f3ff] text-[15px] sm:text-[17px] tracking-[-0.35px] whitespace-nowrap"
               data-node-id="16:2"

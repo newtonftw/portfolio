@@ -205,22 +205,9 @@ export default function HeroPlayground() {
   const [active, setActive] = useState(0);
   const [boom, setBoom] = useState<{ key: number; x: number; y: number; color: string } | null>(null);
   const deckRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const touchStartX = useRef<number | null>(null);
   const didSwipeRef = useRef(false);
   const autoCycleRef = useRef<number | undefined>(undefined);
-  const sparksRef = useRef<
-    Array<{
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      life: number;
-      maxLife: number;
-      size: number;
-      color: string;
-    }>
-  >([]);
   const count = SNIPPET_CARDS.length;
 
   const resetAutoCycle = useCallback(() => {
@@ -255,63 +242,7 @@ export default function HeroPlayground() {
     const rect = el.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const palette = [accent, "#ffffff", "#c084fc", "#38bdf8"];
-
-    for (let i = 0; i < 18; i++) {
-      const a = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.3;
-      const spd = 2.2 + Math.random() * 5.2;
-      sparksRef.current.push({
-        x: cx,
-        y: cy,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd,
-        life: 0,
-        maxLife: 78 + Math.random() * 34,
-        size: 3 + Math.random() * 3.5,
-        color: palette[Math.floor(Math.random() * palette.length)],
-      });
-    }
     setBoom((prev) => ({ key: (prev?.key ?? 0) + 1, x: cx, y: cy, color: accent }));
-  }, []);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let rafId = 0;
-    const tick = () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-      ctx.clearRect(0, 0, w, h);
-
-      const next: typeof sparksRef.current = [];
-      for (const s of sparksRef.current) {
-        s.life += 1;
-        if (s.life >= s.maxLife) continue;
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vx *= 0.965;
-        s.vy *= 0.965;
-        const alpha = 1 - s.life / s.maxLife;
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size * alpha, 0, Math.PI * 2);
-        ctx.fill();
-        next.push(s);
-      }
-      ctx.globalAlpha = 1;
-      sparksRef.current = next;
-      rafId = window.requestAnimationFrame(tick);
-    };
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   const selectCard = (idx: number) => {
@@ -351,12 +282,7 @@ export default function HeroPlayground() {
       aria-label="Case study highlights interactive cards"
       className="relative grid w-full grid-cols-1 items-center gap-8 py-4 lg:grid-cols-[1fr_minmax(0,520px)_1fr] lg:gap-10"
     >
-      {/* Full-viewport boom particles & shockwave ring */}
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-50 h-screen w-screen"
-      />
+      {/* Full-viewport boom shockwave ring */}
       {boom && (
         <motion.div
           key={`boom-${boom.key}`}

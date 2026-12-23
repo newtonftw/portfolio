@@ -215,7 +215,7 @@ export function ExperienceSection() {
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
-        className={`relative left-1/2 -translate-x-1/2 flex h-[500px] sm:h-[660px] w-screen select-none items-start pt-5 sm:pt-8 justify-center overflow-hidden touch-pan-y md:cursor-none ${
+        className={`relative left-1/2 -translate-x-1/2 flex h-[540px] sm:h-[730px] w-screen select-none items-start pt-5 sm:pt-8 pb-8 sm:pb-12 justify-center overflow-x-clip overflow-y-visible touch-pan-y md:cursor-none ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >

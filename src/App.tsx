@@ -1,5 +1,5 @@
-import { motion, MotionConfig } from "motion/react";
-import FigmaOrbit from "./components/FigmaOrbit";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import ContactSection from "./components/ContactSection";
 import DesignProcess from "./components/DesignProcess";
 import HeroPlayground from "./components/HeroPlayground";
@@ -11,13 +11,27 @@ import InteractiveBackground from "./components/InteractiveBackground";
 import LoadingScreen from "./components/LoadingScreen";
 import SiteNav from "./components/SiteNav";
 
-const imgMountainPortrait = "/assets/7f5eb424f17deac5.png";
+const HERO_PHOTOS = [
+  { src: "/assets/7f5eb424f17deac5.png", alt: "Indrajeet Kumar — mountain portrait", position: "object-center" },
+  { src: "/assets/hero-swap-1.jpg", alt: "Indrajeet Kumar — snow peaks & bike", position: "object-[50%_40%]" },
+  { src: "/assets/hero-swap-2.jpg", alt: "Indrajeet Kumar — waterfall & rainbow", position: "object-[50%_62%]" },
+] as const;
 
 const TEXT_EASE: [number, number, number, number] = [0.279, 0, 0.231, 1];
 const SECTION_EASE: [number, number, number, number] = [0.5, 0, 0.5, 1];
 const PORTRAIT_EASE: [number, number, number, number] = [0.817, -0.014, 0.592, 1];
 
 export default function App() {
+  const [heroIdx, setHeroIdx] = useState(0);
+  const currentHero = HERO_PHOTOS[heroIdx];
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % HERO_PHOTOS.length);
+    }, 3600);
+    return () => window.clearInterval(id);
+  }, []);
   return (
     <MotionConfig reducedMotion="user">
       <div
@@ -70,149 +84,162 @@ export default function App() {
         {/* Main Content */}
         <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-12 sm:py-20 lg:py-[96px] flex flex-col gap-24 sm:gap-32 lg:gap-[160px]">
           <div className="flex flex-col gap-10 sm:gap-14 lg:gap-16">
-            {/* Introduction Hero — Editorial Bento Format */}
+            {/* Introduction Hero — Clean Editorial Portfolio Format */}
             <section
-              className="relative flex flex-col gap-6 sm:gap-8 lg:gap-10"
+              className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
               data-node-id="11:200"
               data-name="Introduction"
             >
-              {/* Monumental display headline + role below */}
-              <div className="flex flex-col gap-3 sm:gap-4">
-                <motion.h1
-                  className="font-bold bg-gradient-to-r from-white via-[#e9d5ff] to-[#a78bfa] bg-clip-text text-transparent text-[46px] sm:text-7xl lg:text-[104px] tracking-[-2.4px] sm:tracking-[-4px] lg:tracking-[-5.5px] leading-[0.98] drop-shadow-[0_0_32px_rgba(139,92,246,0.38)]"
-                  data-node-id="8:104"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.75, delay: 0.1, ease: TEXT_EASE }}
-                >
-                  I’m Indrajeet Kumar
-                </motion.h1>
-
-                <motion.p
-                  className="font-bold text-[18px] sm:text-[24px] lg:text-[28px] tracking-[2.8px] uppercase bg-gradient-to-r from-[#a78bfa] via-[#c084fc] to-[#38bdf8] bg-clip-text text-transparent"
-                  data-node-id="11:139"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2, ease: TEXT_EASE }}
-                >
-                  UI/UX Designer
-                </motion.p>
-              </div>
-
-              {/* Asymmetric Bento Grid */}
-              <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-                {/* Wide Portrait Showcase Card */}
+              {/* Left Column: Typography, Bio, CTAs & Credentials */}
+              <div className="flex flex-col gap-7 lg:col-span-6">
                 <motion.div
-                  data-star-target
-                  className="relative lg:col-span-7 h-[320px] sm:h-[420px] lg:h-[470px] rounded-[28px] shadow-[0_24px_70px_-20px_rgba(139,92,246,0.45)]"
-                  data-node-id="8:102"
-                  data-name="Mountain portrait"
-                  initial={{ opacity: 0, y: 36 }}
+                  className="flex flex-col gap-4"
+                  initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    opacity: { duration: 0.65, delay: 0.25, ease: SECTION_EASE },
-                    y: { duration: 0.85, delay: 0.18, ease: PORTRAIT_EASE },
-                  }}
+                  transition={{ duration: 0.65, ease: TEXT_EASE }}
                 >
-                  <FigmaOrbit indices={[0, 5, 10, 11]} growEveryMs={2200} />
-                  <div className="relative size-full rounded-[28px] p-[6px] overflow-hidden">
-                    <motion.div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -inset-[60%] rounded-full"
-                      style={{
-                        background:
-                          "conic-gradient(from 0deg, #8b5cf6, #38bdf8, #34d399, #f472b6, #ffb020, #8b5cf6)",
-                      }}
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 6, ease: "linear", repeat: Infinity }}
-                    />
-                    <div className="relative z-10 size-full overflow-hidden rounded-[22px] bg-[#161224]">
-                      <img
-                        alt="Mountain portrait"
-                        className="size-full object-cover"
-                        src={imgMountainPortrait}
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0b0912]/90 via-[#0b0912]/45 to-transparent"
-                      />
-                      <p
-                        className="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-6 max-w-[540px] font-medium leading-[1.35] text-[#f5f3ff] text-[15.5px] sm:text-[19px] tracking-[-0.2px]"
-                        data-node-id="11:439"
-                      >
-                        “A creative problem-solver bridging the gap between imagination and functional design.”
-                      </p>
-                    </div>
-                  </div>
+                  <p
+                    className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#a78bfa]"
+                    data-node-id="11:139"
+                  >
+                    UI/UX Designer
+                  </p>
+
+                  <h1
+                    className="font-bold text-[#f8f7fc] text-[44px] sm:text-[64px] lg:text-[78px] tracking-[-0.045em] leading-[1.02]"
+                    data-node-id="8:104"
+                  >
+                    Indrajeet Kumar
+                  </h1>
+
+                  <p
+                    className="max-w-[500px] text-[18px] sm:text-[21px] font-medium leading-[1.45] tracking-[-0.015em] text-[#d6d0e6]"
+                    data-node-id="11:439"
+                  >
+                    Bridging imagination and functional design across digital products, design systems, and brand identities.
+                  </p>
+
+                  <p
+                    className="max-w-[490px] text-[15px] sm:text-[16px] leading-[1.65] text-[#9b93b3]"
+                    data-node-id="11:195"
+                  >
+                    I turn complex user problems into clear, thoughtful interfaces—from early research and scalable Figma systems to interactive front-end prototypes.
+                  </p>
                 </motion.div>
 
-                {/* Right stacked info & stats column */}
-                <div className="lg:col-span-5 flex flex-col gap-10 lg:gap-12">
-                  <motion.div
-                    data-star-target
-                    className="relative flex flex-1 flex-col justify-between gap-6 rounded-[28px] border border-[#2a223d] bg-[#161224]/90 p-6 sm:p-8 backdrop-blur-md"
-                    initial={{ opacity: 0, y: 32 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.3, ease: SECTION_EASE }}
+                <motion.div
+                  className="flex flex-wrap items-center gap-3"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.14, ease: TEXT_EASE }}
+                >
+                  <a
+                    href="#work"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#f8f7fc] px-6 py-3 text-[14px] font-semibold text-[#0b0912] transition-all duration-200 hover:bg-[#a78bfa] hover:text-[#0b0912] hover:shadow-[0_0_24px_rgba(167,139,250,0.45)]"
                   >
-                    <FigmaOrbit indices={[1, 2, 3, 4]} growEveryMs={2500} />
-                    <p
-                      className="font-normal leading-[1.6] text-[#d4cde8] text-[16px] sm:text-[18px]"
-                      data-node-id="11:195"
+                    View selected work
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    href="/Indrajeet-Kumar-CV.pdf"
+                    download="Indrajeet-Kumar-CV.pdf"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-[14px] font-semibold text-[#f5f3ff] transition-all duration-200 hover:border-[#f8f7fc] hover:bg-[#f8f7fc] hover:text-[#0b0912]"
+                  >
+                    Download CV
+                  </a>
+                </motion.div>
+
+                {/* Restrained hairline credentials strip */}
+                <motion.div
+                  className="mt-2 grid grid-cols-3 gap-4 border-t border-white/10 pt-6"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.65, delay: 0.24, ease: TEXT_EASE }}
+                >
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[#f8f7fc]">
+                      06
+                    </span>
+                    <span className="text-[12px] text-[#9b93b3]">Case studies</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[#f8f7fc]">
+                      B.Des
+                    </span>
+                    <span className="text-[12px] text-[#9b93b3]">LPU · 2026</span>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[#f8f7fc]">
+                      UI → Code
+                    </span>
+                    <span className="text-[12px] text-[#9b93b3]">Figma &amp; React</span>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Right Column: Clean Editorial Portrait Frame (click/tap to swap photos) */}
+              <motion.div
+                data-star-target
+                className="relative lg:col-span-6 cursor-pointer overflow-hidden rounded-[24px] border border-white/12 bg-[#161224] shadow-[0_30px_80px_-28px_rgba(0,0,0,0.75)]"
+                data-node-id="8:102"
+                data-name="Mountain portrait"
+                onClick={() => setHeroIdx((prev) => (prev + 1) % HERO_PHOTOS.length)}
+                role="button"
+                tabIndex={0}
+                aria-label="Swap hero photo"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setHeroIdx((prev) => (prev + 1) % HERO_PHOTOS.length);
+                  }
+                }}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  opacity: { duration: 0.7, delay: 0.16, ease: SECTION_EASE },
+                  y: { duration: 0.85, delay: 0.16, ease: PORTRAIT_EASE },
+                }}
+              >
+                <div className="relative h-[340px] sm:h-[440px] lg:h-[520px] w-full">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={currentHero.src}
+                      alt={currentHero.alt}
+                      className={`absolute inset-0 size-full object-cover ${currentHero.position}`}
+                      src={currentHero.src}
+                      initial={{ opacity: 0, scale: 1.03 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.99 }}
+                      transition={{ duration: 0.35, ease: "easeInOut" }}
+                    />
+                  </AnimatePresence>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0b0912]/80 via-[#0b0912]/25 to-transparent"
+                  />
+                  <div className="absolute inset-x-6 bottom-5 flex items-center justify-between gap-3 text-[12px] font-medium text-white/85">
+                    <span>Product &amp; UI/UX Designer</span>
+                    <div
+                      className="flex items-center gap-1.5"
+                      onClick={(e) => e.stopPropagation()}
                     >
-                      A designer and visual thinker dedicated to crafting impactful digital experiences and brand identities. Blending creativity with strategy, I help turn unique ideas into thoughtful, user-centered designs.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <a
-                        href="#work"
-                        className="inline-flex items-center gap-2 rounded-full bg-[#f5f3ff] px-5 py-2.5 text-[14px] font-bold text-[#110d1c] transition-transform hover:scale-[1.03]"
-                      >
-                        Explore work ↓
-                      </a>
-                      <a
-                        href="#contact"
-                        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-[14px] font-bold text-white transition-colors hover:bg-white/15"
-                      >
-                        Say hi →
-                      </a>
+                      {HERO_PHOTOS.map((photo, idx) => (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => setHeroIdx(idx)}
+                          aria-label={`Show hero photo ${idx + 1}`}
+                          className={`h-1.5 rounded-full transition-all duration-300 ${
+                            heroIdx === idx
+                              ? "w-5 bg-white"
+                              : "w-1.5 bg-white/40 hover:bg-white/70"
+                          }`}
+                        />
+                      ))}
                     </div>
-                  </motion.div>
-
-                  {/* Two compact stat cards */}
-                  <div className="relative grid grid-cols-2 gap-5">
-                    <FigmaOrbit indices={[6, 7, 8, 9]} growEveryMs={2800} />
-                    <motion.div
-                      data-star-target
-                      className="flex flex-col justify-between rounded-[24px] border border-[#2a223d] bg-[#161224]/90 p-5 sm:p-6"
-                      initial={{ opacity: 0, y: 28 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.65, delay: 0.38, ease: SECTION_EASE }}
-                    >
-                      <span className="text-[36px] sm:text-[42px] font-bold leading-none tracking-[-0.04em] text-[#c084fc]">
-                        06
-                      </span>
-                      <span className="mt-2 text-[13px] font-medium text-[#b8b0cc]">
-                        Case studies shipped
-                      </span>
-                    </motion.div>
-
-                    <motion.div
-                      data-star-target
-                      className="flex flex-col justify-between rounded-[24px] border border-[#2a223d] bg-[#161224]/90 p-5 sm:p-6"
-                      initial={{ opacity: 0, y: 28 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.65, delay: 0.44, ease: SECTION_EASE }}
-                    >
-                      <span className="text-[36px] sm:text-[42px] font-bold leading-none tracking-[-0.04em] text-[#38bdf8]">
-                        B.Des
-                      </span>
-                      <span className="mt-2 text-[13px] font-medium text-[#b8b0cc]">
-                        Product &amp; Industrial · LPU
-                      </span>
-                    </motion.div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </section>
 
             <HeroPlayground />
