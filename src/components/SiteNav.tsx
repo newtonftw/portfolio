@@ -1,5 +1,5 @@
 import { Component, type ReactNode, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import AskAboutWork from "./AskAboutWork";
 import { ShaderFill } from "@figma/expressive-components";
 import {
@@ -122,6 +122,15 @@ type Props = {
   theme?: "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease" | "format";
 };
 
+const SCROLL_BAR_GRADIENTS: Record<NonNullable<Props["theme"]>, string> = {
+  portfolio: "linear-gradient(90deg, #5c32a6 0%, #c084fc 50%, #38bdf8 100%)",
+  flex: "linear-gradient(90deg, #145aaf 0%, #38bdf8 55%, #282828 100%)",
+  localgrocer: "linear-gradient(90deg, #134030 0%, #217a4b 55%, #91be44 100%)",
+  firstshow: "linear-gradient(90deg, #16a34a 0%, #4ade5a 60%, #bbf7d0 100%)",
+  healthease: "linear-gradient(90deg, #172554 0%, #3f6ac2 55%, #38bdf8 100%)",
+  format: "linear-gradient(90deg, #ff6b1a 0%, #facc15 65%, #ffffff 100%)",
+};
+
 function keyFromHash(hash: string, fallback: NavKey): NavKey {
   const match = [...NAV_ITEMS, ...MORE_PROJECTS].find((item) => item.hash === hash);
   return match ? match.key : fallback;
@@ -151,6 +160,8 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
   );
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scrollBarScale = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
   const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -206,6 +217,15 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
 
   return (
     <>
+    <motion.div
+      aria-hidden="true"
+      style={{
+        scaleX: scrollBarScale,
+        originX: 0,
+        background: SCROLL_BAR_GRADIENTS[theme],
+      }}
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]"
+    />
     <header
       ref={headerRef}
       className={`sticky top-0 z-30 w-full backdrop-blur-sm border-b ${
