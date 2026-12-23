@@ -252,7 +252,9 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
               width={brand.logo.w}
               height={brand.logo.h}
               draggable={false}
-              className="block h-[34px] w-auto select-none sm:h-[40px]"
+              className={`block w-auto select-none ${
+                theme === "format" ? "h-[16px] sm:h-[24px]" : "h-[34px] sm:h-[40px]"
+              }`}
             />
           </a>
         ) : (
