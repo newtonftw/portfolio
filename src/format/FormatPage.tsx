@@ -460,9 +460,11 @@ export default function FormatPage() {
               <p className="mt-6 max-w-[660px] text-[18px] leading-[29px] text-[#b4b4bc] sm:text-[21px] sm:leading-[33px]">
                 Independent streetwear clothing label built from zero—validated offline with ~45 units sold, ~33% unit margins, and a disciplined cash-positive exit.
               </p>
-              <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[13px] font-medium text-[#e4e4e7]">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff6b1a]" />
-                I still hold the rights to the name <strong className="font-semibold text-white">Format</strong> for a clothing brand.
+              <p className="mt-4 inline-flex max-w-full items-start gap-2 rounded-2xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[12.5px] font-medium leading-[19px] text-[#e4e4e7] sm:items-center sm:rounded-full sm:px-4 sm:py-1.5 sm:text-[13px]">
+                <span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full bg-[#ff6b1a] sm:mt-0" />
+                <span>
+                  I still hold the rights to the name <strong className="font-semibold text-white">Format</strong> for a clothing brand.
+                </span>
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
