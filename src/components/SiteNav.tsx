@@ -522,70 +522,32 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   </a>
                 );
               })}
-              <button
-                type="button"
-                onClick={() => setMoreOpen((prev) => !prev)}
-                aria-expanded={moreOpen}
-                className={`rounded-[100px] px-[14px] py-[9px] text-[14px] leading-[18px] transition-colors ${
-                  MORE_PROJECTS.some((item) => item.key === selected)
-                    ? brand
-                      ? brand.drawerSelected
-                      : "bg-[#241c38] font-bold text-[#c084fc]"
-                    : brand
-                      ? brand.idle
-                      : "font-medium text-[#b8b0cc] hover:bg-[#241c38]/60 hover:text-[#f5f3ff]"
-                }`}
-              >
-                More
-                <svg
-                  className={`ml-1 inline size-3.5 transition-transform ${moreOpen ? "rotate-180" : ""}`}
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              <AnimatePresence>
-                {moreOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.15 }}
-                    role="group"
-                    aria-label="More projects"
-                    className="flex basis-full flex-wrap gap-2"
+              {MORE_PROJECTS.map((item) => {
+                const isSelected = selected === item.key;
+                return (
+                  <a
+                    key={item.key}
+                    href={getHref(item)}
+                    onClick={() => {
+                      setSelected(item.key);
+                      setMoreOpen(false);
+                      setMenuOpen(false);
+                    }}
+                    aria-current={isSelected ? "page" : undefined}
+                    className={`rounded-[100px] px-[14px] py-[9px] text-[14px] leading-[18px] transition-colors ${
+                      isSelected
+                        ? brand
+                          ? brand.drawerSelected
+                          : "bg-[#241c38] font-bold text-[#c084fc]"
+                        : brand
+                          ? brand.idle
+                          : "font-medium text-[#b8b0cc] hover:bg-[#1e1830] hover:text-white"
+                    }`}
                   >
-                    {MORE_PROJECTS.map((item) => {
-                      const isSelected = selected === item.key;
-                      return (
-                        <a
-                          key={item.key}
-                          href={getHref(item)}
-                          onClick={() => {
-                            setSelected(item.key);
-                            setMoreOpen(false);
-                            setMenuOpen(false);
-                          }}
-                          aria-current={isSelected ? "page" : undefined}
-                          className={`rounded-[100px] px-[14px] py-[9px] text-[14px] leading-[18px] transition-colors ${
-                            isSelected
-                              ? brand
-                                ? brand.drawerSelected
-                                : "bg-[#241c38] font-bold text-[#c084fc]"
-                              : brand
-                                ? brand.idle
-                                : "font-medium text-[#b8b0cc] hover:bg-[#241c38]/60 hover:text-[#f5f3ff]"
-                          }`}
-                        >
-                          {item.label}
-                        </a>
-                      );
-                    })}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    {item.label}
+                  </a>
+                );
+              })}
             </div>
           </motion.nav>
         )}
