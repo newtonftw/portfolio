@@ -135,17 +135,30 @@ export default function App() {
                 >
                   <a
                     href="#work"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#f8f7fc] px-6 py-3 text-[14px] font-semibold text-[#0b0912] transition-all duration-200 hover:bg-[#a78bfa] hover:text-[#0b0912] hover:shadow-[0_0_24px_rgba(167,139,250,0.45)]"
+                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#f8f7fc] px-6 py-3 text-[14px] font-semibold text-[#0b0912] transition-shadow duration-300 hover:shadow-[0_0_26px_rgba(167,139,250,0.45)]"
                   >
-                    View selected work
-                    <span aria-hidden="true">→</span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-full -skew-x-12 bg-[#a78bfa] transition-transform duration-300 ease-out group-hover:translate-x-0"
+                    />
+                    <span className="relative z-10">View selected work</span>
+                    <span
+                      aria-hidden="true"
+                      className="relative z-10 transition-transform duration-300 group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
                   </a>
                   <a
                     href="/Indrajeet-Kumar-CV.pdf"
                     download="Indrajeet-Kumar-CV.pdf"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-[14px] font-semibold text-[#f5f3ff] transition-all duration-200 hover:border-[#f8f7fc] hover:bg-[#f8f7fc] hover:text-[#0b0912]"
+                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-[14px] font-semibold text-[#f5f3ff] transition-colors duration-300 hover:border-[#f8f7fc] hover:text-[#0b0912]"
                   >
-                    Download CV
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-full -skew-x-12 bg-[#f8f7fc] transition-transform duration-300 ease-out group-hover:translate-x-0"
+                    />
+                    <span className="relative z-10">Download CV</span>
                   </a>
                 </motion.div>
 
