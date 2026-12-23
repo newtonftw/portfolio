@@ -459,7 +459,7 @@ export default function TokiMokiPage() {
             <div className="max-w-[820px]">
               <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.8px] text-[#5c32a6] sm:text-[13px]">
                 <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#5c32a6]" />
-                AI · 05 / 05
+                AI · 05 / 06
               </p>
               <h1 className="mt-4 bg-gradient-to-r from-[#20182d] via-[#5c32a6] to-[#8b5cf6] bg-clip-text text-6xl font-bold leading-[1.02] tracking-[-2.5px] text-transparent sm:text-7xl lg:text-[102px] lg:tracking-[-4.5px]">
                 Toki Moki

@@ -448,7 +448,7 @@ export default function FormatPage() {
             >
               <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[2.4px] text-[#ff6b1a]">
                 <span aria-hidden="true" className="h-[2px] w-7 bg-[#ff6b1a]" />
-                Brand Case Study · Solo Venture
+                Brand Case Study · 06 / 06
               </p>
               <h1 className="mt-6">
                 <img
