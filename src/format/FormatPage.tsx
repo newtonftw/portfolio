@@ -463,7 +463,7 @@ export default function FormatPage() {
               <p className="mt-4 inline-flex max-w-full items-start gap-2 rounded-2xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[12.5px] font-medium leading-[19px] text-[#e4e4e7] sm:items-center sm:rounded-full sm:px-4 sm:py-1.5 sm:text-[13px]">
                 <span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full bg-[#ff6b1a] sm:mt-0" />
                 <span>
-                  I still hold the rights to the name <strong className="font-semibold text-white">Format</strong> for a clothing brand.
+                  I still hold the rights to the name <strong className="font-semibold text-white">Format</strong> for an apparel brand.
                 </span>
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -608,7 +608,7 @@ export default function FormatPage() {
                 “Rather than stretching thin or taking on unsustainable debt, I closed Format while it was still cash-positive offline.”
               </p>
               <p className="mt-4 text-[13.5px] leading-[21px] text-[#d4d4d8]">
-                I still hold the rights to the name <strong className="font-semibold text-white">Format</strong> for a clothing brand.
+                I still hold the rights to the name <strong className="font-semibold text-white">Format</strong> for an apparel brand.
               </p>
             </div>
           </motion.section>
