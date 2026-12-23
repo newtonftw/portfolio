@@ -460,6 +460,10 @@ export default function FormatPage() {
               <p className="mt-6 max-w-[660px] text-[18px] leading-[29px] text-[#b4b4bc] sm:text-[21px] sm:leading-[33px]">
                 Independent streetwear clothing label built from zero—validated offline with ~45 units sold, ~33% unit margins, and a disciplined cash-positive exit.
               </p>
+              <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[13px] font-medium text-[#e4e4e7]">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff6b1a]" />
+                I still hold the rights to the name <strong className="font-semibold text-white">Format</strong> for a clothing brand.
+              </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="https://www.instagram.com/theformattt/"
@@ -600,6 +604,9 @@ export default function FormatPage() {
               </p>
               <p className="mt-3 text-[18px] font-semibold leading-[28px] text-white">
                 “Rather than stretching thin or taking on unsustainable debt, I closed Format while it was still cash-positive offline.”
+              </p>
+              <p className="mt-4 text-[13.5px] leading-[21px] text-[#d4d4d8]">
+                I still hold the rights to the name <strong className="font-semibold text-white">Format</strong> for a clothing brand.
               </p>
             </div>
           </motion.section>
