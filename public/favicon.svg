@@ -1,13 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#5c32a6" />
-  <text
-    x="32"
-    y="43"
-    fill="#fff"
-    font-family="Arial, Helvetica, sans-serif"
-    font-size="29"
-    font-weight="700"
-    letter-spacing="-2"
-    text-anchor="middle"
-  >IK</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#0b0912"/>
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <path d="M8.5 7.5V24.5" stroke="#f8f7fc" stroke-width="2.8" stroke-linecap="square"/>
+  <path d="M15 7.5V24.5" stroke="#f8f7fc" stroke-width="2.8" stroke-linecap="square"/>
+  <path d="M23.5 7.5L15.6 16L23.5 24.5" stroke="#f8f7fc" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="25.2" cy="24.2" r="2" fill="#a78bfa"/>
 </svg>
