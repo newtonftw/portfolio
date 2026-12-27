@@ -16,6 +16,7 @@ export default defineConfig({
         healthease: resolve(__dirname, 'healthease/index.html'),
         tokimoki: resolve(__dirname, 'tokimoki/index.html'),
         format: resolve(__dirname, 'format/index.html'),
+        eatin: resolve(__dirname, 'eatin/index.html'),
       },
     },
   },

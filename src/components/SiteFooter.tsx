@@ -39,7 +39,8 @@ export type FooterTheme =
   | "firstshow"
   | "healthease"
   | "tokimoki"
-  | "format";
+  | "format"
+  | "eatin";
 
 const FOOTER_THEMES: Record<
   FooterTheme,
@@ -107,6 +108,14 @@ const FOOTER_THEMES: Record<
     text: "text-white",
     accent: "text-white",
     wordmark: "text-white/90",
+  },
+  eatin: {
+    bg: "bg-[#151823]",
+    border: "border-white/10",
+    muted: "text-[#9aa3b2]",
+    text: "text-[#f3ecdc]",
+    accent: "text-[#e59a2e]",
+    wordmark: "text-[#f3ecdc]/90",
   },
 };
 
@@ -176,6 +185,7 @@ export default function SiteFooter({ theme = "portfolio" }: { theme?: FooterThem
               <li><a href="/healthease/" className="hover:opacity-75 transition-opacity">HealthEase</a></li>
               <li><a href="/tokimoki/" className="hover:opacity-75 transition-opacity">Toki Moki</a></li>
               <li><a href="/format/" className="hover:opacity-75 transition-opacity">Format</a></li>
+              <li><a href="/eatin/" className="hover:opacity-75 transition-opacity">EatIn</a></li>
             </ul>
           </div>
 

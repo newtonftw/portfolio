@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-export type OrbTheme = "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease" | "format";
+export type OrbTheme = "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease" | "format" | "eatin";
 
 const ORB_PALETTES: Record<
   OrbTheme,
@@ -55,6 +55,13 @@ const ORB_PALETTES: Record<
     glow: "0 10px 28px rgba(255, 255, 255, 0.16), 0 0 18px rgba(161, 161, 170, 0.25)",
     accent: "#e4e4e7",
   },
+  eatin: {
+    core: "radial-gradient(circle at 35% 30%, #f3ecdc 0%, #e59a2e 48%, #1b1f27 100%)",
+    swirlA: "conic-gradient(from 0deg, #e59a2e, #f3ecdc, #d97706, #1b1f27, #e59a2e)",
+    swirlB: "conic-gradient(from 180deg, #fbbf24, #f3ecdc, #b45309, #1b1f27, #fbbf24)",
+    glow: "0 10px 28px rgba(229, 154, 46, 0.4), 0 0 18px rgba(243, 236, 220, 0.25)",
+    accent: "#e59a2e",
+  },
 };
 
 const PROJECT_PAGES = [
@@ -63,6 +70,7 @@ const PROJECT_PAGES = [
   { name: "First Show", path: "/firstshow/", match: /\bfirst\s*show\b/i },
   { name: "HealthEase", path: "/healthease/", match: /\bhealth\s*ease\b/i },
   { name: "Toki Moki", path: "/tokimoki/", match: /\btoki\s*moki\b/i },
+  { name: "EatIn", path: "/eatin/", match: /\beat\s*in\b/i },
 ] as const;
 
 const PROMPT_SUGGESTIONS = [

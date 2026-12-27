@@ -8,7 +8,7 @@ import {
   manifest as manifestCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
 } from "../lib/custom-effects/CodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355";
 
-type NavKey = "home" | "flex" | "local-grocer" | "first-show" | "healthease" | "toki-moki" | "format";
+type NavKey = "home" | "flex" | "local-grocer" | "first-show" | "healthease" | "toki-moki" | "format" | "eatin";
 
 type NavItem = {
   key: NavKey;
@@ -29,6 +29,7 @@ const MORE_PROJECTS: ReadonlyArray<NavItem> = [
   { key: "healthease", label: "HealthEase", hash: "#healthease", href: "/healthease/", nodeId: "7:100" },
   { key: "toki-moki", label: "Toki Moki", hash: "#toki-moki", href: "/tokimoki/", nodeId: "7:102" },
   { key: "format", label: "Format", href: "/format/", nodeId: "7:104" },
+  { key: "eatin", label: "EatIn", hash: "#eatin", href: "/eatin/", nodeId: "7:106" },
 ];
 
 const BRAND_THEMES = {
@@ -111,6 +112,23 @@ const BRAND_THEMES = {
       h: 12,
     },
   },
+  eatin: {
+    header: "bg-[#151823]/95 border-white/10",
+    selected: "font-bold text-[#151823]",
+    idle: "font-medium text-[#b4bcc9] hover:bg-white/10 hover:text-[#f3ecdc]",
+    pill: "bg-[#e59a2e]",
+    contact: "bg-[#e59a2e] !text-[#151823]",
+    menuBtn: "border-white/15 bg-[#151823] text-[#f3ecdc] hover:bg-white/10",
+    drawer: "border-white/10 bg-[#151823]",
+    drawerSelected: "bg-[#e59a2e] font-bold text-[#151823]",
+    logo: {
+      href: "/eatin/",
+      src: "/assets/eatin-logo.png",
+      alt: "EatIn",
+      w: 100,
+      h: 48,
+    },
+  },
 } as const;
 
 type Props = {
@@ -119,7 +137,7 @@ type Props = {
   /** "" when rendered on the home page (in-page anchors); "/" on other pages. */
   base?: "" | "/";
   /** "flex" / "localgrocer" / "firstshow" / "healthease" / "format" restyle the bar in that project's palette and swap in its logo. */
-  theme?: "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease" | "format";
+  theme?: "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease" | "format" | "eatin";
 };
 
 const SCROLL_BAR_GRADIENTS: Record<NonNullable<Props["theme"]>, string> = {
@@ -129,6 +147,7 @@ const SCROLL_BAR_GRADIENTS: Record<NonNullable<Props["theme"]>, string> = {
   firstshow: "linear-gradient(90deg, #16a34a 0%, #4ade5a 60%, #bbf7d0 100%)",
   healthease: "linear-gradient(90deg, #172554 0%, #3f6ac2 55%, #38bdf8 100%)",
   format: "linear-gradient(90deg, #ff6b1a 0%, #facc15 65%, #ffffff 100%)",
+  eatin: "linear-gradient(90deg, #f3ecdc 0%, #e59a2e 60%, #b45309 100%)",
 };
 
 function keyFromHash(hash: string, fallback: NavKey): NavKey {

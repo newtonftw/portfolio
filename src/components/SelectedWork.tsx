@@ -98,6 +98,18 @@ const WORK_CARDS: ReadonlyArray<WorkCard> = [
     accent: "#ff6b1a",
     logo: "/assets/format-logo.png",
   },
+  {
+    id: "eatin",
+    num: "07",
+    category: "POINT OF SALE",
+    title: "EatIn",
+    desc: "A restaurant point-of-sale experience designed to keep table service, ordering, and billing fast and effortless.",
+    href: "/eatin/",
+    surface: "dark",
+    layout: "center-dark",
+    accent: "#e59a2e",
+    logo: "/assets/eatin-logo.png",
+  },
 ];
 
 const FIRST_SHOW_BUBBLES: ReadonlyArray<{
@@ -409,7 +421,7 @@ export default function SelectedWork() {
           </h2>
         </div>
         <p className="font-medium leading-[25px] text-[#b8b0cc] text-[18px]">
-          Six case studies
+          Seven case studies
         </p>
       </motion.div>
 
@@ -436,7 +448,9 @@ export default function SelectedWork() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: SECTION_EASE }}
-              className="group relative flex"
+              className={`group relative flex ${
+                card.id === "eatin" ? "md:col-span-2 lg:col-span-3" : ""
+              }`}
             >
               {/* Respective accent glow outside and behind the card on hover (desktop GPU) */}
               <div
@@ -448,6 +462,7 @@ export default function SelectedWork() {
               />
               <article
                 id={card.id}
+                style={card.id === "eatin" ? { backgroundColor: "#151823" } : undefined}
                 className={`relative z-10 flex min-h-[470px] w-full flex-col overflow-hidden rounded-[4px] border transition-all duration-300 group-hover:-translate-y-1 ${bgClass} ${
                   isDark ? "group-hover:border-white/30" : "group-hover:border-black/30"
                 }`}
@@ -470,16 +485,43 @@ export default function SelectedWork() {
 
               <a
                 href={card.href}
-                className={`relative z-10 flex h-full flex-col p-8 ${
-                  card.layout === "top-copy"
-                    ? "justify-between"
-                    : card.layout === "center-dark"
-                      ? "items-center justify-between text-center"
-                      : "justify-between"
+                className={`relative z-10 flex h-full p-8 ${
+                  card.id === "eatin"
+                    ? "flex-col items-start justify-between gap-8 sm:flex-row sm:items-center sm:p-10 lg:px-14"
+                    : card.layout === "top-copy"
+                      ? "flex-col justify-between"
+                      : card.layout === "center-dark"
+                        ? "flex-col items-center justify-between text-center"
+                        : "flex-col justify-between"
                 }`}
               >
+                {/* Wide full-row EatIn feature layout */}
+                {card.id === "eatin" && (
+                  <>
+                    <div className="flex max-w-[600px] flex-col gap-3">
+                      <span
+                        className="text-[11px] font-bold uppercase tracking-[1.6px]"
+                        style={{ color: card.accent }}
+                      >
+                        {card.num} / {card.category}
+                      </span>
+                      <h3 className="text-[38px] font-bold leading-[1.04] tracking-[-0.035em] text-[#f3ecdc] sm:text-[48px]">
+                        {card.title}
+                      </h3>
+                      <p className={`text-[15.5px] leading-[24px] ${descClass}`}>
+                        {card.desc}
+                      </p>
+                    </div>
+                    <img
+                      src={card.logo}
+                      alt="EatIn — Point of Sale"
+                      className="h-auto w-full max-w-[260px] shrink-0 select-none transition-transform duration-500 group-hover:scale-105 sm:max-w-[300px]"
+                    />
+                  </>
+                )}
+
                 {/* Top copy layout */}
-                {card.layout === "top-copy" && (
+                {card.id !== "eatin" && card.layout === "top-copy" && (
                   <>
                     <div className="flex flex-col gap-3 pr-4">
                       <span
@@ -569,7 +611,7 @@ export default function SelectedWork() {
                 )}
 
                 {/* Centered dark spotlight layout */}
-                {card.layout === "center-dark" && (
+                {card.id !== "eatin" && card.layout === "center-dark" && (
                   <>
                     <span
                       className="self-start text-[11px] font-bold uppercase tracking-[1.6px]"
@@ -637,6 +679,16 @@ export default function SelectedWork() {
                           alt={card.title}
                           className="h-auto w-full max-w-[290px] select-none transition-transform duration-500 group-hover:scale-105"
                         />
+                      ) : card.id === "eatin" ? (
+                        <div className="flex size-[128px] items-center justify-center rounded-[32px] bg-[#e84118] text-white shadow-[0_24px_50px_-14px_rgba(232,65,24,0.5)] transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-3">
+                          <svg width="68" height="68" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                            <path d="M9 17.5C9 21.6421 12.134 24.5 16 24.5C19.866 24.5 23 21.6421 23 17.5H9Z" fill="currentColor" />
+                            <rect x="8" y="15.5" width="16" height="2.4" rx="1.2" fill="currentColor" />
+                            <path d="M12.5 12.2C12.5 10.6 13.5 9.8 13.5 8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                            <path d="M16.2 12.2C16.2 10.6 17.2 9.8 17.2 8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                            <path d="M19.8 12.2C19.8 10.6 20.8 9.8 20.8 8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                          </svg>
+                        </div>
                       ) : (
                         <img
                           src={card.image}
@@ -648,7 +700,7 @@ export default function SelectedWork() {
 
                     <div className="flex flex-col gap-2.5">
                       {!card.logo && (
-                        <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
+                        <h3 className={`text-[32px] font-bold leading-[1.08] tracking-[-0.03em] ${isDark ? "text-white" : "text-[#1f1411]"}`}>
                           {card.title}
                         </h3>
                       )}

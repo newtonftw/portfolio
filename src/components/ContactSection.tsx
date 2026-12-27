@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 
-export type ContactTheme = "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease" | "format";
+export type ContactTheme = "portfolio" | "flex" | "localgrocer" | "firstshow" | "healthease" | "format" | "eatin";
 
 const CONTACT_THEMES: Record<
   ContactTheme,
@@ -64,6 +64,15 @@ const CONTACT_THEMES: Record<
     divider: "bg-white/15",
     emailBtn: "bg-white text-[#0a0a0b]",
     tokiBtn: "border-white/30 bg-white/10 text-white shadow-[0_0_20px_rgba(255,255,255,0.14)] hover:bg-white/20",
+  },
+  eatin: {
+    bg: "linear-gradient(145.48deg, #151823 0%, #3d2c12 100%)",
+    border: "border border-[#e59a2e]/30",
+    eyebrow: "text-[#f3ecdc]",
+    subtitle: "text-[#d5d0c3]",
+    divider: "bg-[#e59a2e]/25",
+    emailBtn: "bg-[#e59a2e] text-[#151823]",
+    tokiBtn: "border-[#e59a2e]/50 bg-[#e59a2e]/20 text-white shadow-[0_0_20px_rgba(229,154,46,0.3)] hover:bg-[#e59a2e]/35",
   },
 };
 
