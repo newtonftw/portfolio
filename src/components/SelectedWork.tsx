@@ -505,18 +505,52 @@ export default function SelectedWork() {
                       >
                         {card.num} / {card.category}
                       </span>
-                      <h3 className="text-[38px] font-bold leading-[1.04] tracking-[-0.035em] text-[#f3ecdc] sm:text-[48px]">
-                        {card.title}
-                      </h3>
+                      <img
+                        src={card.logo}
+                        alt={card.title}
+                        className="h-auto w-[190px] self-start select-none object-contain object-left sm:w-[220px]"
+                      />
                       <p className={`text-[15.5px] leading-[24px] ${descClass}`}>
                         {card.desc}
                       </p>
                     </div>
-                    <img
-                      src={card.logo}
-                      alt="EatIn — Point of Sale"
-                      className="h-auto w-full max-w-[260px] shrink-0 select-none transition-transform duration-500 group-hover:scale-105 sm:max-w-[300px]"
-                    />
+                    <div className="relative flex h-[300px] w-[300px] shrink-0 items-center justify-center sm:h-[390px] sm:w-[390px]">
+                      {/* Subtle amber dashed orbit ring */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-4 rounded-full border border-dashed border-[#e59a2e]/25 sm:inset-5"
+                      />
+
+                      {/* 4 side dishes orbiting around the bowl (upright via counter-spin) */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 animate-[spin_14s_linear_infinite] [will-change:transform] md:[animation-play-state:paused] md:group-hover:[animation-play-state:running]"
+                      >
+                        {[
+                          { src: "/assets/eatin-orbit-1.png", pos: "left-1/2 top-0 -translate-x-1/2" },
+                          { src: "/assets/eatin-orbit-2.png", pos: "right-0 top-1/2 -translate-y-1/2" },
+                          { src: "/assets/eatin-orbit-3.png", pos: "bottom-0 left-1/2 -translate-x-1/2" },
+                          { src: "/assets/eatin-orbit-4.png", pos: "left-0 top-1/2 -translate-y-1/2" },
+                        ].map((dish) => (
+                          <div key={dish.src} className={`absolute ${dish.pos}`}>
+                            <img
+                              src={dish.src}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              className="h-[52px] w-[52px] select-none rounded-full border-2 border-[#e59a2e] object-cover shadow-[0_10px_24px_rgba(0,0,0,0.55)] animate-[spin_14s_linear_infinite_reverse] [will-change:transform] md:[animation-play-state:paused] md:group-hover:[animation-play-state:running] sm:h-[68px] sm:w-[68px]"
+                            />
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Center rotating signature bowl */}
+                      <img
+                        src="/assets/eatin-bowl.png"
+                        alt="EatIn signature bowl"
+                        className="relative z-10 h-auto w-[190px] select-none drop-shadow-[0_24px_40px_rgba(0,0,0,0.55)] animate-[spin_18s_linear_infinite] [will-change:transform] md:[animation-play-state:paused] md:group-hover:[animation-play-state:running] sm:w-[245px]"
+                      />
+                    </div>
                   </>
                 )}
 
