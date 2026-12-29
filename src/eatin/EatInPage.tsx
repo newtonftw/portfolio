@@ -109,33 +109,35 @@ export default function EatInPage() {
         <BackToTop />
         <SiteNav active="eatin" base="/" theme="eatin" />
 
-        <main className="relative z-10 mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-12 lg:px-[80px] lg:pt-20">
-          <motion.section {...fadeUp} className="max-w-[900px]">
-            <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#e59a2e] sm:text-[13px]">
-              <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#e59a2e]" />
-              Point of Sale · 07 / 07
-            </p>
-            <h1 className="mt-5">
-              <img
-                src="/assets/eatin-logo.png"
-                alt="EatIn — Point of Sale"
-                className="h-auto w-full max-w-[300px] select-none"
-              />
-            </h1>
-            <p className="mt-5 max-w-[680px] text-[16px] leading-[26px] text-[#b4bcc9] sm:text-[20px] sm:leading-[30px]">
-              A restaurant point-of-sale experience designed to keep table service, ordering, and billing fast and effortless.
-            </p>
-            <a
-              href="https://www.figma.com/proto/KE4m2Rws6yFOvCixiUWI62/Eat-In?page-id=0%3A1&node-id=2-4&p=f&viewport=229%2C59%2C0.42&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A4"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#e59a2e] px-5 py-2.5 text-[14px] font-bold text-[#151823] transition-colors hover:bg-[#f0b152]"
-            >
-              <span>Open in Figma</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </motion.section>
-        </main>
+        <div className="relative z-10 w-full bg-white text-[#151823]">
+          <main className="mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-12 lg:px-[80px] lg:pt-20">
+            <motion.section {...fadeUp} className="max-w-[900px]">
+              <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#c97e18] sm:text-[13px]">
+                <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#e59a2e]" />
+                Point of Sale · 07 / 07
+              </p>
+              <h1 className="mt-5">
+                <img
+                  src="/assets/eatin-logo-light.png"
+                  alt="EatIn — Point of Sale"
+                  className="h-auto w-full max-w-[300px] select-none"
+                />
+              </h1>
+              <p className="mt-5 max-w-[680px] text-[16px] leading-[26px] text-[#475569] sm:text-[20px] sm:leading-[30px]">
+                A restaurant point-of-sale experience designed to keep table service, ordering, and billing fast and effortless.
+              </p>
+              <a
+                href="https://www.figma.com/proto/KE4m2Rws6yFOvCixiUWI62/Eat-In?page-id=0%3A1&node-id=2-4&p=f&viewport=229%2C59%2C0.42&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A4"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#e59a2e] px-5 py-2.5 text-[14px] font-bold text-[#151823] transition-colors hover:bg-[#f0b152]"
+              >
+                <span>Open in Figma</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </motion.section>
+          </main>
+        </div>
 
         {/* Slides 1–7 — edge-to-edge */}
         {SLIDES.map((slide) => (
