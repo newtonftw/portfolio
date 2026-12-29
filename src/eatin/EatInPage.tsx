@@ -147,39 +147,41 @@ export default function EatInPage() {
         {/* Interactive Figma Prototype — embed on left, details on right */}
         <motion.section
           {...fadeUp}
-          className="relative z-10 mx-auto max-w-[1440px] px-4 pt-12 sm:px-8 sm:pt-16 lg:px-[80px]"
+          className="relative z-10 w-full bg-[#FAF5EB] py-14 sm:py-20"
         >
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-12">
-            <div className="overflow-hidden rounded-[20px] border border-white/12 bg-[#0f121b] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.65)]">
-              <iframe
-                title="EatIn Interactive Prototype"
-                src="https://embed.figma.com/proto/KE4m2Rws6yFOvCixiUWI62/Eat-In?page-id=0%3A1&node-id=2-4&p=f&viewport=229%2C59%2C0.42&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A4&embed-host=share"
-                className="h-[520px] w-full border-0 sm:h-[640px] lg:h-[760px]"
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px]">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-12">
+              <div className="overflow-hidden rounded-[20px] border border-black/10 bg-[#0f121b] shadow-[0_24px_60px_-28px_rgba(21,24,35,0.28)]">
+                <iframe
+                  title="EatIn Interactive Prototype"
+                  src="https://embed.figma.com/proto/KE4m2Rws6yFOvCixiUWI62/Eat-In?page-id=0%3A1&node-id=2-4&p=f&viewport=229%2C59%2C0.42&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A4&embed-host=share"
+                  className="h-[520px] w-full border-0 sm:h-[640px] lg:h-[760px]"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
 
-            <div className="flex flex-col items-start">
-              <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#e59a2e] sm:text-[13px]">
-                <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#e59a2e]" />
-                Interactive Prototype
-              </p>
-              <h2 className="mt-3 text-[28px] font-bold tracking-[-0.03em] text-[#f3ecdc] sm:text-[36px]">
-                Try EatIn Live
-              </h2>
-              <p className="mt-3 max-w-[420px] text-[15px] leading-[24px] text-[#b4bcc9] sm:text-[16px] sm:leading-[26px]">
-                Click through the live POS flow — browse tables, take orders, and run billing directly in Figma.
-              </p>
-              <a
-                href="https://www.figma.com/proto/KE4m2Rws6yFOvCixiUWI62/Eat-In?page-id=0%3A1&node-id=2-4&p=f&viewport=229%2C59%2C0.42&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A4"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#e59a2e]/50 bg-[#e59a2e]/15 px-5 py-2.5 text-[14px] font-bold text-[#f3ecdc] transition-colors hover:bg-[#e59a2e]/25"
-              >
-                <span>Open in Figma</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+              <div className="flex flex-col items-start">
+                <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#c97e18] sm:text-[13px]">
+                  <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#e59a2e]" />
+                  Interactive Prototype
+                </p>
+                <h2 className="mt-3 text-[28px] font-bold tracking-[-0.03em] text-[#151823] sm:text-[36px]">
+                  Try EatIn Live
+                </h2>
+                <p className="mt-3 max-w-[420px] text-[15px] leading-[24px] text-[#475569] sm:text-[16px] sm:leading-[26px]">
+                  Click through the live POS flow — browse tables, take orders, and run billing directly in Figma.
+                </p>
+                <a
+                  href="https://www.figma.com/proto/KE4m2Rws6yFOvCixiUWI62/Eat-In?page-id=0%3A1&node-id=2-4&p=f&viewport=229%2C59%2C0.42&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#e59a2e] px-5 py-2.5 text-[14px] font-bold text-[#151823] transition-colors hover:bg-[#f0b152]"
+                >
+                  <span>Open in Figma</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </motion.section>
@@ -187,19 +189,19 @@ export default function EatInPage() {
         {/* Image Gallery — Edge-to-Edge In-Context Kiosk & POS Mockups */}
         <motion.section
           {...fadeUp}
-          className="relative z-10 w-full pt-16 sm:pt-24"
+          className="relative z-10 w-full bg-[#FAF5EB] pt-14 sm:pt-20"
         >
           <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 pb-8 sm:flex-row sm:items-end sm:justify-between sm:px-8 lg:px-[80px]">
             <div>
-              <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#e59a2e] sm:text-[13px]">
+              <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#c97e18] sm:text-[13px]">
                 <span aria-hidden="true" className="h-[3px] w-6 rounded-[2px] bg-[#e59a2e]" />
                 In-Context Gallery
               </p>
-              <h2 className="mt-3 text-[28px] font-bold tracking-[-0.03em] text-[#f3ecdc] sm:text-[36px]">
+              <h2 className="mt-3 text-[28px] font-bold tracking-[-0.03em] text-[#151823] sm:text-[36px]">
                 EatIn on the Floor
               </h2>
             </div>
-            <p className="max-w-[380px] text-[14px] leading-[22px] text-[#9aa3b2] sm:text-right">
+            <p className="max-w-[380px] text-[14px] leading-[22px] text-[#475569] sm:text-right">
               Click any image to view full screen.
             </p>
           </div>
