@@ -109,7 +109,7 @@ export default function EatInPage() {
         <BackToTop />
         <SiteNav active="eatin" base="/" theme="eatin" />
 
-        <div className="relative z-10 w-full bg-white text-[#151823]">
+        <div className="relative z-10 w-full bg-[#FAF7EE] text-[#151823]">
           <main className="mx-auto max-w-[1440px] px-4 pb-10 pt-8 sm:px-8 sm:pb-14 sm:pt-12 lg:px-[80px] lg:pt-20">
             <motion.section {...fadeUp} className="max-w-[900px]">
               <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[1.65px] text-[#c97e18] sm:text-[13px]">

@@ -113,13 +113,13 @@ const BRAND_THEMES = {
     },
   },
   eatin: {
-    header: "bg-white/95 border-black/10",
+    header: "bg-[#FAF7EE]/95 border-black/10",
     selected: "font-bold text-[#151823]",
     idle: "font-medium text-[#475569] hover:bg-black/5 hover:text-[#151823]",
     pill: "bg-[#e59a2e]",
     contact: "bg-[#e59a2e] !text-[#151823]",
-    menuBtn: "border-black/15 bg-white text-[#151823] hover:bg-black/5",
-    drawer: "border-black/10 bg-white",
+    menuBtn: "border-black/15 bg-[#FAF7EE] text-[#151823] hover:bg-black/5",
+    drawer: "border-black/10 bg-[#FAF7EE]",
     drawerSelected: "bg-[#e59a2e] font-bold text-[#151823]",
     logo: {
       href: "/eatin/",
