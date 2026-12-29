@@ -189,7 +189,7 @@ export default function App() {
 
                 <div className="grid grid-cols-3 gap-2 rounded-[20px] border border-white/10 bg-[#141021]/90 p-4 text-center">
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-[20px] font-bold tracking-[-0.03em] text-[#f8f7fc]">06</span>
+                    <span className="text-[20px] font-bold tracking-[-0.03em] text-[#f8f7fc]">07</span>
                     <span className="text-[11px] text-[#9b93b3]">Case studies</span>
                   </div>
                   <div className="flex flex-col gap-0.5 border-x border-white/10">
@@ -286,7 +286,7 @@ export default function App() {
                 >
                   <div className="flex flex-col gap-1">
                     <span className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[#f8f7fc]">
-                      06
+                      07
                     </span>
                     <span className="text-[12px] text-[#9b93b3]">Case studies</span>
                   </div>
