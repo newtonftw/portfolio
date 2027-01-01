@@ -37,30 +37,30 @@ const KPI_CARDS = [
 const JOURNEY = [
   {
     step: "01",
-    title: "Zero-to-One Validation",
+    title: "Campus Test",
     tag: "Campus Demand",
-    body: "Tested real-world apparel demand through campus networks and word-of-mouth—moving ~45 tees offline and proving peers would pay ₹800–₹900.",
+    body: "Sold ~45 tees offline through campus networks and word-of-mouth, confirming peers would pay ₹800–₹900.",
     accent: "#ff6b1a",
   },
   {
     step: "02",
-    title: "Lean Solo Operations",
-    tag: "Near-Zero Overhead",
-    body: "Handled brand strategy, sourcing, inventory, pricing, and fulfillment solo. Kept overhead close to zero so every sale stayed profitable.",
+    title: "Running Solo",
+    tag: "Low Overhead",
+    body: "Handled brand strategy, sourcing, inventory, pricing, and fulfillment solo. Overhead stayed close to zero, so every sale was profitable.",
     accent: "#facc15",
   },
   {
     step: "03",
     title: "The Online Scaling Wall",
     tag: "Capital Constraints",
-    body: "Expanding past campus into e-commerce meant paid ads, payment/shipping stacks, and larger inventory buffers across sizes and returns.",
+    body: "Expanding past campus into e-commerce meant paid ads, payment and shipping stacks, and bigger inventory buffers across sizes and returns.",
     accent: "#fb7185",
   },
   {
     step: "04",
-    title: "Disciplined Cash-Positive Exit",
-    tag: "Strategic Closure",
-    body: "Instead of stretching thin or risking debt, closed Format early while still cash-positive offline—carrying the lessons straight into product design.",
+    title: "Closing Profitable",
+    tag: "Early Exit",
+    body: "Closed Format early while still cash-positive offline instead of risking debt, and took those lessons into product design.",
     accent: "#4ade80",
   },
 ] as const;
@@ -69,22 +69,22 @@ const TAKEAWAYS = [
   {
     num: "01",
     title: "Offline Validation First",
-    body: "Selling ~45 units face-to-face revealed unfiltered feedback on fit, fabric quality, and price sensitivity that analytics rarely surface.",
+    body: "Selling ~45 units face-to-face gave blunt feedback on fit, fabric quality, and price sensitivity that analytics miss.",
   },
   {
     num: "02",
-    title: "Unit Economics > Vanity Metrics",
-    body: "Healthy margins per shirt (~₹300) matter far more than chasing top-line sales—especially before scaling into paid digital acquisition.",
+    title: "Margins Over Volume",
+    body: "Making ~₹300 per shirt mattered more than chasing sales volume before paying for digital acquisition.",
   },
   {
     num: "03",
-    title: "Knowing When to Pause",
-    body: "Shutting down early to preserve capital wasn’t failure; it was risk management grounded in real student financial constraints.",
+    title: "Knowing When to Stop",
+    body: "Shutting down early protected capital under real student budget limits.",
   },
   {
     num: "04",
     title: "End-to-End Ownership",
-    body: "Merchandising, customer psychology, pricing, and positioning—every lesson now shapes how I design e-commerce and UI/UX flows.",
+    body: "Everything learned from merchandising, pricing, and positioning now shapes how I design e-commerce and UI/UX flows.",
   },
 ] as const;
 
@@ -448,7 +448,7 @@ export default function FormatPage() {
             >
               <p className="flex items-center gap-[10px] text-[12px] font-bold uppercase tracking-[2.4px] text-[#ff6b1a]">
                 <span aria-hidden="true" className="h-[2px] w-7 bg-[#ff6b1a]" />
-                Brand Case Study · 06 / 06
+                Brand Case Study · 06 / 07
               </p>
               <h1 className="mt-6">
                 <img
@@ -458,7 +458,7 @@ export default function FormatPage() {
                 />
               </h1>
               <p className="mt-6 max-w-[660px] text-[18px] leading-[29px] text-[#b4b4bc] sm:text-[21px] sm:leading-[33px]">
-                Independent streetwear clothing label built from zero—validated offline with ~45 units sold, ~33% unit margins, and a disciplined cash-positive exit.
+                Independent streetwear label started from zero. Sold ~45 units offline at ~33% margins and closed cash-positive.
               </p>
               <p className="mt-4 inline-flex max-w-full items-start gap-2 rounded-2xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-[12.5px] font-medium leading-[19px] text-[#e4e4e7] sm:items-center sm:rounded-full sm:px-4 sm:py-1.5 sm:text-[13px]">
                 <span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full bg-[#ff6b1a] sm:mt-0" />

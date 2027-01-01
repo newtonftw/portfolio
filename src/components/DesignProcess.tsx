@@ -386,8 +386,8 @@ export default function DesignProcess() {
       onMouseLeave={() => setPaused(false)}
       className="flex flex-col gap-5"
     >
-      {/* Interactive 5-step timeline bar with live auto-progress */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+      {/* Interactive 5-step hairline timeline bar with live auto-progress */}
+      <div className="grid grid-cols-2 gap-0 border-y border-[#f4f1ea]/15 sm:grid-cols-5">
         {PHASES.map((p, i) => {
           const isCurrent = i === active;
           return (
@@ -396,21 +396,14 @@ export default function DesignProcess() {
               type="button"
               onClick={() => setActive(i)}
               onMouseEnter={() => setActive(i)}
-              className={`relative flex items-center gap-2.5 overflow-hidden rounded-[16px] border px-4 py-3 text-left transition-colors ${
+              className={`relative flex items-center gap-2.5 overflow-hidden rounded-none border-r border-[#f4f1ea]/10 px-4 py-3.5 text-left transition-colors last:border-r-0 ${
                 isCurrent
-                  ? "border-white/25 bg-[#1b162d] text-white"
-                  : "border-[#2a223d] bg-[#130f20] text-[#8e84a8] hover:border-white/15 hover:text-white"
+                  ? "bg-[#141210] text-[#f4f1ea]"
+                  : "bg-transparent text-[#9e978c] hover:bg-[#141210]/60 hover:text-[#f4f1ea]"
               }`}
             >
               {isCurrent && (
                 <>
-                  <motion.span
-                    layoutId="process-active-bg"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-15"
-                    style={{ background: `linear-gradient(120deg, ${p.accent}, transparent 70%)` }}
-                    transition={{ type: "spring", stiffness: 320, damping: 32 }}
-                  />
                   <motion.span
                     key={`progress-${active}-${paused}`}
                     aria-hidden="true"
@@ -422,21 +415,20 @@ export default function DesignProcess() {
                         : { duration: AUTO_MS / 1000, ease: "linear" }
                     }
                     style={{
-                      backgroundColor: p.accent,
-                      boxShadow: `0 0 12px ${p.accent}`,
+                      backgroundColor: "#c89b54",
                       transformOrigin: "left center",
                     }}
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px]"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px]"
                   />
                 </>
               )}
               <span
-                className="relative z-10 text-[11px] font-bold tracking-[1.4px]"
-                style={{ color: isCurrent ? p.accent : undefined }}
+                className="relative z-10 text-[11px] font-medium tracking-[1.4px]"
+                style={{ color: isCurrent ? "#c89b54" : undefined }}
               >
                 {p.num}
               </span>
-              <span className="relative z-10 text-[13px] font-bold tracking-[-0.01em] sm:text-[14px]">
+              <span className="relative z-10 text-[13px] font-medium tracking-[-0.01em] sm:text-[14px]">
                 {p.short}
               </span>
             </button>
@@ -444,13 +436,8 @@ export default function DesignProcess() {
         })}
       </div>
 
-      {/* Animated stage card with Toki Moki Figma-style live typing */}
-      <div
-        className="relative overflow-hidden rounded-[26px] border border-[#2a223d] bg-[#161224] transition-shadow duration-500"
-        style={{
-          boxShadow: `0 28px 60px -20px rgba(0,0,0,0.75), 0 0 80px -45px ${phase.accent}`,
-        }}
-      >
+      {/* Stage panel with Toki Moki Figma-style live typing */}
+      <div className="relative overflow-hidden rounded-none border border-[#f4f1ea]/12 bg-[#141210]">
         {/* Gliding Toki Moki Figma cursor choreographed across every element */}
         <motion.div
           aria-hidden="true"
@@ -473,17 +460,17 @@ export default function DesignProcess() {
             />
           </svg>
           <div
-            className="flex items-center gap-1.5 rounded-full border border-white/25 px-2.5 py-1 text-[10.5px] font-bold text-white"
-            style={{ backgroundColor: "#1a132c", boxShadow: `0 0 18px ${phase.accent}55` }}
+            className="flex items-center gap-1.5 rounded-none border border-[#f4f1ea]/25 px-2.5 py-1 text-[10.5px] font-medium text-[#f4f1ea]"
+            style={{ backgroundColor: "#0e0d0b" }}
           >
-            <span className="relative flex h-4 w-4 items-center justify-center rounded-full bg-[#7c3aed]">
+            <span className="relative flex h-4 w-4 items-center justify-center rounded-full bg-[#c89b54]">
               <span className="flex items-center gap-[2px]">
-                <span className="h-1.5 w-[2px] rounded-full bg-white" />
-                <span className="h-1.5 w-[2px] rounded-full bg-white" />
+                <span className="h-1.5 w-[2px] rounded-full bg-[#0e0d0b]" />
+                <span className="h-1.5 w-[2px] rounded-full bg-[#0e0d0b]" />
               </span>
             </span>
             <span>Toki Moki</span>
-            <span className="font-mono text-[9.5px] font-medium text-white/60">
+            <span className="font-mono text-[9.5px] font-normal text-[#9e978c]">
               · {waypoint.status}
             </span>
           </div>
@@ -514,12 +501,12 @@ export default function DesignProcess() {
                       initial={{ opacity: 0, x: -6, scale: 0.92 }}
                       animate={{ opacity: 1, x: 0, scale: 1 }}
                       transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-2 py-0.5 text-[10px] font-bold text-white/85"
+                      className="inline-flex items-center gap-1.5 rounded-none border border-[#f4f1ea]/15 bg-transparent px-2 py-0.5 text-[10px] font-medium text-[#f4f1ea]/85"
                     >
-                      <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#7c3aed]">
+                      <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#c89b54]">
                         <span className="flex items-center gap-[1.5px]">
-                          <span className="h-1 w-[1.5px] rounded-full bg-white" />
-                          <span className="h-1 w-[1.5px] rounded-full bg-white" />
+                          <span className="h-1 w-[1.5px] rounded-full bg-[#0e0d0b]" />
+                          <span className="h-1 w-[1.5px] rounded-full bg-[#0e0d0b]" />
                         </span>
                       </span>
                       Toki Moki
@@ -531,7 +518,7 @@ export default function DesignProcess() {
                       type="button"
                       onClick={() => step(-1)}
                       aria-label="Previous phase"
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[13px] text-white/80 transition-colors hover:border-white/35 hover:text-white"
+                      className="flex h-8 w-8 items-center justify-center rounded-none border border-[#f4f1ea]/20 bg-transparent text-[13px] text-[#f4f1ea]/80 transition-colors hover:border-[#c89b54] hover:text-[#f4f1ea]"
                     >
                       ←
                     </button>
@@ -539,7 +526,7 @@ export default function DesignProcess() {
                       type="button"
                       onClick={() => step(1)}
                       aria-label="Next phase"
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[13px] text-white/80 transition-colors hover:border-white/35 hover:text-white"
+                      className="flex h-8 w-8 items-center justify-center rounded-none border border-[#f4f1ea]/20 bg-transparent text-[13px] text-[#f4f1ea]/80 transition-colors hover:border-[#c89b54] hover:text-[#f4f1ea]"
                     >
                       →
                     </button>
@@ -567,7 +554,7 @@ export default function DesignProcess() {
                   }`}
                   style={editStep === 1 ? { boxShadow: `0 0 0 1.5px ${phase.accent}` } : undefined}
                 >
-                  <p className="min-h-[48px] text-[16px] leading-[24px] text-[#b8b0cc] sm:text-[18px]">
+                  <p className="min-h-[48px] text-[16px] leading-[24px] text-[#9e978c] sm:text-[18px]">
                     {editStep >= 1 ? (
                       <TypeLine text={phase.summary} speed={15} cursorColor={phase.accent} />
                     ) : (

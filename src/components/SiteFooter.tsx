@@ -54,12 +54,12 @@ const FOOTER_THEMES: Record<
   }
 > = {
   portfolio: {
-    bg: "bg-[#0b0912]",
-    border: "border-[#2a223d]",
-    muted: "text-[#b8b0cc]",
-    text: "text-[#f5f3ff]",
-    accent: "text-[#c084fc]",
-    wordmark: "text-[#f5f3ff]/90",
+    bg: "bg-[#0e0d0b]",
+    border: "border-[#f4f1ea]/12",
+    muted: "text-[#9e978c]",
+    text: "text-[#f4f1ea]",
+    accent: "text-[#c89b54]",
+    wordmark: "text-[#f4f1ea]/90",
   },
   flex: {
     bg: "bg-[#f7f7f7]",

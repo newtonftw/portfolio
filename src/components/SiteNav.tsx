@@ -1,12 +1,6 @@
-import { Component, type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import AskAboutWork from "./AskAboutWork";
-import { ShaderFill } from "@figma/expressive-components";
-import {
-  setup as setupCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
-  render as renderCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
-  manifest as manifestCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
-} from "../lib/custom-effects/CodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355";
 
 type NavKey = "home" | "flex" | "local-grocer" | "first-show" | "healthease" | "toki-moki" | "format" | "eatin";
 
@@ -141,7 +135,7 @@ type Props = {
 };
 
 const SCROLL_BAR_GRADIENTS: Record<NonNullable<Props["theme"]>, string> = {
-  portfolio: "linear-gradient(90deg, #5c32a6 0%, #c084fc 50%, #38bdf8 100%)",
+  portfolio: "#c89b54",
   flex: "linear-gradient(90deg, #145aaf 0%, #38bdf8 55%, #282828 100%)",
   localgrocer: "linear-gradient(90deg, #134030 0%, #217a4b 55%, #91be44 100%)",
   firstshow: "linear-gradient(90deg, #16a34a 0%, #4ade5a 60%, #bbf7d0 100%)",
@@ -155,23 +149,9 @@ function keyFromHash(hash: string, fallback: NavKey): NavKey {
   return match ? match.key : fallback;
 }
 
-class ShaderBoundary extends Component<
-  { children: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
-
 /** Site-wide navigation, shared by the home page and the project pages. */
 export default function SiteNav({ active = "home", base = "", theme = "portfolio" }: Props) {
   const brand = theme === "portfolio" ? null : BRAND_THEMES[theme];
-  const isBrand = brand !== null;
   const [selected, setSelected] = useState<NavKey>(() =>
     base === "" && typeof window !== "undefined"
       ? keyFromHash(window.location.hash, active)
@@ -228,10 +208,10 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
       isSelected
         ? brand
           ? brand.drawerSelected
-          : "bg-[#241c38] font-bold text-[#c084fc]"
+          : "bg-[#f4f1ea]/10 font-medium text-[#c89b54]"
         : brand
           ? brand.idle
-          : "font-medium text-[#b8b0cc] hover:bg-[#241c38]/60 hover:text-[#f5f3ff]"
+          : "font-normal text-[#9e978c] hover:bg-[#f4f1ea]/6 hover:text-[#f4f1ea]"
     }`;
 
   return (
@@ -248,7 +228,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
     <header
       ref={headerRef}
       className={`sticky top-0 z-30 w-full backdrop-blur-sm border-b ${
-        brand ? `site-nav-bg ${brand.header}` : "site-nav-bg bg-[#0b0912]/90 border-[#2a223d]"
+        brand ? `site-nav-bg ${brand.header}` : "site-nav-bg bg-[#0e0d0b]/95 border-[#f4f1ea]/12"
       }`}
       data-node-id="2:19"
       data-name="Navigation"
@@ -312,11 +292,11 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   strokeLinecap="square"
                   strokeLinejoin="miter"
                 />
-                <circle cx="19.5" cy="18.2" r="1.4" fill="#a78bfa" />
+                <circle cx="19.5" cy="18.2" r="1.4" fill="#c89b54" />
               </svg>
             </span>
             <p
-              className="font-bold leading-[22px] sm:leading-[24px] text-[#f5f3ff] text-[15px] sm:text-[17px] tracking-[-0.35px] whitespace-nowrap"
+              className="font-medium leading-[22px] sm:leading-[24px] text-[#f4f1ea] text-[15px] sm:text-[17px] tracking-[-0.01em] whitespace-nowrap"
               data-node-id="16:2"
             >
               Indrajeet Kumar
@@ -325,7 +305,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
         )}
 
         <nav
-          className="hidden md:flex items-center gap-[8px]"
+          className="hidden lg:flex items-center gap-[8px]"
           data-node-id="2:16"
           data-name="Project navigation"
         >
@@ -343,14 +323,14 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   setMoreOpen(false);
                 }}
                 aria-current={isSelected ? "page" : undefined}
-                className={`relative flex items-center justify-center px-[16px] py-[11px] rounded-[100px] leading-[20px] text-[15px] whitespace-nowrap transition-colors ${
+                className={`relative flex items-center justify-center px-[16px] py-[10px] rounded-none leading-[20px] text-[14px] whitespace-nowrap transition-colors ${
                   isSelected
                     ? brand
                       ? brand.selected
-                      : "font-bold text-[#c084fc]"
+                      : "font-medium text-[#f4f1ea]"
                     : brand
                       ? brand.idle
-                      : "font-medium text-[#b8b0cc] hover:bg-[#241c38]/60 hover:text-[#f5f3ff]"
+                      : "font-normal text-[#9e978c] hover:text-[#f4f1ea]"
                 }`}
                 data-node-id={item.nodeId}
               >
@@ -358,7 +338,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   <motion.span
                     layoutId="nav-pill"
                     aria-hidden="true"
-                    className={`absolute inset-0 rounded-[100px] ${brand ? brand.pill : "bg-[#241c38]"}`}
+                    className={`absolute inset-x-3 bottom-1 h-px ${brand ? brand.pill : "bg-[#c89b54]"}`}
                     transition={{ type: "spring", stiffness: 500, damping: 38 }}
                   />
                 )}
@@ -371,21 +351,21 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
               type="button"
               onClick={() => setMoreOpen((prev) => !prev)}
               aria-expanded={moreOpen}
-              className={`relative flex items-center gap-1.5 justify-center px-[16px] py-[11px] rounded-[100px] leading-[20px] text-[15px] whitespace-nowrap transition-colors ${
+              className={`relative flex items-center gap-1.5 justify-center px-[16px] py-[10px] rounded-none leading-[20px] text-[14px] whitespace-nowrap transition-colors ${
                 MORE_PROJECTS.some((item) => item.key === selected)
                   ? brand
                     ? brand.selected
-                    : "font-bold text-[#c084fc]"
+                    : "font-medium text-[#f4f1ea]"
                   : brand
                     ? brand.idle
-                    : "font-medium text-[#b8b0cc] hover:bg-[#241c38]/60 hover:text-[#f5f3ff]"
+                    : "font-normal text-[#9e978c] hover:text-[#f4f1ea]"
               }`}
             >
               {MORE_PROJECTS.some((item) => item.key === selected) && (
                 <motion.span
                   layoutId="nav-pill"
                   aria-hidden="true"
-                  className={`absolute inset-0 rounded-[100px] ${brand ? brand.pill : "bg-[#241c38]"}`}
+                  className={`absolute inset-x-3 bottom-1 h-px ${brand ? brand.pill : "bg-[#c89b54]"}`}
                   transition={{ type: "spring", stiffness: 500, damping: 38 }}
                 />
               )}
@@ -408,8 +388,8 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                   transition={{ duration: 0.15 }}
                   role="group"
                   aria-label="More projects"
-                  className={`absolute right-0 top-[calc(100%+10px)] z-40 min-w-[190px] rounded-2xl border p-2 shadow-xl ${
-                    brand ? brand.drawer : "border-[#2a223d] bg-[#161224]"
+                  className={`absolute right-0 top-[calc(100%+10px)] z-40 min-w-[190px] rounded-none border p-2 ${
+                    brand ? brand.drawer : "border-[#f4f1ea]/15 bg-[#141210]"
                   }`}
                 >
                   {MORE_PROJECTS.map((item) => {
@@ -443,10 +423,15 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
               setMenuOpen(false);
               setMoreOpen(false);
             }}
-            className="relative flex items-center justify-center px-4 sm:px-[25px] py-[9px] sm:py-[11px] rounded-[100px] shrink-0 overflow-hidden"
+            className={`relative flex items-center justify-center px-4 sm:px-[24px] py-[9px] sm:py-[10px] shrink-0 overflow-hidden transition-colors duration-200 ${
+              brand
+                ? "rounded-[100px]"
+                : "rounded-none bg-[#f4f1ea] hover:bg-[#c89b54]"
+            }`}
             data-node-id="2:22"
             data-name="Contact"
           >
+            {brand && (
             <div aria-hidden className="absolute inset-0 pointer-events-none rounded-[100px]">
               <motion.div
                 className="absolute inset-0 rounded-[100px]"
@@ -466,39 +451,9 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
                 animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
                 transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
               />
-              {!isBrand && (
-              <ShaderBoundary>
-                <ShaderFill
-                className="absolute opacity-20 rounded-[100px]"
-                shader={{
-                  setup: setupCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
-                  render: renderCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
-                  params: {
-                    p02: { x: 0, y: 67, color: { r: 0.4000000059604645, g: 0.5, b: 0.699999988079071, a: 1 } },
-                    p01: { x: 0, y: 33, color: { r: 0.699999988079071, g: 0.30000001192092896, b: 0.6000000238418579, a: 1 } },
-                    p21: { x: 67, y: 33, color: { r: 0.8999999761581421, g: 0.699999988079071, b: 0.44999998807907104, a: 1 } },
-                    p30: { x: 100, y: 0, color: { r: 1, g: 0.8199999928474426, b: 0.4000000059604645, a: 1 } },
-                    p20: { x: 67, y: 0, color: { r: 1, g: 0.8199999928474426, b: 0.41999998688697815, a: 1 } },
-                    p03: { x: 0, y: 100, color: { r: 0.019999999552965164, g: 0.8399999737739563, b: 0.6299999952316284, a: 1 } },
-                    tessellation: 128,
-                    p33: { x: 100, y: 100, color: { r: 0.07000000029802322, g: 0.5400000214576721, b: 0.699999988079071, a: 1 } },
-                    p00: { x: 0, y: 0, color: { r: 1, g: 0.41999998688697815, b: 0.41999998688697815, a: 1 } },
-                    p23: { x: 67, y: 100, color: { r: 0.10000000149011612, g: 0.6000000238418579, b: 0.699999988079071, a: 1 } },
-                    p12: { x: 33, y: 67, color: { r: 0.3499999940395355, g: 0.6499999761581421, b: 0.6499999761581421, a: 1 } },
-                    p22: { x: 67, y: 67, color: { r: 0.20000000298023224, g: 0.6499999761581421, b: 0.550000011920929, a: 1 } },
-                    p32: { x: 100, y: 67, color: { r: 0.10000000149011612, g: 0.550000011920929, b: 0.699999988079071, a: 1 } },
-                    p13: { x: 33, y: 100, color: { r: 0.10000000149011612, g: 0.699999988079071, b: 0.6499999761581421, a: 1 } },
-                    p10: { x: 33, y: 0, color: { r: 1, g: 0.6399999856948853, b: 0.41999998688697815, a: 1 } },
-                    p11: { x: 33, y: 33, color: { r: 0.800000011920929, g: 0.550000011920929, b: 0.5, a: 1 } },
-                    p31: { x: 100, y: 33, color: { r: 0.5, g: 0.699999988079071, b: 0.3499999940395355, a: 1 } },
-                  },
-                  manifest: manifestCodeComponentId_3f03519cd6fb9dd0902b984c6179893f45bedc85_8355,
-                }}
-              />
-              </ShaderBoundary>
-              )}
             </div>
-            <p className="relative z-10 font-bold leading-[20px] text-[14px] sm:text-[15px] text-white whitespace-nowrap">
+            )}
+            <p className={`relative z-10 font-medium leading-[20px] text-[14px] whitespace-nowrap ${brand ? "text-white" : "text-[#0e0d0b]"}`}>
               Contact
             </p>
           </a>
@@ -511,10 +466,10 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             }}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className={`flex md:hidden size-[38px] items-center justify-center rounded-[100px] border transition-colors ${
+            className={`flex lg:hidden size-[38px] items-center justify-center rounded-none border transition-colors ${
               brand
                 ? brand.menuBtn
-                : "border-[#2a223d] bg-[#161224] text-[#f5f3ff] hover:bg-[#241c38]"
+                : "border-[#f4f1ea]/20 bg-[#141210] text-[#f4f1ea] hover:bg-[#f4f1ea]/10"
             }`}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -547,7 +502,7 @@ export default function SiteNav({ active = "home", base = "", theme = "portfolio
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
             aria-label="Mobile navigation"
-            className={`overflow-hidden border-t md:hidden ${
+            className={`overflow-hidden border-t lg:hidden ${
               `site-nav-bg ${brand ? brand.drawer : "border-[#2a223d] bg-[#161224]"}`
             }`}
           >

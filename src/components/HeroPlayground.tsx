@@ -19,7 +19,7 @@ const SNIPPET_CARDS: SnippetCard[] = [
     tag: "FLEX · DASHBOARD SNAPSHOT",
     title: "AI Spend & Run Visibility",
     accent: "#60a5fa",
-    bg: "linear-gradient(145deg, #111114 0%, #172132 100%)",
+    bg: "#131720",
     href: "/flex/",
     body: (
       <div className="flex flex-col gap-3">
@@ -56,7 +56,7 @@ const SNIPPET_CARDS: SnippetCard[] = [
     tag: "FLEX · UX DECISION",
     title: "Persona: Alex, Founder",
     accent: "#93c5fd",
-    bg: "linear-gradient(145deg, #141418 0%, #1e2430 100%)",
+    bg: "#15171d",
     href: "/flex/",
     body: (
       <div className="flex flex-col gap-3">
@@ -87,7 +87,7 @@ const SNIPPET_CARDS: SnippetCard[] = [
     tag: "LOCAL GROCER · CORE FLOW",
     title: "Built Around Staples",
     accent: "#4ade80",
-    bg: "linear-gradient(145deg, #0b241a 0%, #163d2d 100%)",
+    bg: "#0f2219",
     href: "/localgrocer/",
     body: (
       <div className="flex flex-col gap-3">
@@ -121,7 +121,7 @@ const SNIPPET_CARDS: SnippetCard[] = [
     tag: "FIRST SHOW · VISUAL SYSTEM",
     title: "Dark Cinema Aesthetic",
     accent: "#4ade5a",
-    bg: "linear-gradient(145deg, #141311 0%, #1e241d 100%)",
+    bg: "#151613",
     href: "/firstshow/",
     body: (
       <div className="flex flex-col gap-3">
@@ -152,7 +152,7 @@ const SNIPPET_CARDS: SnippetCard[] = [
     tag: "HEALTHEASE · PRODUCT FOCUS",
     title: "Calm Patient Journeys",
     accent: "#38bdf8",
-    bg: "linear-gradient(145deg, #0f1d3d 0%, #1e3a8a 100%)",
+    bg: "#121d38",
     href: "/healthease/",
     body: (
       <div className="flex flex-col gap-2.5">
@@ -175,7 +175,7 @@ const SNIPPET_CARDS: SnippetCard[] = [
     tag: "FORMAT · UNIT ECONOMICS",
     title: "Zero-to-One Validation",
     accent: "#e4e4e7",
-    bg: "linear-gradient(145deg, #09090b 0%, #1f1f24 100%)",
+    bg: "#121214",
     href: "/format/",
     body: (
       <div className="flex flex-col gap-3">
@@ -203,8 +203,6 @@ const SNIPPET_CARDS: SnippetCard[] = [
 /** Hover-driven stacked card deck showing real snippets from each case study. No buttons. */
 export default function HeroPlayground() {
   const [active, setActive] = useState(0);
-  const [boom, setBoom] = useState<{ key: number; x: number; y: number; color: string } | null>(null);
-  const deckRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
   const didSwipeRef = useRef(false);
   const autoCycleRef = useRef<number | undefined>(undefined);
@@ -236,18 +234,8 @@ export default function HeroPlayground() {
     };
   }, [resetAutoCycle]);
 
-  const fireBoom = useCallback((accent: string) => {
-    const el = deckRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    setBoom((prev) => ({ key: (prev?.key ?? 0) + 1, x: cx, y: cy, color: accent }));
-  }, []);
-
   const selectCard = (idx: number) => {
     setActive(idx);
-    fireBoom(SNIPPET_CARDS[idx].accent);
     resetAutoCycle();
   };
 
@@ -282,27 +270,9 @@ export default function HeroPlayground() {
       aria-label="Case study highlights interactive cards"
       className="relative grid w-full grid-cols-1 items-center gap-8 py-4 lg:grid-cols-[1fr_minmax(0,520px)_1fr] lg:gap-10"
     >
-      {/* Full-viewport boom shockwave ring */}
-      {boom && (
-        <motion.div
-          key={`boom-${boom.key}`}
-          aria-hidden="true"
-          initial={{ scale: 0.35, opacity: 0.95 }}
-          animate={{ scale: 3.4, opacity: 0 }}
-          transition={{ duration: 1.45, ease: [0.16, 1, 0.3, 1] }}
-          style={{
-            left: boom.x - 160,
-            top: boom.y - 160,
-            borderColor: boom.color,
-            boxShadow: `0 0 48px ${boom.color}, inset 0 0 32px ${boom.color}55`,
-          }}
-          className="pointer-events-none fixed z-50 h-[320px] w-[320px] rounded-full border-[3px]"
-        />
-      )}
-
-      {/* Left flank: Interactive vertical snippet index */}
-      <div className="hidden lg:flex flex-col gap-2.5 self-center justify-self-start w-full max-w-[260px]">
-        <p className="mb-1 text-[11px] font-bold uppercase tracking-[1.8px] text-[#8d82a8]">
+      {/* Left flank: Editorial hairline-ruled snippet index */}
+      <div className="hidden lg:flex flex-col self-center justify-self-start w-full max-w-[260px]">
+        <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#9e978c]">
           Case Study Snapshots
         </p>
         {SNIPPET_CARDS.map((card, idx) => {
@@ -312,35 +282,27 @@ export default function HeroPlayground() {
               key={card.id}
               type="button"
               onMouseEnter={() => {
-                if (idx !== active) {
-                  setActive(idx);
-                  fireBoom(card.accent);
-                }
+                if (idx !== active) setActive(idx);
               }}
-              onClick={() => {
-                setActive(idx);
-                fireBoom(card.accent);
-              }}
-              className={`group flex items-center justify-between rounded-2xl border px-4 py-2.5 text-left transition-all duration-200 ${
+              onClick={() => setActive(idx)}
+              className={`group flex items-center justify-between border-b py-3 text-left transition-colors duration-200 ${
                 isActive
-                  ? "border-white/25 bg-white/[0.08] text-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)]"
-                  : "border-white/5 bg-transparent text-white/50 hover:border-white/15 hover:bg-white/[0.04] hover:text-white/85"
+                  ? "border-[#c89b54] text-[#f4f1ea]"
+                  : "border-[#f4f1ea]/10 text-[#9e978c] hover:border-[#f4f1ea]/30 hover:text-[#f4f1ea]"
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span
-                  className="size-2 shrink-0 rounded-full transition-transform duration-200"
+                  className="size-1.5 shrink-0 rounded-full transition-colors duration-200"
                   style={{
-                    backgroundColor: isActive ? card.accent : "rgba(255,255,255,0.22)",
-                    boxShadow: isActive ? `0 0 12px ${card.accent}` : "none",
-                    transform: isActive ? "scale(1.25)" : "scale(1)",
+                    backgroundColor: isActive ? card.accent : "rgba(244,241,234,0.22)",
                   }}
                 />
-                <span className="truncate text-[13px] font-semibold">
+                <span className="truncate text-[13px] font-medium">
                   {card.title}
                 </span>
               </div>
-              <span className="ml-2 shrink-0 font-mono text-[11px] text-white/40">
+              <span className="ml-2 shrink-0 font-mono text-[11px] text-[#9e978c]/75">
                 0{idx + 1}
               </span>
             </button>
@@ -361,7 +323,6 @@ export default function HeroPlayground() {
         className="mx-auto block w-full max-w-[520px] focus:outline-none"
       >
         <div
-          ref={deckRef}
           onMouseEnter={handleCardEnter}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
@@ -371,32 +332,32 @@ export default function HeroPlayground() {
           <motion.div
             key={`back-2-${thirdCard.id}`}
             aria-hidden="true"
-            animate={{ scale: 0.88, y: 26, rotate: 6, opacity: 0.45 }}
+            animate={{ scale: 0.9, y: 20, rotate: 4, opacity: 0.45 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            style={{ backgroundImage: thirdCard.bg }}
-            className="pointer-events-none absolute z-10 h-[320px] w-full rounded-[26px] border border-white/10 shadow-[0_22px_45px_rgba(0,0,0,0.55)] sm:h-[340px]"
+            style={{ backgroundColor: thirdCard.bg }}
+            className="pointer-events-none absolute z-10 h-[320px] w-full rounded-none border border-[#f4f1ea]/10 sm:h-[340px]"
           />
 
           {/* Back card 1 */}
           <motion.div
             key={`back-1-${nextCard.id}`}
             aria-hidden="true"
-            animate={{ scale: 0.94, y: 13, rotate: -4, opacity: 0.72 }}
+            animate={{ scale: 0.95, y: 10, rotate: -2.5, opacity: 0.72 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            style={{ backgroundImage: nextCard.bg }}
-            className="pointer-events-none absolute z-20 h-[320px] w-full rounded-[26px] border border-white/15 shadow-[0_26px_52px_rgba(0,0,0,0.65)] sm:h-[340px]"
+            style={{ backgroundColor: nextCard.bg }}
+            className="pointer-events-none absolute z-20 h-[320px] w-full rounded-none border border-[#f4f1ea]/15 sm:h-[340px]"
           />
 
           {/* Active hover-switched case-study snippet card */}
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={current.id}
-              initial={{ opacity: 0, scale: 0.94, y: 16, rotate: -2 }}
+              initial={{ opacity: 0, scale: 0.96, y: 12, rotate: -1 }}
               animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: -14, rotate: 3, transition: { duration: 0.16 } }}
+              exit={{ opacity: 0, scale: 0.94, y: -10, rotate: 1.5, transition: { duration: 0.16 } }}
               transition={{ type: "spring", stiffness: 300, damping: 26 }}
-              style={{ backgroundImage: current.bg }}
-              className="relative z-30 flex h-[320px] w-full flex-col justify-between overflow-hidden rounded-[26px] border border-white/20 p-6 text-white shadow-[0_32px_68px_-14px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.2)] select-none sm:h-[340px] sm:p-7"
+              style={{ backgroundColor: current.bg }}
+              className="relative z-30 flex h-[320px] w-full flex-col justify-between overflow-hidden rounded-none border border-[#f4f1ea]/20 p-6 text-[#f4f1ea] select-none sm:h-[340px] sm:p-7"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -457,7 +418,7 @@ export default function HeroPlayground() {
       </div>
 
       {/* Right flank: Live counter, progress bar & quick open CTA */}
-      <div className="hidden lg:flex flex-col items-start gap-5 self-center justify-self-end w-full max-w-[260px] rounded-[26px] border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md">
+      <div className="hidden lg:flex flex-col items-start gap-5 self-center justify-self-end w-full max-w-[260px] border-t border-[#f4f1ea]/15 pt-6">
         <div className="flex w-full items-baseline justify-between">
           <AnimatePresence mode="wait">
             <motion.span
@@ -466,35 +427,32 @@ export default function HeroPlayground() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="text-[52px] font-bold leading-none tracking-[-0.04em]"
-              style={{ color: current.accent }}
+              className="font-['Cormorant_Garamond',Georgia,serif] text-[64px] font-medium leading-none tracking-[-0.03em] text-[#f4f1ea]"
             >
               0{active + 1}
             </motion.span>
           </AnimatePresence>
-          <span className="font-mono text-[13px] font-semibold text-white/45">
+          <span className="font-mono text-[13px] font-medium text-[#9e978c]">
             / 0{count}
           </span>
         </div>
 
-        {/* Animated progress indicator */}
-        <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/10">
+        {/* Hairline progress indicator */}
+        <div className="h-px w-full overflow-hidden bg-[#f4f1ea]/15">
           <motion.div
-            className="h-full rounded-full"
+            className="h-full bg-[#c89b54]"
             animate={{ width: `${((active + 1) / count) * 100}%` }}
             transition={{ type: "spring", stiffness: 260, damping: 28 }}
-            style={{ backgroundColor: current.accent }}
           />
         </div>
 
-        <p className="text-[13px] leading-[1.55] text-[#b8b0cc]">
+        <p className="text-[13px] leading-[1.6] text-[#9e978c]">
           Hover onto the deck to cycle, or pick a snapshot on the left to jump straight to it.
         </p>
 
         <a
           href={current.href}
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-bold text-[#0b0912] transition-transform hover:scale-[1.04]"
-          style={{ backgroundColor: current.accent }}
+          className="inline-flex items-center gap-2 rounded-none bg-[#f4f1ea] px-5 py-2.5 text-[13px] font-medium text-[#0e0d0b] transition-colors duration-200 hover:bg-[#c89b54]"
         >
           Open case study ↗
         </a>

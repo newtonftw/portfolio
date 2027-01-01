@@ -41,7 +41,7 @@ const CERTIFICATIONS = [
 function Heading({ title }: { label?: string; title: string }) {
   return (
     <motion.div className="flex flex-col gap-[10px]" {...reveal}>
-      <h2 className="font-bold leading-[1.15] lg:leading-[77px] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3.2px]">
+      <h2 className="font-medium leading-[1.15] lg:leading-[77px] text-[#f4f1ea] text-4xl sm:text-5xl lg:text-[64px] tracking-[-0.025em]">
         {title}
       </h2>
     </motion.div>
@@ -187,17 +187,17 @@ export function ExperienceSection() {
       className="flex flex-col gap-10 lg:gap-14"
       data-name="Work experience"
     >
-      <div className="bg-[#e2dbee]/30 h-px w-full" />
+      <div className="bg-[#f4f1ea]/15 h-px w-full" />
 
       {/* Centered Orbix-style intro header */}
       <motion.div
         {...reveal}
         className="mx-auto flex max-w-[700px] flex-col items-center gap-5 text-center"
       >
-        <h2 className="font-bold leading-[1.06] text-[#f5f3ff] text-4xl sm:text-5xl lg:text-[64px] tracking-[-2px] lg:tracking-[-3px]">
+        <h2 className="font-medium leading-[1.06] text-[#f4f1ea] text-4xl sm:text-5xl lg:text-[64px] tracking-[-0.025em]">
           Work experience
         </h2>
-        <p className="max-w-[540px] text-[16px] sm:text-[18px] leading-[1.6] text-[#b8b0cc]">
+        <p className="max-w-[540px] text-[16px] sm:text-[18px] leading-[1.6] text-[#9e978c]">
           From UI/UX design systems and accessible web products to building an
           independent clothing brand — drag the deck to explore each role.
         </p>

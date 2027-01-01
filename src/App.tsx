@@ -35,54 +35,18 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className="flex-cursor bg-[#0b0912] text-[#f5f3ff] relative min-h-[100dvh] w-full overflow-x-clip"
+        className="flex-cursor bg-[#0e0d0b] text-[#f4f1ea] relative min-h-[100dvh] w-full overflow-x-clip"
         data-node-id="2:2"
         data-name="home"
       >
         <InteractiveBackground />
         <HomeCursor />
-        {/* Soft dark-tuned ambient violet glow (scales cleanly on mobile & desktop) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-          data-node-id="12:2"
-          data-name="Radial background motion"
-        >
-          <motion.div
-            className="absolute -inset-16 opacity-65 will-change-transform md:blur-3xl"
-            style={{
-              background:
-                "radial-gradient(65% 50% at 20% 18%, rgba(118,80,175,0.48) 0%, rgba(92,50,166,0.16) 45%, transparent 72%)",
-            }}
-            initial={{ x: 0, y: 0 }}
-            animate={{ x: [0, 32, -16, 0], y: [0, 24, -18, 0] }}
-            transition={{
-              duration: 14,
-              ease: "easeInOut",
-              repeat: Infinity,
-            }}
-          />
-          <motion.div
-            className="absolute -inset-16 opacity-55 will-change-transform md:blur-3xl"
-            style={{
-              background:
-                "radial-gradient(60% 48% at 82% 72%, rgba(139,92,246,0.38) 0%, rgba(56,189,248,0.14) 45%, transparent 72%)",
-            }}
-            initial={{ x: 0, y: 0 }}
-            animate={{ x: [0, -28, 18, 0], y: [0, -22, 16, 0] }}
-            transition={{
-              duration: 16,
-              ease: "easeInOut",
-              repeat: Infinity,
-            }}
-          />
-        </div>
 
         {/* Navigation */}
         <SiteNav active="home" />
 
         {/* Main Content */}
-        <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-12 sm:py-20 lg:py-[96px] flex flex-col gap-24 sm:gap-32 lg:gap-[160px]">
+        <main id="top" className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px] py-10 sm:py-16 lg:py-[72px] flex flex-col gap-28 sm:gap-36 lg:gap-[180px]">
           <div className="flex flex-col gap-10 sm:gap-14 lg:gap-16">
             {/* Introduction Hero — Mobile Story-Cover Format + Desktop Editorial Format */}
             <section
@@ -107,7 +71,7 @@ export default function App() {
                   initial={{ opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, ease: SECTION_EASE }}
-                  className="relative h-[430px] sm:h-[490px] w-full cursor-pointer overflow-hidden rounded-[26px] border border-white/15 bg-[#161224] shadow-[0_24px_60px_-22px_rgba(0,0,0,0.8)]"
+                  className="relative h-[430px] sm:h-[490px] w-full cursor-pointer overflow-hidden rounded-none border border-[#f4f1ea]/15 bg-[#141210]"
                 >
                   <AnimatePresence mode="wait">
                     <motion.img
@@ -154,51 +118,51 @@ export default function App() {
                       Indrajeet Kumar
                     </h1>
                     <p className="mt-2 max-w-[320px] text-[14px] leading-[1.45] text-[#e2dcf2]">
-                      Bridging imagination and functional design across products &amp; brand.
+                      Product UI, Figma design systems, and brand work.
                     </p>
                   </div>
                 </motion.div>
 
-                <p className="px-1 text-[14.5px] leading-[1.6] text-[#a69ebe]">
-                  I turn complex user problems into clear interfaces — from research and scalable Figma systems to interactive front-end prototypes.
+                <p className="px-1 text-[14.5px] leading-[1.6] text-[#9e978c]">
+                  I design interfaces from research through Figma systems and working front-end prototypes.
                 </p>
 
                 <div className="grid grid-cols-2 gap-3">
                   <a
                     href="#work"
-                    className="group relative inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-full bg-[#f8f7fc] px-4 py-3 text-[13.5px] font-semibold text-[#0b0912]"
+                    className="group relative inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-none bg-[#f4f1ea] px-4 py-3 text-[13.5px] font-medium text-[#0e0d0b]"
                   >
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-full -skew-x-12 bg-[#a78bfa] transition-transform duration-300 ease-out group-hover:translate-x-0"
+                      className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-full -skew-x-12 bg-[#c89b54] transition-transform duration-300 ease-out group-hover:translate-x-0"
                     />
                     <span className="relative z-10">View work →</span>
                   </a>
                   <a
                     href="/Indrajeet-Kumar-CV.pdf"
                     download="Indrajeet-Kumar-CV.pdf"
-                    className="group relative inline-flex items-center justify-center overflow-hidden rounded-full border border-white/20 bg-white/[0.05] px-4 py-3 text-[13.5px] font-semibold text-[#f5f3ff]"
+                    className="group relative inline-flex items-center justify-center overflow-hidden rounded-none border border-[#f4f1ea]/25 bg-transparent px-4 py-3 text-[13.5px] font-medium text-[#f4f1ea] transition-colors duration-300 hover:border-[#f4f1ea] hover:text-[#0e0d0b]"
                   >
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-full -skew-x-12 bg-[#f8f7fc] transition-transform duration-300 ease-out group-hover:translate-x-0"
+                      className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-full -skew-x-12 bg-[#f4f1ea] transition-transform duration-300 ease-out group-hover:translate-x-0"
                     />
                     <span className="relative z-10">Download CV</span>
                   </a>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 rounded-[20px] border border-white/10 bg-[#141021]/90 p-4 text-center">
+                <div className="grid grid-cols-3 gap-2 border-y border-[#f4f1ea]/12 py-4 text-center">
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-[20px] font-bold tracking-[-0.03em] text-[#f8f7fc]">07</span>
-                    <span className="text-[11px] text-[#9b93b3]">Case studies</span>
+                    <span className="text-[20px] font-medium tracking-[-0.02em] text-[#f4f1ea]">07</span>
+                    <span className="text-[11px] text-[#9e978c]">Case studies</span>
                   </div>
-                  <div className="flex flex-col gap-0.5 border-x border-white/10">
-                    <span className="text-[20px] font-bold tracking-[-0.03em] text-[#f8f7fc]">B.Des</span>
-                    <span className="text-[11px] text-[#9b93b3]">LPU · 2026</span>
+                  <div className="flex flex-col gap-0.5 border-x border-[#f4f1ea]/12">
+                    <span className="text-[20px] font-medium tracking-[-0.02em] text-[#f4f1ea]">B.Des</span>
+                    <span className="text-[11px] text-[#9e978c]">LPU · 2026</span>
                   </div>
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-[20px] font-bold tracking-[-0.03em] text-[#f8f7fc]">UI→Code</span>
-                    <span className="text-[11px] text-[#9b93b3]">Figma &amp; React</span>
+                    <span className="text-[20px] font-medium tracking-[-0.02em] text-[#f4f1ea]">UI→Code</span>
+                    <span className="text-[11px] text-[#9e978c]">Figma &amp; React</span>
                   </div>
                 </div>
               </div>
@@ -214,47 +178,42 @@ export default function App() {
                   transition={{ duration: 0.65, ease: TEXT_EASE }}
                 >
                   <p
-                    className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.2em] text-[#a78bfa]"
+                    className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.22em] text-[#c89b54]"
                     data-node-id="11:139"
                   >
                     UI/UX Designer
                   </p>
 
                   <h1
-                    className="font-bold text-[#f8f7fc] text-[44px] sm:text-[64px] lg:text-[78px] tracking-[-0.045em] leading-[1.02]"
+                    className="font-medium text-[#f4f1ea] text-[56px] sm:text-[76px] lg:text-[92px] tracking-[-0.03em] leading-[0.94]"
                     data-node-id="8:104"
                   >
                     Indrajeet Kumar
                   </h1>
 
                   <p
-                    className="max-w-[500px] text-[18px] sm:text-[21px] font-medium leading-[1.45] tracking-[-0.015em] text-[#d6d0e6]"
+                    className="max-w-[44ch] text-[18px] sm:text-[20px] font-normal leading-[1.45] text-[#e5dfd4]"
                     data-node-id="11:439"
                   >
-                    Bridging imagination and functional design across digital products, design systems, and brand identities.
+                    Product UI, Figma design systems, and brand identities.
                   </p>
 
                   <p
-                    className="max-w-[490px] text-[15px] sm:text-[16px] leading-[1.65] text-[#9b93b3]"
+                    className="max-w-[46ch] text-[15px] leading-[1.7] text-[#9e978c]"
                     data-node-id="11:195"
                   >
-                    I turn complex user problems into clear, thoughtful interfaces—from early research and scalable Figma systems to interactive front-end prototypes.
+                    I work from early research and Figma systems through to interactive front-end prototypes in React.
                   </p>
                 </motion.div>
 
-                <motion.div
-                  className="flex flex-wrap items-center gap-3"
-                  initial={{ opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.14, ease: TEXT_EASE }}
-                >
+                <div className="flex flex-wrap items-center gap-3">
                   <a
                     href="#work"
-                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#f8f7fc] px-6 py-3 text-[14px] font-semibold text-[#0b0912] transition-shadow duration-300 hover:shadow-[0_0_26px_rgba(167,139,250,0.45)]"
+                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-none bg-[#f4f1ea] px-7 py-3.5 text-[14px] font-medium tracking-[0.02em] text-[#0e0d0b]"
                   >
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-full -skew-x-12 bg-[#a78bfa] transition-transform duration-300 ease-out group-hover:translate-x-0"
+                      className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-full -skew-x-12 bg-[#c89b54] transition-transform duration-300 ease-out group-hover:translate-x-0"
                     />
                     <span className="relative z-10">View selected work</span>
                     <span
@@ -267,48 +226,43 @@ export default function App() {
                   <a
                     href="/Indrajeet-Kumar-CV.pdf"
                     download="Indrajeet-Kumar-CV.pdf"
-                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-[14px] font-semibold text-[#f5f3ff] transition-colors duration-300 hover:border-[#f8f7fc] hover:text-[#0b0912]"
+                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-none border border-[#f4f1ea]/25 bg-transparent px-7 py-3.5 text-[14px] font-medium tracking-[0.02em] text-[#f4f1ea] transition-colors duration-300 hover:border-[#f4f1ea] hover:text-[#0e0d0b]"
                   >
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-full -skew-x-12 bg-[#f8f7fc] transition-transform duration-300 ease-out group-hover:translate-x-0"
+                      className="pointer-events-none absolute -inset-x-6 inset-y-0 -translate-x-full -skew-x-12 bg-[#f4f1ea] transition-transform duration-300 ease-out group-hover:translate-x-0"
                     />
                     <span className="relative z-10">Download CV</span>
                   </a>
-                </motion.div>
+                </div>
 
                 {/* Restrained hairline credentials strip */}
-                <motion.div
-                  className="mt-2 grid grid-cols-3 gap-4 border-t border-white/10 pt-6"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.65, delay: 0.24, ease: TEXT_EASE }}
-                >
+                <div className="mt-4 grid grid-cols-3 gap-4 border-t border-[#f4f1ea]/15 pt-6">
                   <div className="flex flex-col gap-1">
-                    <span className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[#f8f7fc]">
+                    <span className="text-[22px] sm:text-[26px] font-medium tracking-[-0.02em] text-[#f4f1ea]">
                       07
                     </span>
-                    <span className="text-[12px] text-[#9b93b3]">Case studies</span>
+                    <span className="text-[12px] text-[#9e978c]">Case studies</span>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <span className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[#f8f7fc]">
+                    <span className="text-[22px] sm:text-[26px] font-medium tracking-[-0.02em] text-[#f4f1ea]">
                       B.Des
                     </span>
-                    <span className="text-[12px] text-[#9b93b3]">LPU · 2026</span>
+                    <span className="text-[12px] text-[#9e978c]">LPU · 2026</span>
                   </div>
                   <div className="flex flex-col gap-1">
-                    <span className="text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[#f8f7fc]">
+                    <span className="text-[22px] sm:text-[26px] font-medium tracking-[-0.02em] text-[#f4f1ea]">
                       UI → Code
                     </span>
-                    <span className="text-[12px] text-[#9b93b3]">Figma &amp; React</span>
+                    <span className="text-[12px] text-[#9e978c]">Figma &amp; React</span>
                   </div>
-                </motion.div>
+                </div>
               </div>
 
               {/* Right Column: Clean Editorial Portrait Frame (click/tap to swap photos) */}
               <motion.div
                 data-star-target
-                className="relative lg:col-span-6 cursor-pointer overflow-hidden rounded-[24px] border border-white/12 bg-[#161224] shadow-[0_30px_80px_-28px_rgba(0,0,0,0.75)]"
+                className="relative lg:col-span-6 cursor-pointer overflow-hidden rounded-none border border-[#f4f1ea]/12 bg-[#141210]"
                 data-node-id="8:102"
                 data-name="Mountain portrait"
                 onClick={() => setHeroIdx((prev) => (prev + 1) % HERO_PHOTOS.length)}

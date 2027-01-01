@@ -26,7 +26,7 @@ const SLIDES: ReadonlyArray<{ num: number; src: string }> = [
 
 function SlideImage({ num, src }: { num: number; src: string }) {
   return (
-    <motion.section {...fadeUp} className="relative z-10 w-full">
+    <section className="relative z-10 w-full">
       <img
         src={src}
         alt={`EatIn slide ${num}`}
@@ -34,7 +34,7 @@ function SlideImage({ num, src }: { num: number; src: string }) {
         loading={num === 1 ? "eager" : "lazy"}
         decoding="async"
       />
-    </motion.section>
+    </section>
   );
 }
 
@@ -96,16 +96,6 @@ export default function EatInPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen w-full overflow-x-clip bg-[#151823] text-[#f3ecdc]">
-        {/* Subtle warm amber POS ambient glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0"
-          style={{
-            background:
-              "radial-gradient(60% 45% at 88% 12%, rgba(229,154,46,0.16) 0%, transparent 70%), radial-gradient(50% 45% at 10% 72%, rgba(243,236,220,0.06) 0%, transparent 70%)",
-          }}
-        />
-
         <BackToTop />
         <SiteNav active="eatin" base="/" theme="eatin" />
 
@@ -124,7 +114,7 @@ export default function EatInPage() {
                 />
               </h1>
               <p className="mt-5 max-w-[680px] text-[16px] leading-[26px] text-[#475569] sm:text-[20px] sm:leading-[30px]">
-                A restaurant point-of-sale experience designed to keep table service, ordering, and billing fast and effortless.
+                A restaurant point-of-sale and self-order kiosk flow covering custom bowls, table service, and billing.
               </p>
               <a
                 href="https://www.figma.com/proto/KE4m2Rws6yFOvCixiUWI62/Eat-In?page-id=0%3A1&node-id=2-4&p=f&viewport=229%2C59%2C0.42&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A4"
@@ -151,7 +141,7 @@ export default function EatInPage() {
         >
           <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-[80px]">
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-12">
-              <div className="overflow-hidden rounded-[20px] border border-black/10 bg-[#0f121b] shadow-[0_24px_60px_-28px_rgba(21,24,35,0.28)]">
+              <div className="overflow-hidden rounded-[8px] border border-black/10 bg-[#0f121b]">
                 <iframe
                   title="EatIn Interactive Prototype"
                   src="https://embed.figma.com/proto/KE4m2Rws6yFOvCixiUWI62/Eat-In?page-id=0%3A1&node-id=2-4&p=f&viewport=229%2C59%2C0.42&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A4&embed-host=share"
@@ -170,7 +160,7 @@ export default function EatInPage() {
                   Try EatIn Live
                 </h2>
                 <p className="mt-3 max-w-[420px] text-[15px] leading-[24px] text-[#475569] sm:text-[16px] sm:leading-[26px]">
-                  Click through the live POS flow — browse tables, take orders, and run billing directly in Figma.
+                  Click through the live POS flow to browse tables, take orders, and run billing directly in Figma.
                 </p>
                 <a
                   href="https://www.figma.com/proto/KE4m2Rws6yFOvCixiUWI62/Eat-In?page-id=0%3A1&node-id=2-4&p=f&viewport=229%2C59%2C0.42&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A4"
@@ -208,14 +198,10 @@ export default function EatInPage() {
 
           <div className="grid w-full grid-cols-1 gap-0 sm:grid-cols-2">
             {GALLERY_IMAGES.map((img, i) => (
-              <motion.button
+              <button
                 key={img.src}
                 type="button"
                 onClick={() => setLightboxIndex(i)}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.5, delay: i * 0.06, ease: EASE }}
                 className="group relative overflow-hidden rounded-none border-0 bg-[#0f121b] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e59a2e]"
               >
                 <div className="aspect-[4/5] w-full overflow-hidden">
@@ -224,7 +210,7 @@ export default function EatInPage() {
                     alt={img.alt}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#151823]/90 via-[#151823]/40 to-transparent px-5 pb-4 pt-12">
@@ -233,7 +219,7 @@ export default function EatInPage() {
                   </p>
                   <p className="mt-1 text-[15px] font-semibold text-[#f3ecdc]">{img.caption}</p>
                 </div>
-              </motion.button>
+              </button>
             ))}
           </div>
         </motion.section>
